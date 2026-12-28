@@ -167,7 +167,7 @@ class ScholarlyScraper(BaseScraper):
             native_id = str(record.get("DOI") or "")
             doi = f"https://doi.org/{native_id}" if native_id else None
             published = _parse_date(
-                (record.get("published") or {}).get("date-parts")
+                (record.get("published") or record.get("published-print") or record.get("published-online") or {}).get("date-parts")
             )
             title = (record.get("title") or [""])[0]
             abstract = _clean_abstract(record.get("abstract"))
