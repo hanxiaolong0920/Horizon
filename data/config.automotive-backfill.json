@@ -1,9 +1,23 @@
 {
   "ai": {
-    "provider": "openai",
-    "model": "glm-4.7-flash",
-    "base_url": "https://open.bigmodel.cn/api/paas/v4",
-    "api_key_env": "ZHIPU_API_KEY",
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      {
+        "provider": "openai",
+        "model": "glm-4.7-flash",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4",
+        "api_key_env": "ZHIPU_API_KEY",
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    ],
     "temperature": 0.3,
     "max_tokens": 12288,
     "throttle_sec": 1,
@@ -12,12 +26,7 @@
       "en"
     ],
     "analysis_concurrency": 1,
-    "enrichment_concurrency": 1,
-    "extra_body": {
-      "thinking": {
-        "type": "disabled"
-      }
-    }
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "profiles",
