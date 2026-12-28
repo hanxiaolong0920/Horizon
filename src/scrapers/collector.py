@@ -116,6 +116,8 @@ def sub_source_label(item: ContentItem) -> str:
         return f"r/{meta['subreddit']}"
     if meta.get("feed_name"):
         return meta["feed_name"]
+    if meta.get("scholarly_record"):
+        return f"scholarly:{meta.get('provider', 'unknown')}"
     if meta.get("channel"):
         return f"@{meta['channel']}"
     if item.source_type == SourceType.BLUESKY:
