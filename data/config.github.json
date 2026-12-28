@@ -302,6 +302,109 @@
           ]
         }
       ]
+    },
+    "scholarly": {
+      "enabled": true,
+      "queries": [
+        {
+          "provider": "openalex",
+          "query": "vehicle torque vectoring and integrated chassis control torque allocation direct yaw moment",
+          "enabled": true,
+          "max_results": 20,
+          "category": "vehicle torque vectoring chassis control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "hybrid powertrain engine start stop engine restart generator motor coordination",
+          "enabled": true,
+          "max_results": 20,
+          "category": "hybrid powertrain engine start stop",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "off road vehicle traction control wheel slip tire terrain interaction vehicle recovery",
+          "enabled": true,
+          "max_results": 20,
+          "category": "off road traction control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "reinforcement learning safe learning based vehicle dynamics automotive control",
+          "enabled": true,
+          "max_results": 20,
+          "category": "reinforcement learning vehicle dynamics",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "vehicle torque vectoring and integrated chassis control torque allocation direct yaw moment",
+          "enabled": true,
+          "max_results": 20,
+          "category": "vehicle torque vectoring chassis control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "hybrid powertrain engine start stop engine restart generator motor coordination",
+          "enabled": true,
+          "max_results": 20,
+          "category": "hybrid powertrain engine start stop",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "off road vehicle traction control wheel slip tire terrain interaction vehicle recovery",
+          "enabled": true,
+          "max_results": 20,
+          "category": "off road traction control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "reinforcement learning safe learning based vehicle dynamics automotive control",
+          "enabled": true,
+          "max_results": 20,
+          "category": "reinforcement learning vehicle dynamics",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "semantic_scholar",
+          "query": "vehicle torque vectoring and integrated chassis control torque allocation direct yaw moment",
+          "enabled": true,
+          "max_results": 20,
+          "category": "vehicle torque vectoring chassis control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "semantic_scholar",
+          "query": "hybrid powertrain engine start stop engine restart generator motor coordination",
+          "enabled": true,
+          "max_results": 20,
+          "category": "hybrid powertrain engine start stop",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "semantic_scholar",
+          "query": "off road vehicle traction control wheel slip tire terrain interaction vehicle recovery",
+          "enabled": true,
+          "max_results": 20,
+          "category": "off road traction control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "semantic_scholar",
+          "query": "reinforcement learning safe learning based vehicle dynamics automotive control",
+          "enabled": true,
+          "max_results": 20,
+          "category": "reinforcement learning vehicle dynamics",
+          "profile": "automotive-research"
+        }
+      ],
+      "semantic_scholar_api_key_env": "SEMANTIC_SCHOLAR_API_KEY",
+      "crossref_mailto": null
     }
   },
   "collection": {
