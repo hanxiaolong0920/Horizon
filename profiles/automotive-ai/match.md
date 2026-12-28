@@ -98,3 +98,11 @@ Highest priority:
 - Reinforcement learning, imitation learning, neural control, and adaptive MPC for real vehicles.
 
 Also cover intelligent driving/VLA, cockpit AI, automotive chips, manufacturing AI, and broader industry strategy.
+
+## Search Recall and Candidate Handling
+- Search feeds are intentionally broader than the final editorial scope. A candidate may describe torque coordination, engine restart, wheel-slip control, off-road recovery, active suspension, or vehicle dynamics without using the words AI or machine learning in its headline.
+- Do not reject a candidate solely because its headline lacks AI terminology. Inspect the article body, paper abstract, patent description, or technical release for evidence of reinforcement learning, imitation learning, neural networks, learned dynamics models, data-driven adaptation, or AI-assisted calibration/control.
+- Keep technically credible research-stage candidates when the learning method and vehicle-control task are explicit, even if the result is simulation-only. Mark maturity and evidence quality clearly.
+- Continue to exclude ordinary PID, rule-based, or conventional MPC work when no learning component is demonstrated. Do not relabel conventional control as AI.
+- When the available source text is too thin to determine whether learning is involved, classify it as uncertain rather than confidently calling it AI; prioritize primary-source links for follow-up.
+
