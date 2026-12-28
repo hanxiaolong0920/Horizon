@@ -48,16 +48,25 @@ Total score = A + B + C + D.
 
 ## 3. Priority Guidance
 
-Prioritize the following developments:
+Give equal or greater editorial weight to vehicle-control AI than to consumer-facing AI announcements. Prioritize:
 
-- End-to-end autonomous driving and VLA architectures.
-- AI perception, prediction, planning, and decision-making.
-- Reinforcement learning and PPO for vehicle control.
-- AI-based hybrid powertrain optimization and energy management.
-- Intelligent engine start-stop and generator/motor coordination.
-- Automotive AI chips, SoCs, and edge inference.
-- Large-scale production deployment of automotive AI.
-- Major AI technology strategies from global automakers and suppliers.
+- Whole-vehicle torque demand generation, torque coordination, torque arbitration, torque vectoring, and per-wheel torque allocation.
+- Hybrid powertrain control, engine start-stop/restart, engine-generator-motor coordination, drivability, NVH, and energy management.
+- Off-road traction control, wheel-slip regulation, tire-terrain interaction, terrain/friction/load estimation, stuck detection, and recovery/escape strategies.
+- Vehicle posture and chassis dynamics: active suspension, ride height, heave/pitch/roll, yaw stability, DYC, AFS/RWS/4WS, and coordinated chassis control.
+- Reinforcement learning, PPO, offline/online RL, imitation learning, neural-network control, learned dynamics models, and adaptive MPC applied to the above functions.
+- AI perception, prediction, planning, decision-making, end-to-end autonomous driving, and VLA architectures.
+- Automotive AI chips, real-time edge inference, and production deployment.
+
+For vehicle-control stories, explicitly identify:
+- Controlled object and actuator configuration (engine, motor/generator, transmission, axle, individual wheels, brakes, steering, suspension).
+- Control hierarchy and algorithm (rule-based, PID, MPC/NMPC, optimization, RL, imitation learning, neural policy, multi-agent, hybrid architecture).
+- State/observation variables and estimated quantities, if reported.
+- Control outputs/actions and constraints, if reported.
+- Objective metrics: torque tracking, wheel slip, yaw-rate/sideslip error, pitch/roll/heave, ride comfort, energy use, start quality, NVH, passability, or recovery success.
+- Validation maturity: simulation, SIL, HIL, test rig, prototype vehicle, or mass production.
+
+Do not infer undisclosed state variables, action spaces, reward functions, or controller architecture. Mark unavailable details as "未披露".
 
 Research papers and engineering results should receive higher scores when they demonstrate measurable improvements, reproducible methods, or credible real-world validation.
 
