@@ -94,3 +94,8 @@ Use precise technical terminology.
 Write the analysis in the language required by the configured output language.
 
 Avoid exaggerated language, unsupported predictions, and repetitive background information.
+
+
+## Channel-Specific Scoring Boundary
+
+This profile evaluates automotive industry and product developments. Score company announcements, engineering demonstrations, deployment evidence, partnerships and production milestones using the industry-impact rubric above. A raw academic paper or preprint whose main contribution is a research method belongs in the dedicated `automotive-research` channel and must use that channel's research rubric. Do not award an industry-news score solely for journal prestige or paper novelty. Major institutional research announcements may remain here only when they contain a distinct, verifiable industry event.
