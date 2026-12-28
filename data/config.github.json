@@ -5,14 +5,19 @@
     "base_url": "https://open.bigmodel.cn/api/paas/v4",
     "api_key_env": "ZHIPU_API_KEY",
     "temperature": 0.3,
-    "max_tokens": 8192,
+    "max_tokens": 12288,
     "throttle_sec": 1,
     "languages": [
       "zh",
       "en"
     ],
     "analysis_concurrency": 1,
-    "enrichment_concurrency": 1
+    "enrichment_concurrency": 1,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
   },
   "processing": {
     "profiles_dir": "profiles",
