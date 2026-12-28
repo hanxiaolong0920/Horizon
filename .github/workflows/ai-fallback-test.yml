@@ -1,0 +1,79 @@
+name: AI Fallback Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fallback-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Simulate primary outage and verify live fallback
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          uv run python - <<'PY'
+          import asyncio
+          import json
+          import logging
+
+          import httpx
+
+          from src.ai.client import AIClient, ChainedAIClient, _create_single_client
+          from src.storage.manager import StorageManager
+
+          logging.basicConfig(level=logging.INFO)
+          config = StorageManager(data_dir="data").load_config()
+          model_configs = config.ai.client_configs()
+
+          if len(model_configs) < 2:
+              raise SystemExit("Fallback test requires at least two configured models.")
+
+          class SimulatedPrimaryFailure(AIClient):
+              async def complete(self, system, user, temperature=None, max_tokens=None):
+                  print("Primary provider failure simulated (transport connection error).")
+                  raise httpx.ConnectError("Intentional test-only simulated primary outage")
+
+          # The primary failure is deterministic and does not alter any GitHub Secret.
+          # The second provider is a real client and must answer the request.
+          client = ChainedAIClient(
+              model_configs,
+              clients=[SimulatedPrimaryFailure(), _create_single_client(model_configs[1])],
+          )
+          response = asyncio.run(
+              client.complete(
+                  system="Return only a JSON object with one key named status.",
+                  user='Return exactly {"status":"fallback_ok"}.',
+                  temperature=0,
+                  max_tokens=128,
+              )
+          )
+          result = json.loads(response)
+          if result.get("status") != "fallback_ok":
+              raise SystemExit(f"Unexpected fallback response: {result!r}")
+
+          print(f"Live fallback provider succeeded: {model_configs[1].provider.value} / {model_configs[1].model}")
+          print("AI fallback test passed.")
+          PY
