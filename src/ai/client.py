@@ -389,6 +389,9 @@ class OpenAIClient(_OpenAIChatClient):
         base_url = self._resolve_base_url(config)
         if base_url:
             kwargs["base_url"] = base_url
+        # Batch runs should tolerate temporary provider-side 429/5xx responses.
+        # The SDK honors Retry-After and applies bounded exponential backoff.
+        kwargs["max_retries"] = 5
         super().__init__(config, AsyncOpenAI(**kwargs))
 
     @classmethod
