@@ -31,7 +31,7 @@ jobs:
         run: uv sync
 
       - name: Prepare GitHub Actions config
-        run: cp data/config.github.json data/config.json
+        run: cp data/config.automotive-backfill.json data/config.json
 
       - name: Run 90-day initial collection
         env:
