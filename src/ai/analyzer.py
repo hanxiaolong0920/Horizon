@@ -6,7 +6,7 @@ from typing import List, Optional
 from pydantic import ValidationError
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, MofNCompleteColumn
-from tenacity import retry, retry_if_exception_type, retry_if_not_exception_type, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, retry_if_exception_type, retry_if_not_exception_type, stop_after_attempt, wait_exponential
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +86,11 @@ class ContentAnalyzer:
         return analyzed_items
 
     @retry(
-        retry=retry_if_exception_type(Exception) & retry_if_not_exception_type(AIProviderUnavailableError),
+        retry=(
+            retry_if_exception_type(Exception)
+            & retry_if_not_exception_type(AIProviderUnavailableError)
+            & retry_if_exception(lambda exc: getattr(exc, "status_code", None) != 429)
+        ),
         stop=stop_after_attempt(3),
         wait=wait_exponential(min=2, max=10),
         reraise=True,
