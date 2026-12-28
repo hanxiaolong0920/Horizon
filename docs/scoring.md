@@ -129,3 +129,34 @@ For every configured language, Horizon produces a localized title, section
 blocks, and references when tool sources are cited. The renderer groups these
 artifacts by profile and builds the Markdown briefing without a final AI call.
 See [Processing Profiles](profiles.md) for the complete schema and output behavior.
+
+
+## Automotive News And Academic Research Channels
+
+The automotive briefing uses two separate profiles so that industry events and research papers are evaluated with the right standards:
+
+- `automotive-ai` — OEM/supplier releases, product and production milestones, company announcements, and credible industry reporting.
+- `automotive-research` — journal papers, conference proceedings, preprints, and technical research reports.
+
+The academic profile uses a research-specific 10-point rubric:
+
+| Dimension | Points | What is evaluated |
+| --- | ---: | --- |
+| Methodological contribution and novelty | 0–3 | Originality and technical substance of the method |
+| Automotive-control relevance | 0–3 | Direct relevance to powertrain, torque, chassis, off-road or vehicle-dynamics control |
+| Validation and experimental rigor | 0–2 | Simulation quality, baselines, HIL, bench or vehicle validation |
+| Evidence and reproducibility | 0–2 | Traceable methods, robust evidence, and available data/code |
+
+Venue prestige alone does not increase a paper's score. Preprints remain explicitly labeled as preprints; peer-review status must be verified rather than inferred. Simulation-only work can still be valuable, but its maturity and transfer limitations must be stated.
+
+### Collection windows
+
+The daily workflow supports three explicit collection windows:
+
+- `24` hours — normal daily incremental collection.
+- `168` hours — manual weekly backfill for delayed feeds or missed runs.
+- `2160` hours — one-time initial 90-day historical backfill.
+
+The configured RSS queries are intentionally not hard-limited to `when:1d`; Horizon's `--hours` window controls the actual time filter. This allows the same sources to support both the initial backfill and daily updates.
+
+For the initial run, manually dispatch **Daily Horizon Summary** with `2160` hours. After that, leave the scheduled workflow at its default `24` hours. Use `168` hours for a manual recovery/backfill when needed. Weekly backfill is intentionally manual until cross-run historical deduplication is verified, to avoid publishing duplicate items.
