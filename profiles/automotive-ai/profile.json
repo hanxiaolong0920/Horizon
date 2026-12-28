@@ -2,7 +2,7 @@
   "id": "automotive-ai",
   "name": "Automotive AI Industry News",
   "display_names": {
-    "zh": "汽车 AI 产业"
+    "zh": "汽车 AI 新闻"
   },
   "match": "match.md",
   "analysis": "analysis.md",
@@ -23,13 +23,17 @@
       {
         "id": "technical_details",
         "type": "section",
-        "tools": ["web_search"],
+        "tools": [
+          "web_search"
+        ],
         "optional": true
       },
       {
         "id": "industry_impact",
         "type": "section",
-        "tools": ["web_search"],
+        "tools": [
+          "web_search"
+        ],
         "optional": true
       }
     ]
