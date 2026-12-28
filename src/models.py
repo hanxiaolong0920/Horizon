@@ -23,6 +23,7 @@ class SourceType(str, Enum):
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
+    SCHOLARLY = "scholarly"
 
 
 class SourceDefinition(NamedTuple):
@@ -44,6 +45,7 @@ SOURCE_REGISTRY = {
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
+    SourceType.SCHOLARLY.value: SourceDefinition("scholarly", item_fields=("queries",)),
 }
 
 # Source types that no longer have a working scraper and are excluded from
@@ -632,6 +634,26 @@ class GoogleNewsConfig(BaseModel):
     profile: ProfileRoute = None
 
 
+class ScholarlyQueryConfig(BaseModel):
+    """One topic/provider query against a scholarly metadata API."""
+
+    provider: Literal["openalex", "crossref", "semantic_scholar"]
+    query: str
+    enabled: bool = True
+    max_results: int = Field(default=40, ge=1, le=100)
+    category: Optional[str] = "automotive-research"
+    profile: ProfileRoute = "automotive-research"
+
+
+class ScholarlyConfig(BaseModel):
+    """Open scholarly metadata APIs; no credentials required for OpenAlex/Crossref."""
+
+    enabled: bool = True
+    queries: List[ScholarlyQueryConfig] = Field(default_factory=list)
+    semantic_scholar_api_key_env: str = "SEMANTIC_SCHOLAR_API_KEY"
+    crossref_mailto: Optional[str] = None
+
+
 class SourcesConfig(BaseModel):
     """All sources configuration."""
 
@@ -646,6 +668,7 @@ class SourcesConfig(BaseModel):
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None
+    scholarly: ScholarlyConfig = Field(default_factory=ScholarlyConfig)
 
     def enabled_target_counts(self) -> dict[str, int]:
         """Count configured targets, not empty source sections or fetched stories."""
@@ -660,6 +683,8 @@ class SourcesConfig(BaseModel):
                 count = sum(bool(value.strip()) for value in (*source.users, *source.keywords))
             elif isinstance(source, OpenBBConfig):
                 count = sum(w.enabled and bool(w.symbols) for w in source.watchlists)
+            elif isinstance(source, ScholarlyConfig):
+                count = sum(item.enabled and bool(item.query.strip()) for item in source.queries)
             elif isinstance(source, (GDELTConfig, GoogleNewsConfig)):
                 count = int(bool(source.query.strip()))
             elif definition.item_fields:
