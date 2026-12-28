@@ -16,7 +16,7 @@ from rich.progress import (
     TaskID,
     TextColumn,
 )
-from tenacity import retry, retry_if_exception_type, retry_if_not_exception_type, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, retry_if_exception_type, retry_if_not_exception_type, stop_after_attempt, wait_exponential
 
 from .client import AIClient
 from .errors import AIProviderUnavailableError
@@ -120,7 +120,11 @@ class ContentEnricher:
                     )
 
     @retry(
-        retry=retry_if_exception_type(Exception) & retry_if_not_exception_type(AIProviderUnavailableError),
+        retry=(
+            retry_if_exception_type(Exception)
+            & retry_if_not_exception_type(AIProviderUnavailableError)
+            & retry_if_exception(lambda exc: getattr(exc, "status_code", None) != 429)
+        ),
         stop=stop_after_attempt(3), wait=wait_exponential(min=2, max=10), reraise=True,
     )
     async def _complete(self, **kwargs: Any) -> str:
