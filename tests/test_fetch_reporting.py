@@ -27,6 +27,7 @@ from src.scrapers.reddit import RedditScraper
 from src.scrapers.telegram import TelegramScraper
 from src.scrapers.gdelt import GDELTScraper
 from src.scrapers.google_news import GoogleNewsScraper
+from src.scrapers.scholarly import ScholarlyScraper
 from src.scrapers.openbb import OpenBBScraper
 from src.scrapers.twitter import TwitterScraper
 from src.scrapers.twitter_playwright import TwitterPlaywrightScraper
@@ -89,6 +90,7 @@ def test_collector_wires_registered_sources(monkeypatch, mode, twitter) -> None:
         openbb={"watchlists": [{"name": "tech", "symbols": ["NVDA"]}]},
         gdelt={"enabled": True},
         google_news={"enabled": True},
+        scholarly={"queries": [{"provider": "openalex", "query": "vehicle control"}]},
     )
 
     scrapers = dict(collector._scrapers(Mock(spec=httpx.AsyncClient)))
@@ -97,6 +99,7 @@ def test_collector_wires_registered_sources(monkeypatch, mode, twitter) -> None:
     assert [type(scraper) for scraper in scrapers.values()] == [
         GitHubScraper, HackerNewsScraper, RSSScraper, RedditScraper, TelegramScraper,
         twitter, BlueskyScraper, OpenBBScraper, GDELTScraper, GoogleNewsScraper,
+        ScholarlyScraper,
     ]
     assert scrapers["RSS Feeds"]._extractors.get("trafilatura") is not None
 
