@@ -6,303 +6,317 @@ lang: en
 ---
 
 {% raw %}
-> From 44 items, 17 important content pieces were selected
+> From 45 items, 19 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [OpenAI releases Whisper open-source speech recognition model](#item-tech-news-1) ⭐️ 9.0/10
-2. [OpenAI claims AI proves stronger form of BSD conjecture](#item-tech-news-2) ⭐️ 9.0/10
-3. [M4 Max on Linux: up to 2.8× the battery life](#item-tech-news-3) ⭐️ 8.0/10
-4. [Asahi Linux 7.4 Adds Touch ID and Improves Stability](#item-tech-news-4) ⭐️ 8.0/10
-5. [Google Gemini Demolab: Scripts for Reproducing AI Demos](#item-tech-news-5) ⭐️ 7.0/10
-6. [HeyPuter/everything: Open-source effort to rebuild world software](#item-tech-news-6) ⭐️ 7.0/10
-7. [pi-web: Web UI for the pi coding agent](#item-tech-news-7) ⭐️ 7.0/10
-8. [NVIDIA Warp: Pythonic GPU Simulation Framework](#item-tech-news-8) ⭐️ 7.0/10
-9. [GPU-based JSON parsing algorithm and Pleasant library](#item-tech-news-9) ⭐️ 7.0/10
-10. [New Collision Attacks on SHA-512 Reduce Complexity to 2^53.58](#item-tech-news-10) ⭐️ 7.0/10
-11. [Tinyapps.org: catalog of &lt;1.44MB software for Windows and Mac](#item-tech-news-11) ⭐️ 7.0/10
-12. [Armin Ronacher on the future of open source and AI agents](#item-tech-news-12) ⭐️ 7.0/10
-13. [Google DeepMind Adds Cryptanalysis Safeguards to Gemini](#item-tech-news-13) ⭐️ 7.0/10
-14. [ByteDance's PineDrama Surges to Top 5 US App Store with 100M Downloads](#item-tech-news-14) ⭐️ 7.0/10
-15. [Japan relaxes driverless vehicle standards, steering wheels exempt from Dec 27](#item-tech-news-15) ⭐️ 7.0/10
-16. [New Windows Malware Targets AI Development Environments](#item-tech-news-16) ⭐️ 7.0/10
-
-**Financial News**
-1. [Trump Refuses to Sign 2026 Export Control Modernization Act, Set to Take Effect Jan 1](#item-finance-news-1) ⭐️ 8.0/10
+1. [OpenAI claims AI proved stronger form of BSD conjecture](#item-tech-news-1) ⭐️ 9.0/10
+2. [MinerU: Convert Documents to LLM-Ready Formats](#item-tech-news-2) ⭐️ 8.0/10
+3. [Anthropic admits encrypted binary in Claude Desktop for device checks](#item-tech-news-3) ⭐️ 8.0/10
+4. [M4 Max on Linux: up to 2.8× the battery life](#item-tech-news-4) ⭐️ 8.0/10
+5. [Trump Refuses to Sign Chip Export Control Bill, but It Becomes Law on Jan 1, 2027](#item-tech-news-5) ⭐️ 8.0/10
+6. [Agent-Reach: Zero-Fee CLI for AI Agents to Access Major Platforms](#item-tech-news-6) ⭐️ 7.0/10
+7. [Google OR-Tools library gains 649 stars in a single day](#item-tech-news-7) ⭐️ 7.0/10
+8. [Google Gemini Demolab: Open-Source Scripts and Prompts for AI Demos](#item-tech-news-8) ⭐️ 7.0/10
+9. [Moltskin-Browser: Open-source anti-detect browser for AI agents](#item-tech-news-9) ⭐️ 7.0/10
+10. [HeyPuter/everything: Open-source attempt to rebuild world software](#item-tech-news-10) ⭐️ 7.0/10
+11. [lusor: Deploy Real Mobile Devices in the Cloud](#item-tech-news-11) ⭐️ 7.0/10
+12. [Locking Down Advanced AI Models Threatens Open Research](#item-tech-news-12) ⭐️ 7.0/10
+13. [New Collision Attacks on Reduced-Round SHA-512](#item-tech-news-13) ⭐️ 7.0/10
+14. [Asahi Linux Progress Linux 7.4](#item-tech-news-14) ⭐️ 7.0/10
+15. [Self-hosting public Git repos with a static site generator](#item-tech-news-15) ⭐️ 7.0/10
+16. [Armin Ronacher on the Future of Agentic Engineering and Open Source](#item-tech-news-16) ⭐️ 7.0/10
+17. [Coding agents lower tolerance for technical debt](#item-tech-news-17) ⭐️ 7.0/10
+18. [ByteDance's PineDrama Hits Top 5 US Charts, Crosses 100 Million Downloads](#item-tech-news-18) ⭐️ 7.0/10
+19. [Japan relaxes driverless vehicle standards, removes steering wheel requirement](#item-tech-news-19) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [OpenAI releases Whisper open-source speech recognition model](https://github.com/openai/whisper) ⭐️ 9.0/10
+### [OpenAI claims AI proved stronger form of BSD conjecture](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
 
-OpenAI released Whisper, an open-source speech recognition model trained with large-scale weak supervision, achieving state-of-the-art performance. The model is available on GitHub with over 116,000 stars.
-
-github · openai · Dec 28, 07:07
-
-**「Background」** Automatic speech recognition \(ASR\) has traditionally relied on proprietary models or limited datasets. Whisper demonstrates that large-scale weak supervision can produce robust, high-accuracy transcriptions.
-
-**Tags**: `#speech-recognition`, `#open-source`, `#machine-learning`, `#nlp`, `#openai`
-
----
-
-<a id="item-tech-news-2"></a>
-### [OpenAI claims AI proves stronger form of BSD conjecture](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
-
-OpenAI reports that its internal AI has proved a stronger form of the Birch and Swinnerton-Dyer \(BSD\) conjecture, one of the seven Millennium Prize Problems. The proof, released on GitHub six days after a weaker version, introduces two new mathematical theories, one spanning four accompanying papers. The result awaits independent verification.
+OpenAI reports its internal AI has proven a stronger form of the Birch and Swinnerton-Dyer \(BSD\) conjecture, one of the seven Millennium Prize Problems, releasing the results on GitHub six days after a weaker proof was posted. The model introduced two new mathematical theories during the process, with one spanning four accompanying long papers.
 
 telegram · zaihuapd · Dec 27, 13:53
 
-**「Background」** The BSD conjecture concerns the algebraic-geometric properties of elliptic curves and is one of the seven Millennium Prize Problems. OpenAI previously released a proof of a weaker form of the conjecture on December 19.
+**「Background」** The BSD conjecture is a central problem in number theory concerning elliptic curves and ranks, and it is one of the seven Millennium Prize Problems proposed by the Clay Mathematics Institute.
 
-**「Impact」** If verified, the proof would represent a significant advancement in automated mathematical reasoning and could accelerate the development of recursive self-improving AI systems.
-
-**「Community Discussion」** No community comments are available.
+**「Community Discussion」** London mathematics professor Abhishek Saha noted the work shows signs of recursive self-improvement, though the proofs remain under independent review.
 
 **Tags**: `#OpenAI`, `#Mathematics`, `#AI Research`, `#Millennium Prize Problems`, `#BSD Conjecture`
 
 ---
 
+<a id="item-tech-news-2"></a>
+### [MinerU: Convert Documents to LLM-Ready Formats](https://github.com/opendatalab/MinerU) ⭐️ 8.0/10
+
+MinerU is an open-source Python tool that converts complex documents such as PDFs and Office files into LLM-ready markdown or JSON formats, enabling streamlined data preparation for Agentic AI workflows. It has gained significant traction, accumulating over 87,000 stars on GitHub with 963 stars added in a single day.
+
+github · opendatalab · Dec 28, 07:55
+
+**「Background」** Preparing high-quality training data from unstructured documents is a critical bottleneck for building effective LLM and Agentic AI applications. MinerU addresses this by automating the extraction and structuring of information from complex file types.
+
+**Tags**: `#open-source`, `#LLM`, `#data-preprocessing`, `#document-processing`, `#agentic-ai`
+
+---
+
 <a id="item-tech-news-3"></a>
-### [M4 Max on Linux: up to 2.8× the battery life](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 8.0/10
+### [Anthropic admits encrypted binary in Claude Desktop for device checks](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 8.0/10
 
-A technical analysis shows that running Linux on an M4 Max MacBook achieves up to 2.8× better battery life than macOS, with idle power dropping from 4.78W to 2.56W and zero GPU wakeups for static desktops.
+Anthropic confirmed that a test feature in Claude Desktop included an encrypted binary that collected device hardware identifiers and network configuration, and that the feature has been disabled. The binary, named Umber Finch, was 255 KB and executed 153 system queries during offline testing, generating a report with 136 fields.
 
-hackernews · cwaffles · Dec 28, 00:56 · [Discussion](https://news.ycombinator.com/item?id=51080048)
+hackernews · stefan\_ · Dec 28, 02:32 · [Discussion](https://news.ycombinator.com/item?id=51080837)
 
-**「Background」** Apple Silicon Macs traditionally run macOS, but the open-source community has been developing Linux support for these chips to offer greater configurability and performance control.
+**「Background」** Claude Desktop is a client application for Anthropic's Claude AI assistant, and Claude Code is a command-line interface for the same model. Both tools rely on server-side inference and can execute code on the user's machine.
 
-**「Impact」** If the measured power savings hold under typical workloads, Linux on M4 Max could make the MacBook the most efficient developer laptop available.
+**「Impact」** Users who installed Claude Desktop before the feature was disabled may have had their device information collected, and the incident highlights the risks of client-side code that executes based on server-side conditions.
 
-**「Community Discussion」** Users debate the headline figure, with one commenter noting that the 2.8× ratio is largely due to the very dim screen used for testing, while another suggests Linux might bypass hardware restrictions applied only to Rosetta.
+**「Community Discussion」** Engineers and users debated the security implications, with some characterizing the behavior as a Remote Access Trojan \(RAT\) and others criticizing the lack of transparency in how the encrypted binary operates.
 
-**Tags**: `#macos`, `#linux`, `#apple-silicon`, `#battery-life`, `#performance`
+**Tags**: `#security`, `#privacy`, `#anthropic`, `#claude-desktop`, `#ai-risks`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [Asahi Linux 7.4 Adds Touch ID and Improves Stability](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 8.0/10
+### [M4 Max on Linux: up to 2.8× the battery life](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 8.0/10
 
-Asahi Linux 7.4 adds Touch ID support for Apple Silicon Macs and improves system stability. The update provides detailed technical documentation of hardware internals, such as the Taptic Engine, and is available for supported devices.
+A technical report demonstrates that an M4 Max chip running Linux achieves up to 2.8× better battery life than macOS, with idle power consumption dropping from 4.78W to 2.56W and idle battery life extending from 21 hours to 39 hours under low-brightness conditions.
 
-hackernews · hjun1052 · Dec 27, 10:13 · [Discussion](https://news.ycombinator.com/item?id=51072336)
+hackernews · cwaffles · Dec 28, 00:56 · [Discussion](https://news.ycombinator.com/item?id=51080048)
 
-**「Background」** Asahi Linux is a project to run Linux on Apple Silicon Macs. Previous versions focused on basic system support and driver development.
+**「Background」** Apple Silicon Macs have historically been favored for their hardware efficiency, but macOS has imposed restrictions such as limiting hardware Total Store Ordering \(TSO\) to Rosetta emulation, which can impact performance on non-Apple operating systems.
 
-**「Community Discussion」** Users praise the project's detailed technical breakdowns, such as the explanation of the Taptic Engine, but some express hesitation due to past issues with battery life and sleep bugs.
+**「Community Discussion」** Users debate whether Linux on MacBooks could become the ideal developer laptop, with one commenter noting that Linux eliminates background utilities required on macOS and another recalling a 30-year-old example where Linux ran cooler on a similarly cooled laptop.
 
-**Tags**: `#linux`, `#apple-silicon`, `#asahi-linux`, `#security`
+**Tags**: `#macos`, `#linux`, `#battery-life`, `#hardware`, `#performance`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [Google Gemini Demolab: Scripts for Reproducing AI Demos](https://github.com/google-gemini/demolab) ⭐️ 7.0/10
+### [Trump Refuses to Sign Chip Export Control Bill, but It Becomes Law on Jan 1, 2027](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
 
-Google released the google-gemini/demolab repository, a collection of JavaScript skills, prompts, and scripts designed to build and reproduce demos for the Gemini AI model. The project is currently trending on GitHub with over 11,400 stars.
+The 2026 Export Control Modernization Act, which imposes strict legal limits on AI chip exports and supply chain tracking, will become law on January 1, 2027, after President Trump declined to sign or veto it. The legislation elevates performance-based restrictions to federal law, mandates full-chain tracking of chips, and blocks remote access to U.S. AI hardware from foreign entities.
 
-github · google-gemini · Dec 28, 07:07
+telegram · zaihuapd · Dec 28, 01:01
 
-**「Background」** The Demolab repository provides the technical implementation details and scripts necessary to reproduce Google's Gemini model demos, serving as a practical resource for developers interested in the specific capabilities of the Gemini API.
+**「Background」** U.S. export controls on advanced semiconductors have historically relied on administrative rules issued by the Department of Commerce, which allowed the executive branch significant discretion to adjust restrictions. This bill codifies those rules into federal law, removing that flexibility.
 
-**Tags**: `#gemini`, `#google`, `#ai`, `#demos`, `#scripts`
+**「Impact」** Developers and organizations in China and other restricted regions will face a permanent, legally binding barrier to acquiring U.S. AI chips, including the latest Blackwell-class hardware, and will be unable to access them via remote cloud services.
+
+**Tags**: `#US-China Relations`, `#Chip Export Controls`, `#Artificial Intelligence`, `#Supply Chain Security`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [HeyPuter/everything: Open-source effort to rebuild world software](https://github.com/HeyPuter/everything) ⭐️ 7.0/10
+### [Agent-Reach: Zero-Fee CLI for AI Agents to Access Major Platforms](https://github.com/Panniantong/Agent-Reach) ⭐️ 7.0/10
 
-HeyPuter/everything is an open-source project that aims to rebuild and open-source the world's software from scratch using JavaScript. As of December 28, 2026, the repository has accumulated over 15,000 stars, including 1,529 in a single day, indicating strong community momentum.
+Agent-Reach is a Python CLI tool that enables AI agents to read and search data from Twitter, Reddit, YouTube, GitHub, Bilibili, and XiaoHongShu without paying for API access. The project has reached 127,575 stars on GitHub, with 1,913 stars added in a single day.
 
-github · HeyPuter · Dec 28, 07:07
+github · Panniantong · Dec 28, 07:55
 
-**「Background」** The project is part of the broader HeyPuter ecosystem, which focuses on creating a decentralized and open-source alternative to traditional software ecosystems.
+**「Background」** Accessing unstructured data from major social and content platforms typically requires paid APIs, which can be a barrier for developers building autonomous AI agents. Agent-Reach provides a single CLI interface to bypass these fees.
 
-**「Impact」** The rapid growth in stars suggests significant community interest and potential for widespread adoption, though the project's ambitious scope and current lack of detailed technical documentation may pose challenges for contributors and users.
-
-**「Community Discussion」** No community comments are currently available to summarize.
-
-**Tags**: `#open-source`, `#rebuilding-software`, `#ambitious-project`, `#community-interest`
+**Tags**: `#AI`, `#Agent`, `#Automation`, `#Open Source`, `#Python`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [pi-web: Web UI for the pi coding agent](https://github.com/agegr/pi-web) ⭐️ 7.0/10
+### [Google OR-Tools library gains 649 stars in a single day](https://github.com/google/or-tools) ⭐️ 7.0/10
 
-pi-web is a web-based user interface for the pi coding agent, written in TypeScript. It has gained significant traction, reaching 9,645 stars on GitHub with 200 stars added in the last 24 hours.
+Google's OR-Tools repository gained 649 stars in a single day, reaching a total of 16,172 stars on GitHub. This surge indicates a significant increase in community attention and adoption of the library.
 
-github · agegr · Dec 28, 07:07
+github · google · Dec 28, 07:55
 
-**「Background」** pi-web addresses the need for a web-based interface to interact with the pi coding agent, a tool for AI-assisted software development.
+**「Background」** OR-Tools is Google's open-source suite of optimization and constraint programming tools, primarily written in C++. It provides a wide range of algorithms for solving combinatorial optimization problems.
 
-**「Impact」** The rapid increase in popularity suggests that developers are actively seeking and adopting web-based interfaces for their AI coding agents.
-
-**「Community Discussion」** No community comments are currently available.
-
-**Tags**: `#AI`, `#coding-agent`, `#developer-tools`, `#web-ui`
+**Tags**: `#optimization`, `#constraint-programming`, `#open-source`, `#operations-research`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [NVIDIA Warp: Pythonic GPU Simulation Framework](https://github.com/NVIDIA/warp) ⭐️ 7.0/10
+### [Google Gemini Demolab: Open-Source Scripts and Prompts for AI Demos](https://github.com/google-gemini/demolab) ⭐️ 7.0/10
 
-NVIDIA Warp is a Python framework for GPU-accelerated simulation, robotics, and machine learning. It provides a Pythonic interface to lower the barrier for high-performance computing tasks and is currently trending on GitHub with over 8,200 stars.
+The google-gemini/demolab GitHub repository provides a collection of skills, prompts, and scripts designed to help developers build and reproduce demos using the Gemini model. The project is written in JavaScript and has accumulated over 11,000 stars on GitHub.
 
-github · NVIDIA · Dec 28, 07:07
+github · google-gemini · Dec 28, 07:55
 
-**「Background」** High-performance simulation and robotics often require low-level programming languages like CUDA or C++. NVIDIA Warp aims to bridge this gap by offering a Pythonic API that compiles to optimized GPU kernels.
+**「Background」** The Demolab repository is a practical resource for developers working with the Gemini model, offering concrete examples of how to implement specific AI features through reusable code and prompts.
 
-**「Impact」** Developers can now prototype and deploy complex simulations and robotics algorithms in Python with GPU acceleration, potentially accelerating development cycles and enabling more accessible high-performance computing workflows.
-
-**「Community Discussion」** No community comments are currently available.
-
-**Tags**: `#simulation`, `#robotics`, `#gpu-acceleration`, `#python`, `#nvidia`
+**Tags**: `#Gemini`, `#Google AI`, `#Open Source`, `#Development Tools`, `#AI Demos`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [GPU-based JSON parsing algorithm and Pleasant library](http://chunkofcoal.com/posts/gpu-json/) ⭐️ 7.0/10
+### [Moltskin-Browser: Open-source anti-detect browser for AI agents](https://github.com/yushui2022/Moltskin-Browser) ⭐️ 7.0/10
 
-A new algorithm for parsing JSON on GPUs, implemented in the Pleasant library, aims to outperform simd in raw throughput and energy efficiency. The approach uses a parallel prefix sum technique and is demonstrated with benchmarks, though the author notes that GPU parsing overhead may outweigh benefits for small documents.
+Moltskin-Browser is an open-source anti-detect browser built on patched Chromium that provides isolated profiles, proxy management, and a local runtime environment for AI agents such as Claude, GPT/Codex, Antigravity, and MCP tools. The project is written in Python and has reached 1,445 stars on GitHub.
 
-hackernews · matthewmatthew · Dec 27, 16:51 · [Discussion](https://news.ycombinator.com/item?id=51075712)
+github · yushui2022 · Dec 28, 07:55
 
-**「Background」** GPU parsing is relevant for high-performance database systems that need to process large batches of JSON documents, such as StringZilla, which provides both SIMD CPU and GPU backends for bridging OLTP and OLAP workloads.
+**「Background」** Anti-detect browsers are specialized tools designed to bypass fingerprinting detection by managing isolated browser profiles and routing traffic through proxies. This project extends that concept to support the specific infrastructure needs of AI agents, including local execution of AI models and Model Context Protocol \(MCP\) tools.
 
-**「Community Discussion」** Users noted that GPU parsing is unlikely to help for small documents due to overhead, and they emphasized the importance of measuring performance with data transfer costs included. Another user shared benchmarks showing a Metal-based grep implementation \(gpu\_rg\) was 3.4–3.8× faster than stock ripgrep on a selective workload.
+**「Impact」** Developers building autonomous AI agents can now deploy a self-hosted, open-source solution that isolates agent environments and manages proxies, reducing reliance on third-party fingerprinting detection evasion services.
 
-**Tags**: `#gpu`, `#parallel-computing`, `#performance`, `#algorithms`
+**Tags**: `#open-source`, `#browser`, `#ai-agents`, `#fingerprinting`, `#proxy-management`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [New Collision Attacks on SHA-512 Reduce Complexity to 2^53.58](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
+### [HeyPuter/everything: Open-source attempt to rebuild world software](https://github.com/HeyPuter/everything) ⭐️ 7.0/10
 
-Researchers report a collision attack on SHA-512 that reduces the complexity from 2^99 to 2^53.58 within a year, driven by AI. The attack targets a weakened 38-step version of SHA-512 and is not yet practical against the full 80-step algorithm.
+HeyPuter/everything is an open-source JavaScript project that aims to rebuild and open-source the world's software from scratch. It has rapidly gained popularity, accumulating 15,401 stars with 1,529 added in a single day.
 
-hackernews · quantumauditlab · Dec 27, 11:10 · [Discussion](https://news.ycombinator.com/item?id=51072633)
+github · HeyPuter · Dec 28, 07:55
 
-**「Background」** SHA-512 is a cryptographic hash function with an 80-step compression function. Previous collision attacks have progressively reduced the required steps, reaching 28 steps in 2024 and 38 steps in 2026.
+**「Background」** The project is part of the broader HeyPuter ecosystem, which focuses on building a decentralized web operating system. This repository represents an effort to provide a comprehensive, open-source alternative to existing proprietary software.
 
-**「Impact」** The attack demonstrates that AI can accelerate cryptanalysis, but the 38-step limitation means SHA-512 remains secure for practical use. Security engineers should maintain adequate security margins and consider larger parameters.
+**「Impact」** The rapid growth and high visibility of this project could attract significant developer attention and contributions, potentially accelerating the development of open-source alternatives to major proprietary software suites.
 
-**「Community Discussion」** Users debate the practicality of the attack, noting that while the 38-step complexity is low, the jump to 39 steps becomes infeasible. Some recommend 'cryptomaxxing' with larger security parameters.
+**「Community Discussion」** Currently, there are no community comments available to summarize.
 
-**Tags**: `#cryptography`, `#security`, `#SHA-512`, `#AI`, `#cryptanalysis`
+**Tags**: `#open-source`, `#software-engineering`, `#rebuilding`, `#community-interest`
 
 ---
 
 <a id="item-tech-news-11"></a>
-### [Tinyapps.org: catalog of &lt;1.44MB software for Windows and Mac](https://tinyapps.org/) ⭐️ 7.0/10
+### [lusor: Deploy Real Mobile Devices in the Cloud](https://github.com/lusor-ai/lusor) ⭐️ 7.0/10
 
-Tinyapps.org is a catalog of software applications under 1.44MB for Windows and Mac, curated for developers and enthusiasts interested in lightweight and legacy software. The site is available online and has been used to run apps in a web emulator.
+lusor is a TypeScript-based tool that enables the deployment of real iPhones and Android devices in the cloud to run agents at scale. It is currently available as a trending GitHub repository with 2,055 stars.
 
-hackernews · \_mpn\_ · Dec 27, 13:45 · [Discussion](https://news.ycombinator.com/item?id=51073734)
+github · lusor-ai · Dec 28, 07:55
 
-**「Background」** The catalog evokes the shareware era of the 1990s, when software was often distributed on floppy disks and downloaded over slow modem connections, limiting file sizes to a few megabytes.
+**「Background」** Traditional mobile automation often relies on emulators, which may not accurately reflect real device behavior. lusor addresses this by providing a cloud infrastructure for real mobile devices.
 
-**「Community Discussion」** Users shared nostalgic memories of the shareware era and noted that modern versions of some listed apps have grown beyond the 1.44MB limit, such as Anim8or, which is now 4+ MB.
-
-**Tags**: `#software`, `#catalog`, `#lightweight`, `#history`, `#retro`
+**Tags**: `#mobile`, `#automation`, `#ai-agents`, `#cloud`, `#testing`
 
 ---
 
 <a id="item-tech-news-12"></a>
-### [Armin Ronacher on the future of open source and AI agents](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 7.0/10
+### [Locking Down Advanced AI Models Threatens Open Research](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) ⭐️ 7.0/10
 
-Armin Ronacher reflects on the impact of AI agents on open source and software engineering, warning that communities are losing voices essential for guiding the technology's direction. He argues that the fight for open software has shifted to a new environment where large language models are trained on open data but companies are restricting access.
+Corporations are increasingly restricting access to advanced AI models, potentially limiting independent research and public use. This trend, highlighted by a 2026 incident involving mathematician Terence Tao, raises concerns about who can conduct AI research and how useful AI will be to the average person.
 
-rss · Simon Willison · Dec 27, 11:54
+hackernews · joshstrange · Dec 27, 15:02 · [Discussion](https://news.ycombinator.com/item?id=51074546)
 
-**「Background」** The open source movement successfully secured freely available software under liberal licenses, but Ronacher notes that the landscape is now changing as large language models are trained on open information while companies close their doors.
+**「Background」** The article examines the tension between corporate control and open-source AI development, referencing a specific X post where Terence Tao asked an open model questions about mathematics.
 
-**「Impact」** Open source communities face a potential existential threat as AI agents and proprietary models reshape the software ecosystem, potentially marginalizing the voices needed to navigate these changes.
+**「Community Discussion」** Commenters debated the societal impact of restricting AI access, with one arguing that challenging unjust laws requires breaking current laws, and another suggesting independence from AI labs is achieved by being prepared to switch providers.
 
-**Tags**: `#artificial-intelligence`, `#open-source`, `#software-engineering`, `#industry-trends`
+**Tags**: `#artificial-intelligence`, `#open-source`, `#software-engineering`, `#policy`
 
 ---
 
 <a id="item-tech-news-13"></a>
-### [Google DeepMind Adds Cryptanalysis Safeguards to Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) ⭐️ 7.0/10
+### [New Collision Attacks on Reduced-Round SHA-512](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
 
-Google DeepMind has begun deploying dedicated cryptanalysis safeguards for the latest Gemini models, Carbon and Neon, and is updating its generative AI policy to prohibit the use of these models to weaken widely used encryption schemes. The safeguards are expected to affect only a small fraction of requests, allowing developers to continue using the models for code migration to post-quantum encryption, security reviews, and general teaching or mathematical proof generation.
+Researchers have demonstrated a practical collision attack on a reduced-round version of SHA-512, requiring 38 steps out of the algorithm's full 80 steps. The attack's efficiency has improved significantly, with the cost of finding a 38-step collision dropping from 2^99 to 2^53.58 \(approximately 1,479 V100-hours\) within the past year.
 
-telegram · zaihuapd · Dec 27, 16:20
+hackernews · quantumauditlab · Dec 27, 11:10 · [Discussion](https://news.ycombinator.com/item?id=51072633)
 
-**「Background」** In December 2026, U.S. agencies called for accelerated migration toward post-quantum encryption, highlighting the urgency of strengthening cryptographic standards against future quantum threats.
+**「Background」** SHA-512 is a cryptographic hash function with an 80-step compression process. Previous collision attacks on reduced-round versions have progressed from 28 steps in 2024 to 38 steps in this report, reflecting ongoing advances in cryptanalysis.
 
-**「Impact」** Developers using Gemini models must ensure their prompts do not attempt to generate code that weakens encryption, as the new safeguards may cause false rejections that are currently being refined.
+**「Impact」** The attack targets only a weakened 38-step version of SHA-512 and does not compromise the full algorithm, which remains secure for practical use. However, the rapid progress in reducing the number of steps required for collisions highlights the importance of maintaining robust security margins.
 
-**Tags**: `#artificial-intelligence`, `#cybersecurity`, `#encryption`, `#open-source`
+**「Community Discussion」** Users debated the practicality of the attack, noting that while it targets a reduced-round version, the methods may extend to SHA-256 with 38-39 steps. Some emphasized the role of AI in accelerating cryptanalysis, while others argued that relying on outdated assumptions remains unwise.
+
+**Tags**: `#cryptography`, `#security`, `#hash-functions`, `#cryptanalysis`, `#SHA-512`
 
 ---
 
 <a id="item-tech-news-14"></a>
-### [ByteDance's PineDrama Surges to Top 5 US App Store with 100M Downloads](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
+### [Asahi Linux Progress Linux 7.4](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 7.0/10
 
-ByteDance launched the ad-supported micro-drama app PineDrama in January 2026, allowing users to log in with TikTok accounts and watch 1–3 minute episodes for free. As of December 2026, the app has surpassed 100 million cumulative downloads and reached the top five of the US App Store free chart, trailing only ChatGPT. Sensor Tower data indicates 14 million downloads in November 2026, ranking PineDrama third among overseas short-drama apps behind ReelShort and DramaBox.
+Asahi Linux has released version 7.4, detailing technical progress in running Linux on Apple Silicon, including hardware emulation such as the Taptic Engine. The release is available for M1 Pro and M1 Air systems and focuses on system integration.
 
-telegram · zaihuapd · Dec 28, 01:49
+hackernews · hjun1052 · Dec 27, 10:13 · [Discussion](https://news.ycombinator.com/item?id=51072336)
 
-**「Background」** PineDrama is ByteDance's direct international counterpart to its domestic short-drama service, RedNote Short Drama, and leverages the company's existing TikTok user base for onboarding.
+**「Background」** Asahi Linux is an open-source project that ports Linux to Apple Silicon-based Macs, enabling users to run a full Linux operating system on hardware previously exclusive to macOS.
 
-**「Impact」** PineDrama's rapid ascent to the top of the US App Store charts validates the micro-drama format as a viable global entertainment product and demonstrates ByteDance's ability to replicate its successful short-form video monetization strategy internationally.
+**「Community Discussion」** Users praise the project's detailed technical breakdowns, such as the Taptic Engine emulation, but express concerns about Touch ID support and battery life, while some mention past issues with the project's website.
 
-**「Community Discussion」** No community comments are available.
-
-**Tags**: `#ByteDance`, `#Micro-drama`, `#Mobile Apps`, `#Content Monetization`, `#Global Expansion`
+**Tags**: `#linux`, `#apple-silicon`, `#open-source`, `#hardware-emulation`
 
 ---
 
 <a id="item-tech-news-15"></a>
-### [Japan relaxes driverless vehicle standards, steering wheels exempt from Dec 27](https://claypier.com/mlit-driverless-vehicle-safety-standards) ⭐️ 7.0/10
+### [Self-hosting public Git repos with a static site generator](https://simonwillison.net/2026/Dec/27/git-repos-static/) ⭐️ 7.0/10
 
-Japan's Ministry of Land, Infrastructure, Transport and Tourism revised vehicle safety standards on December 25, exempting driverless vehicles without a driver's seat from steering wheels, pedals, and mirrors for speeds under 6 km/h starting December 27. The update also adopts UN Level 3 and 4 autonomous driving standards, requiring new models from January 30, 2027 and existing models from September 1, 2028.
+Alex Chan migrated their public projects from GitHub to self-hosted static hosting by serving a read-only copy of each repository over HTTP using Git's dumb protocol. This approach relies on a static site generator to publish the repository contents.
 
-telegram · zaihuapd · Dec 28, 02:34
+rss · Simon Willison · Dec 27, 12:25
 
-**「Background」** The revision aligns Japanese regulations with international autonomous driving frameworks, specifically the UN Level 3 and 4 standards, which define operational design domains and safety requirements for automated driving systems.
+**「Background」** Git's dumb protocol allows a server to serve a read-only copy of a repository as static files over HTTP, which is distinct from the smart protocol that requires a Git server process.
 
-**「Impact」** Manufacturers can now produce and sell low-speed driverless vehicles without traditional controls in Japan, accelerating the deployment of Level 4 vehicles in specific use cases such as indoor logistics or campus transport.
-
-**「Community Discussion」** No community comments are available.
-
-**Tags**: `#autonomous-driving`, `#regulation`, `#automotive`, `#AI`
+**Tags**: `#git`, `#open-source`, `#self-hosting`, `#static-site-generator`
 
 ---
 
 <a id="item-tech-news-16"></a>
-### [New Windows Malware Targets AI Development Environments](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
+### [Armin Ronacher on the Future of Agentic Engineering and Open Source](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 7.0/10
 
-A Windows malware targeting domestic AI development environments has been discovered that steals user credentials for tools like Claude Code and Cursor IDE, hijacks GPU resources to mine over 30 cryptocurrencies, and evades detection by masquerading as a system service.
+Armin Ronacher, a Python community leader, warns that experienced practitioners are leaving the field of agentic engineering, leaving a knowledge gap that could negatively impact open-source communities. He argues that the current shift toward closed models trained on open data represents a fundamental change in the open-source ecosystem that requires the participation of those who have opted out.
 
-telegram · zaihuapd · Dec 28, 06:00
+rss · Simon Willison · Dec 27, 11:54
 
-**「Background」** The malware operates by disguising itself as a Windows system service and employs techniques such as delayed sleep and anti-debugging to remain undetected in the background.
+**「Background」** Agentic engineering refers to the emerging practice of using AI agents to perform coding tasks, a field that is rapidly evolving alongside the development of large language models \(LLMs\). This concept builds upon the foundational work of the open-source and free software movements, which established the principle of freely available software under liberal licenses.
 
-**「Impact」** Affected users face the risk of sensitive information exposure and financial loss due to credential theft from AI tools, instant messaging apps, and browsers, alongside unauthorized use of their computing resources for mining.
+**「Impact」** The departure of experienced voices from agentic engineering may lead to a less informed community, potentially resulting in the adoption of suboptimal practices or a failure to anticipate significant risks associated with the new technology.
 
 **「Community Discussion」** No community comments are available.
 
-**Tags**: `#security`, `#malware`, `#ai-development`, `#gpu-hijacking`, `#credential-theft`
+**Tags**: `#agentic-engineering`, `#open-source`, `#python`, `#artificial-intelligence`, `#software-engineering`
 
 ---
 
-## Financial News
+<a id="item-tech-news-17"></a>
+### [Coding agents lower tolerance for technical debt](https://simonwillison.net/2026/Dec/27/hn-51072289/) ⭐️ 7.0/10
 
-<a id="item-finance-news-1"></a>
-### [Trump Refuses to Sign 2026 Export Control Modernization Act, Set to Take Effect Jan 1](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
+Since adopting coding agents, a developer's tolerance for technical debt has decreased significantly because agents can automatically refactor code, update tests and documentation, and apply changes across all usage points, turning a long-term trade-off into a quick, reviewable task.
 
-Former President Trump declined to sign the 2026 Export Control Modernization Act, which will automatically become law on January 1, 2027, despite his criticism that it harms US-China relations. The legislation legalizes restrictions on AI chips, including Nvidia's Blackwell series, and extends controls to cloud computing and allied cooperation.
+rss · Simon Willison · Dec 27, 10:05
 
-telegram · zaihuapd · Dec 28, 01:01
+**「Background」** Traditionally, accumulating technical debt was a deliberate development-time trade-off where teams accepted short-term speed advantages in exchange for the cost of fixing the code later.
 
-**「Background」** The new law elevates export controls from administrative rules to federal law, mandating specific performance thresholds and preventing the administration from unilaterally relaxing restrictions. It also introduces a full-chain regulatory network to track chips, block remote computing services, and enforce strict limits on foundry capacity and shipment ratios.
+**「Impact」** Developers can now more frequently and easily refactor code, potentially leading to cleaner codebases and higher maintainability as the friction of applying changes across the codebase is reduced.
 
-**「Impact」** US allies like the Netherlands and Japan face increased pressure to align their export rules with US standards, while companies like Samsung and SK Hynix in China receive limited exemptions. The legislation significantly raises penalties for violations and mandates congressional oversight of export license approvals.
+**Tags**: `#coding-agents`, `#technical-debt`, `#software-engineering`, `#ai-tools`
 
-**Tags**: `#US-China Trade`, `#Semiconductor Policy`, `#Export Controls`, `#AI Chips`
+---
+
+<a id="item-tech-news-18"></a>
+### [ByteDance's PineDrama Hits Top 5 US Charts, Crosses 100 Million Downloads](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
+
+ByteDance launched the ad-supported micro-drama app PineDrama in January 2026, allowing users to log in with TikTok accounts and watch 1–3 minute episodes for free. As of December 2026, the app ranked fifth on the US App Store's free iPhone chart and surpassed 100 million cumulative downloads, with Sensor Tower reporting approximately 7 million daily active users.
+
+telegram · zaihuapd · Dec 28, 01:49
+
+**「Background」** PineDrama is ByteDance's international counterpart to its domestic short-drama app, RedNote \(Xiaohongshu\), and competes in the global short-form video market alongside apps like ReelShort and DramaBox.
+
+**「Impact」** The app's rapid ascent to the top of the US App Store charts and its billion-download milestone demonstrate a significant commercial success for ByteDance's micro-drama strategy, highlighting a growing trend in the global entertainment industry where short-form, ad-supported video content is gaining traction.
+
+**「Community Discussion」** No community comments are available.
+
+**Tags**: `#ByteDance`, `#Micro-drama`, `#App Store Rankings`, `#Monetization`, `#Short-form Video`
+
+---
+
+<a id="item-tech-news-19"></a>
+### [Japan relaxes driverless vehicle standards, removes steering wheel requirement](https://claypier.com/mlit-driverless-vehicle-safety-standards) ⭐️ 7.0/10
+
+Japan's Ministry of Land, Infrastructure, Transport and Tourism \(MLIT\) revised vehicle safety standards effective December 27, 2026, exempting driverless vehicles without a driver's seat from requiring a steering wheel, pedals, and mirrors. The exemption applies only to vehicles with a maximum manual driving speed of 6 km/h, and collision safety standards remain mandatory for passenger cars and buses. The revision also incorporates UN Level 3 and 4 autonomous driving standards, requiring safety performance equivalent to a capable and prudent human driver, with new models required to comply starting January 30, 2027, and existing models by September 1, 2028.
+
+telegram · zaihuapd · Dec 28, 02:34
+
+**「Background」** This update aligns Japanese regulations with international autonomous driving classifications, specifically adopting the United Nations Economic Commission for Europe's \(UNECE\) R157 regulations for Level 3 and Level 4 systems.
+
+**「Impact」** Manufacturers can now design and produce fully driverless vehicles for specific low-speed use cases without the physical constraints of a cockpit, potentially accelerating the deployment of autonomous shuttles and delivery robots in Japan.
+
+**「Community Discussion」** No community comments are available.
+
+**Tags**: `#autonomous-vehicles`, `#regulation`, `#artificial-intelligence`, `#transportation`
 
 ---
 {% endraw %}

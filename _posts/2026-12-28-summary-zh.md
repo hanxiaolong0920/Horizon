@@ -6,305 +6,319 @@ lang: zh
 ---
 
 {% raw %}
-> 从 44 条内容中筛选出 17 条重要资讯。
+> 从 45 条内容中筛选出 19 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [OpenAI 发布 Whisper 开源语音识别模型](#item-tech-news-1) ⭐️ 9.0/10
-2. [OpenAI 宣称 AI 已证明 BSD 猜想更强形式](#item-tech-news-2) ⭐️ 9.0/10
-3. [M4 Max 在 Linux 上电池续航提升 2.8 倍](#item-tech-news-3) ⭐️ 8.0/10
-4. [Asahi Linux 发布 Linux 7.4：支持 Touch ID 并提升系统稳定性](#item-tech-news-4) ⭐️ 8.0/10
-5. [Google Gemini 演示构建工具库](#item-tech-news-5) ⭐️ 7.0/10
-6. [HeyPuter/everything：从零开始开源重建全球软件](#item-tech-news-6) ⭐️ 7.0/10
-7. [pi-web：pi 编码代理的 Web 界面](#item-tech-news-7) ⭐️ 7.0/10
-8. [NVIDIA Warp：用于 GPU 加速仿真与机器学习的 Python 框架](#item-tech-news-8) ⭐️ 7.0/10
-9. [GPU JSON 解析算法与 Pleasant 库](#item-tech-news-9) ⭐️ 7.0/10
-10. [SHA-512 碰撞攻击复杂度大幅降低](#item-tech-news-10) ⭐️ 7.0/10
-11. [Tinyapps.org：轻量级软件目录](#item-tech-news-11) ⭐️ 7.0/10
-12. [Armin Ronacher 对代理工程与开源未来的反思](#item-tech-news-12) ⭐️ 7.0/10
-13. [Google DeepMind 为 Gemini 模型部署密码分析防护](#item-tech-news-13) ⭐️ 7.0/10
-14. [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](#item-tech-news-14) ⭐️ 7.0/10
-15. [日本放宽无驾驶座自动驾驶车标准](#item-tech-news-15) ⭐️ 7.0/10
-16. [中国发现针对 AI 开发环境的木马病毒，窃取凭据并盗用算力](#item-tech-news-16) ⭐️ 7.0/10
-
-**财经新闻**
-1. [特朗普拒绝签署但未否决，2026 年芯片出口管制法案将于 1 月 1 日自动生效](#item-finance-news-1) ⭐️ 8.0/10
+1. [OpenAI 宣称 AI 已证明 BSD 猜想更强形式](#item-tech-news-1) ⭐️ 9.0/10
+2. [MinerU：将复杂文档转换为 LLM 就绪格式的开源工具](#item-tech-news-2) ⭐️ 8.0/10
+3. [Anthropic 承认 Claude Desktop 内置设备检查模块](#item-tech-news-3) ⭐️ 8.0/10
+4. [M4 Max 在 Linux 上的电池续航提升至 2.8 倍](#item-tech-news-4) ⭐️ 8.0/10
+5. [特朗普拒签芯片出口管制法案，但将于 2027 年 1 月 1 日自动生效](#item-tech-news-5) ⭐️ 8.0/10
+6. [Agent-Reach：零 API 费用让 AI 代理访问多平台数据](#item-tech-news-6) ⭐️ 7.0/10
+7. [Google OR-Tools 库 GitHub 星标数激增](#item-tech-news-7) ⭐️ 7.0/10
+8. [Google Gemini Demolab：用于构建和复现 Gemini 模型演示的技能、提示词和脚本](#item-tech-news-8) ⭐️ 7.0/10
+9. [Moltskin-Browser：面向 AI 代理的开源反指纹浏览器](#item-tech-news-9) ⭐️ 7.0/10
+10. [HeyPuter/everything：从零开始开源重建全球软件](#item-tech-news-10) ⭐️ 7.0/10
+11. [lusor-ai/lusor：在云端大规模部署真实移动设备](#item-tech-news-11) ⭐️ 7.0/10
+12. [锁定未来：高级 AI 模型控制与开放研究的隐忧](#item-tech-news-12) ⭐️ 7.0/10
+13. [针对 SHA-512 的实用碰撞攻击](#item-tech-news-13) ⭐️ 7.0/10
+14. [Asahi Linux 发布 7.4 版本，Apple Silicon 硬件模拟取得进展](#item-tech-news-14) ⭐️ 7.0/10
+15. [使用静态站点生成器发布 Git 仓库](#item-tech-news-15) ⭐️ 7.0/10
+16. [Armin Ronacher 对代理工程与开源未来的反思](#item-tech-news-16) ⭐️ 7.0/10
+17. [使用编码代理后对技术债务的容忍度显著降低](#item-tech-news-17) ⭐️ 7.0/10
+18. [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](#item-tech-news-18) ⭐️ 7.0/10
+19. [日本放宽自动驾驶车标准，12 月 27 日起免装方向盘](#item-tech-news-19) ⭐️ 7.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [OpenAI 发布 Whisper 开源语音识别模型](https://github.com/openai/whisper) ⭐️ 9.0/10
-
-OpenAI 于 2026 年 12 月 28 日发布了 Whisper，这是一个通过大规模弱监督训练的鲁棒语音识别模型。该模型在 GitHub 上获得了超过 11.6 万星标，并在当天新增了 204 个星标。
-
-github · openai · 12月28日 07:07
-
-**「背景」** Whisper 是 OpenAI 在自动语音识别（ASR）领域的一项重要突破，它利用大规模弱监督技术实现了高精度的转录能力。
-
-**「影响」** Whisper 为开发者和研究人员提供了一个开源的高精度转录工具，挑战了专有模型的垄断地位。
-
-**「社区讨论」** 目前暂无社区评论可用。
-
-**标签**: `#speech-recognition`, `#open-source`, `#machine-learning`, `#nlp`, `#openai`
-
----
-
-<a id="item-tech-news-2"></a>
 ### [OpenAI 宣称 AI 已证明 BSD 猜想更强形式](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
 
-OpenAI 宣称其内部 AI 已证明 BSD 猜想的更强形式，这是七大千禧年大奖难题之一。该证明于 12 月 19 日提出较弱形式后仅 6 天发布，并附带两个新数学理论，其中一篇配套长文篇幅较长。目前该结果仍需独立审查和验证。
+OpenAI 宣称其内部 AI 已证明伯奇和斯温纳顿-戴尔猜想（BSD 猜想）的更强形式，这是七大千禧年大奖难题之一。证明结果已发布在 GitHub 上，距其 12 月 19 日提出较弱形式的证明仅隔 6 天。该模型在证明过程中提出了两个新数学理论，其中一个理论单独就横跨 4 篇配套长文。
 
 telegram · zaihuapd · 12月27日 13:53
 
-**「背景」** BSD 猜想（伯奇和斯温纳顿-戴尔猜想）是七大千禧年大奖难题之一，与椭圆曲线的算术性质密切相关。
+**「背景」** BSD 猜想是七大千禧年大奖难题之一，长期以来一直是数论领域的重要未解问题。OpenAI 在 12 月 19 日曾提出该猜想较弱形式的证明，此次进展被视为对先前工作的延续与深化。
 
-**「社区讨论」** 目前尚无社区评论可供分析。
+**「影响」** OpenAI 的 AI 在证明过程中提出的两个新数学理论，特别是那个横跨 4 篇长文的理论，可能为解决 BSD 猜想及相关的数论问题提供新的工具和视角。
+
+**「社区讨论」** 目前暂无社区评论可供参考。
 
 **标签**: `#OpenAI`, `#Mathematics`, `#AI Research`, `#Millennium Prize Problems`, `#BSD Conjecture`
 
 ---
 
+<a id="item-tech-news-2"></a>
+### [MinerU：将复杂文档转换为 LLM 就绪格式的开源工具](https://github.com/opendatalab/MinerU) ⭐️ 8.0/10
+
+MinerU 是一个开源工具，可将 PDF 和 Office 文档等复杂文档转换为 LLM 可用的 Markdown 或 JSON 格式，以支持 Agentic 工作流。该工具使用 Python 编写，目前拥有超过 87,000 个星标，并在过去一天内新增了 963 个星标。
+
+github · opendatalab · 12月28日 07:55
+
+**「背景」** 在构建基于大语言模型的 Agentic AI 系统时，将非结构化文档转换为结构化数据是一个关键且常见的预处理步骤。
+
+**标签**: `#open-source`, `#LLM`, `#data-preprocessing`, `#document-processing`, `#agentic-ai`
+
+---
+
 <a id="item-tech-news-3"></a>
-### [M4 Max 在 Linux 上电池续航提升 2.8 倍](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 8.0/10
+### [Anthropic 承认 Claude Desktop 内置设备检查模块](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 8.0/10
 
-在 M4 Max 芯片上运行 Linux 可实现比 macOS 更高的能效，在低亮度下电池续航可达 39 小时，比 macOS 的 21 小时高出约 2.8 倍。测试显示 Linux 待机功耗为 2.56W，比 macOS 的 4.78W 低 46%，且静态桌面下 GPU 无唤醒。
+Anthropic 承认 Claude Desktop 内置了 Umber Finch 设备检查模块，用于测试部分账号是否为农场或转售访问权限，该模块在离线测试中执行了 153 次系统查询并收集了 136 个字段的设备硬件信息。Anthropic 已关闭该测试并声明未读取聊天内容。
 
-hackernews · cwaffles · 12月28日 00:56 · [社区讨论](https://news.ycombinator.com/item?id=51080048)
+hackernews · stefan\_ · 12月28日 02:32 · [社区讨论](https://news.ycombinator.com/item?id=51080837)
 
-**「背景」** Apple Silicon 芯片通常与 macOS 深度绑定，而 Linux 在这些硬件上的原生支持一直是开发者关注的焦点。
+**「背景」** Claude Desktop 是 Anthropic 推出的桌面客户端应用，此前社区发现其包含一个 255 KB 的加密二进制文件，在没有本地解密密钥的情况下执行代码。
 
-**「影响」** 对于依赖 MacBook 进行开发的用户，Linux 在 M4 Max 上的高能效表现可能使其成为更理想的开发环境，尤其是对电池续航有严格要求的场景。
+**「影响」** 用户对客户端执行未知的加密代码并依赖服务器端条件触发行为感到担忧，这削弱了对 AI 编码助手的数据隐私和用户控制信任。
 
-**「社区讨论」** 评论者认为这一结果进一步强化了 Linux 在 MacBook 上作为最佳开发笔记本的论点，但也有人指出 2.8 倍的倍数主要源于低亮度设置，实际使用中差异可能缩小。
+**「社区讨论」** 社区指出该行为类似于远程访问木马（RAT），并质疑 Anthropic 在声称自己是“好公司”的情况下，如何让用户信任其执行未知的加密代码。
 
-**标签**: `#macos`, `#linux`, `#apple-silicon`, `#battery-life`, `#performance`
+**标签**: `#security`, `#privacy`, `#anthropic`, `#claude-desktop`, `#ai-risks`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [Asahi Linux 发布 Linux 7.4：支持 Touch ID 并提升系统稳定性](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 8.0/10
+### [M4 Max 在 Linux 上的电池续航提升至 2.8 倍](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 8.0/10
 
-Asahi Linux 发布了 Linux 7.4 版本，为 Apple Silicon Mac 添加了 Touch ID 支持，并显著提升了系统稳定性。该版本包含对硬件内部机制的深入技术解析。
+M4 Max 芯片在 Linux 下的电池续航比 macOS 提升高达 2.8 倍，实测在低亮度下 Linux 待机功耗为 2.56W，而 macOS 为 4.78W，分别对应约 39 小时和 21 小时的待机时间。
 
-hackernews · hjun1052 · 12月27日 10:13 · [社区讨论](https://news.ycombinator.com/item?id=51072336)
+hackernews · cwaffles · 12月28日 00:56 · [社区讨论](https://news.ycombinator.com/item?id=51080048)
 
-**「背景」** Asahi Linux 是一个为 Apple Silicon 芯片（如 M1、M2 等）提供原生 Linux 支持的开源项目，旨在解决 macOS 与 Linux 之间的兼容性问题。
+**「背景」** M4 Max 是苹果最新的高性能芯片，此前主要在 macOS 上运行。随着 Linux 对 Apple Silicon 支持的完善，开发者开始探索在 MacBook 上使用 Linux 以获得更灵活的配置和更优的能效。
 
-**「社区讨论」** 用户称赞 Asahi Linux 的技术文档详尽，尤其是对触控板 Taptic Engine 的拆解分析。同时，部分用户因早期在 HN 上被禁止访问网站而对该项目持保留态度。
+**「社区讨论」** 用户 kbuck 认为如果这些数据属实，Linux 在 MacBook 上将成为“最佳开发者笔记本”，而 cwaffles 补充了具体的功耗和 GPU 唤醒数据，并指出测试条件为低亮度和 12 秒采样。
 
-**标签**: `#linux`, `#apple-silicon`, `#asahi-linux`, `#security`
+**标签**: `#macos`, `#linux`, `#battery-life`, `#hardware`, `#performance`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [Google Gemini 演示构建工具库](https://github.com/google-gemini/demolab) ⭐️ 7.0/10
+### [特朗普拒签芯片出口管制法案，但将于 2027 年 1 月 1 日自动生效](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
 
-google-gemini/demolab 是一个包含 JavaScript 技能、提示词和脚本的 GitHub 仓库，用于构建和复现 Gemini AI 模型的演示。该仓库目前拥有 11,477 个星标，并在过去 24 小时内新增了 504 个星标。
+特朗普拒绝签署《2026 年出口管制现代化法案》，但不会行使否决权，该法案将于 2027 年 1 月 1 日自动生效。新法案将芯片性能门槛写入法律，禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口，并强制要求全链条追踪、远程算力租赁许可及代工产能限制。同时，法案将半导体制造设备维护服务纳入许可制，并首次将 AI 模型蒸馏纳入国家安全打击范围。
 
-github · google-gemini · 12月28日 07:07
+telegram · zaihuapd · 12月28日 01:01
 
-**「背景」** Gemini 是 Google 开发的一系列大型语言模型，而 Demolab 仓库提供了开发者用于展示和测试这些模型特定能力的实用工具。
+**「背景」** 此前美国对华芯片限制多依赖商务部的行政规则，总统或行政部门拥有较大的自由裁量权。新法案将具体的芯片性能门槛写入法律，明确禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口，意味着未来若要放松管制，必须经过国会修法，行政部门难以单方面放行。
 
-**标签**: `#gemini`, `#google`, `#ai`, `#demos`, `#scripts`
+**「影响」** 新法案将大幅提高违规处罚上限，从单次 30 万美元提升至 120 万美元或交易金额的 4 倍，并要求商务部在批准任何出口许可证前提前 15 天向国会提交申请书及副本，接受国会监督。
+
+**标签**: `#US-China Relations`, `#Chip Export Controls`, `#Artificial Intelligence`, `#Supply Chain Security`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [HeyPuter/everything：从零开始开源重建全球软件](https://github.com/HeyPuter/everything) ⭐️ 7.0/10
+### [Agent-Reach：零 API 费用让 AI 代理访问多平台数据](https://github.com/Panniantong/Agent-Reach) ⭐️ 7.0/10
 
-HeyPuter/everything 是一个开源项目，旨在从零开始重建并开源全球软件。该项目使用 JavaScript 编写，目前已在 GitHub 上获得超过 15,000 颗星，其中今日新增约 1,500 颗星。
+Agent-Reach 是一个 Python 命令行工具，允许 AI 代理通过单一 CLI 界面读取和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili 和小红书上的数据，且无需支付任何 API 费用。该项目在 GitHub 上已获得超过 12.7 万星标，并在单日内新增近 2 千星。
 
-github · HeyPuter · 12月28日 07:07
+github · Panniantong · 12月28日 07:55
 
-**「背景」** 该项目由 HeyPuter 团队发起，其目标是通过开源方式重新构建现有的软件生态系统。
+**「背景」** 随着 AI 代理在自动化任务中的普及，获取多平台非结构化数据的能力成为关键需求。Agent-Reach 提供了一种无需依赖付费 API 的替代方案，降低了开发者构建自主代理的门槛。
 
-**「影响」** 该项目吸引了大量关注，显示出社区对开源重建全球软件的浓厚兴趣。
-
-**「社区讨论」** 目前暂无社区评论。
-
-**标签**: `#open-source`, `#rebuilding-software`, `#ambitious-project`, `#community-interest`
+**标签**: `#AI`, `#Agent`, `#Automation`, `#Open Source`, `#Python`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [pi-web：pi 编码代理的 Web 界面](https://github.com/agegr/pi-web) ⭐️ 7.0/10
+### [Google OR-Tools 库 GitHub 星标数激增](https://github.com/google/or-tools) ⭐️ 7.0/10
 
-pi-web 是一个为 pi 编码代理提供的 Web 用户界面，使用 TypeScript 编写，目前已在 GitHub 上获得 9,645 个星标，并在过去 24 小时内新增了 200 个星标。
+Google OR-Tools 库在 2026 年 12 月 28 日单日新增 649 个 GitHub 星标，总星标数达到 16,172。这一显著增长表明该开源优化与约束编程工具库在开发者社区中获得了更多关注。
 
-github · agegr · 12月28日 07:07
+github · google · 12月28日 07:55
 
-**「背景」** pi 编码代理是一种本地或云端 AI 编码助手，pi-web 通过 Web 界面降低了开发者与其交互的门槛。
+**「背景」** OR-Tools 是 Google 开发的一套用于运筹优化和约束编程的 C++ 库，广泛用于解决物流、调度和资源分配等实际问题。
 
-**「影响」** 开发者现在可以通过浏览器更方便地使用 pi 编码代理，无需额外配置本地客户端。
-
-**「社区讨论」** 目前暂无社区评论。
-
-**标签**: `#AI`, `#coding-agent`, `#developer-tools`, `#web-ui`
+**标签**: `#optimization`, `#constraint-programming`, `#open-source`, `#operations-research`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [NVIDIA Warp：用于 GPU 加速仿真与机器学习的 Python 框架](https://github.com/NVIDIA/warp) ⭐️ 7.0/10
+### [Google Gemini Demolab：用于构建和复现 Gemini 模型演示的技能、提示词和脚本](https://github.com/google-gemini/demolab) ⭐️ 7.0/10
 
-NVIDIA Warp 是一个面向仿真、机器学习和机器人领域的 Python 框架，旨在通过 Pythonic 接口降低高性能计算任务的入门门槛。该框架目前已在 GitHub 上获得超过 8,200 个星标，并在 2026 年 12 月 28 日成为每日热门仓库。
+google-gemini/demolab 是一个 GitHub 仓库，包含用于构建和复现 Gemini 模型演示的技能、提示词和脚本。该仓库由 Google 发布，使用 JavaScript 编写，目前拥有 11,493 个星标。
 
-github · NVIDIA · 12月28日 07:07
+github · google-gemini · 12月28日 07:55
 
-**「背景」** 高性能计算（HPC）任务通常需要复杂的编程模型，而 GPU 加速技术虽然能显著提升计算效率，但往往伴随着陡峭的学习曲线。Warp 试图通过提供一种更贴近 Python 习惯的编程方式，来弥合这一差距。
+**「背景」** Gemini 是 Google 的一款多模态大语言模型，Demolab 旨在为开发者提供实用的资源，以便快速上手并复现基于 Gemini 的演示项目。
 
-**「影响」** 对于 AI 系统工程师和机器人开发者而言，Warp 提供了一种更易用的工具来构建和部署仿真环境，从而加速算法开发和系统验证流程。
-
-**「社区讨论」** 目前暂无社区评论可供分析。
-
-**标签**: `#simulation`, `#robotics`, `#gpu-acceleration`, `#python`, `#nvidia`
+**标签**: `#Gemini`, `#Google AI`, `#Open Source`, `#Development Tools`, `#AI Demos`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [GPU JSON 解析算法与 Pleasant 库](http://chunkofcoal.com/posts/gpu-json/) ⭐️ 7.0/10
+### [Moltskin-Browser：面向 AI 代理的开源反指纹浏览器](https://github.com/yushui2022/Moltskin-Browser) ⭐️ 7.0/10
 
-作者 matthewmatthew 发布了一个名为 Pleasant 的新 JSON 解析库，该库基于 GPU 优化的解析算法，旨在超越 simd 的吞吐量和能效。该算法利用前缀求和优化，并展示了在数据库场景（如 StringZilla）中的实际应用潜力。
+Moltskin-Browser 是一个基于修补版 Chromium 的开源反指纹浏览器，旨在为 AI 代理提供隔离配置文件和代理管理功能。该项目支持在本地运行 Claude、GPT/Codex、Antigravity 以及 MCP（模型上下文协议）工具，目前总星标数为 1,445，并在 2026 年 12 月 28 日获得 227 个新星。
 
-hackernews · matthewmatthew · 12月27日 16:51 · [社区讨论](https://news.ycombinator.com/item?id=51075712)
+github · yushui2022 · 12月28日 07:55
 
-**「背景」** GPU 并行计算在处理大规模数据时具有优势，但小文档的解析开销可能抵消其性能收益。此前，StringZilla v6 已在 UStore DBMS 中集成了 GPU 后端，用于在行式 JSON 文档和 OLAP 分析之间桥接。
+**「背景」** 反指纹浏览器通过修改浏览器指纹来规避网站检测，常用于需要多账号管理的场景。Moltskin-Browser 在此基础上增加了对 AI 代理的本地运行支持和 MCP 工具集成，使其成为构建自主 AI 系统的基础设施组件。
 
-**「社区讨论」** 用户 ashvardanian 分享了 StringZilla v6 在 UStore DBMS 中使用 GPU 后端的经验，指出其在 OLTP 与 OLAP 之间的桥接作用；resarytrew 则提醒需关注小文档的解析开销，并强调数据传输对性能的影响。
+**「影响」** 开发者现在可以使用一个统一的工具栈来管理 AI 代理的浏览器环境、代理网络和本地大模型运行，从而简化了构建复杂 AI 应用程序的流程。
 
-**标签**: `#gpu`, `#parallel-computing`, `#performance`, `#algorithms`
+**「社区讨论」** 目前暂无社区评论可供参考。
+
+**标签**: `#open-source`, `#browser`, `#ai-agents`, `#fingerprinting`, `#proxy-management`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [SHA-512 碰撞攻击复杂度大幅降低](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
+### [HeyPuter/everything：从零开始开源重建全球软件](https://github.com/HeyPuter/everything) ⭐️ 7.0/10
 
-研究人员报告了针对 SHA-512 的碰撞攻击复杂度显著降低，从 2^99 降至 2^53.58，主要得益于 AI 的加速。该攻击目前仅适用于 38 步的弱化版本，距离完整的 80 步算法仍有很大差距。
+HeyPuter/everything 是一个开源项目，旨在从零开始重建并开源全球软件。该项目使用 JavaScript 编写，目前拥有 15,401 个星标，且在发布当天获得了 1,529 个星标。
 
-hackernews · quantumauditlab · 12月27日 11:10 · [社区讨论](https://news.ycombinator.com/item?id=51072633)
+github · HeyPuter · 12月28日 07:55
 
-**「背景」** SHA-512 是一种广泛使用的哈希函数，其 80 步迭代结构旨在提供高安全性。近年来，针对其弱化版本的碰撞攻击复杂度持续下降，显示出算法在面对高级分析技术时的脆弱性。
+**「背景」** 该项目是 HeyPuter 团队发起的雄心勃勃的工程尝试，试图通过开源方式重新构建现有的软件生态。
 
-**「影响」** 尽管当前攻击尚未威胁到完整的 SHA-512，但攻击复杂度的快速下降提醒安全工程师需要重新评估哈希算法的选择，并考虑采用更长的密钥和更大的内部状态。
-
-**「社区讨论」** 社区讨论指出，虽然 38 步碰撞攻击的成本已降至约 1,479 个 V100 小时，但 39 步以上的攻击复杂度急剧上升，表明算法在 38 步附近存在明显的安全悬崖。
-
-**标签**: `#cryptography`, `#security`, `#SHA-512`, `#AI`, `#cryptanalysis`
+**标签**: `#open-source`, `#software-engineering`, `#rebuilding`, `#community-interest`
 
 ---
 
 <a id="item-tech-news-11"></a>
-### [Tinyapps.org：轻量级软件目录](https://tinyapps.org/) ⭐️ 7.0/10
+### [lusor-ai/lusor：在云端大规模部署真实移动设备](https://github.com/lusor-ai/lusor) ⭐️ 7.0/10
 
-Tinyapps.org 提供了一个精选的 Windows 和 Mac 软件目录，所有条目均小于 1.44MB，旨在唤起人们对共享软件时代的怀旧之情。该网站目前可在线运行，用户可以通过提供的链接直接在浏览器中访问这些轻量级应用程序。
+lusor-ai/lusor 是一个 TypeScript 项目，旨在通过在云端大规模部署真实的 iPhone 和 Android 设备来运行移动代理。该项目为移动自动化提供了超越传统模拟器的方案。
 
-hackernews · \_mpn\_ · 12月27日 13:45 · [社区讨论](https://news.ycombinator.com/item?id=51073734)
+github · lusor-ai · 12月28日 07:55
 
-**「背景」** 在 1990 年代末，由于拨号上网速度较慢，许多共享软件应用程序的大小被限制在 2MB 以下。Tinyapps.org 的出现延续了这一传统，为现代用户提供了访问这些轻量级工具的途径。
+**「背景」** 在移动测试和自动化领域，传统模拟器往往无法完全模拟真实设备的硬件行为和系统特性。lusor 通过提供真实的移动设备环境，填补了这一空白。
 
-**「社区讨论」** 用户 gregsadetsky 创建了一个在线版本，将 Tinyapps.org 的目录与 Windows 模拟器结合，允许用户直接在浏览器中运行这些应用程序，例如 Blender（1.28MB）。
-
-**标签**: `#software`, `#catalog`, `#lightweight`, `#history`, `#retro`
+**标签**: `#mobile`, `#automation`, `#ai-agents`, `#cloud`, `#testing`
 
 ---
 
 <a id="item-tech-news-12"></a>
-### [Armin Ronacher 对代理工程与开源未来的反思](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 7.0/10
+### [锁定未来：高级 AI 模型控制与开放研究的隐忧](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) ⭐️ 7.0/10
 
-Armin Ronacher 在年终回顾中警告，代理工程和大型语言模型正在改变开源和自由软件社区，导致部分开发者选择退出，而这些人恰恰是引导行业方向所需的声音。他强调，尽管存在风险，但当前的转变与早期争取自由软件的价值观存在一致性，呼吁更多开发者参与这一关键对话。
+2026 年底，高级 AI 模型正面临日益严格的控制与限制，部分企业可能通过技术手段和商业策略限制普通用户和独立研究者的访问能力。这种趋势可能削弱开放研究和普通公众使用 AI 的便利性，引发对技术民主化进程的担忧。
 
-rss · Simon Willison · 12月27日 11:54
+hackernews · joshstrange · 12月27日 15:02 · [社区讨论](https://news.ycombinator.com/item?id=51074546)
 
-**「背景」** 开源与自由软件社区曾通过争取宽松许可证成功确保了软件的免费可用。随着大型语言模型训练数据越来越多地依赖开放信息，但商业公司开始限制访问，社区面临新的环境变化。
+**「背景」** 近年来，大型科技公司持续投入资源开发前沿 AI 模型，并逐步加强对其模型访问和使用的管控。这种从开放共享向封闭控制的转变，与早期开源 AI 社区倡导的透明与协作理念形成对比。
 
-**「影响」** 代理工程和生成式 AI 的兴起可能导致开源社区的结构性重组，部分开发者因担忧职业前景而选择退出，这可能削弱社区在技术方向上的多样性和代表性。
+**「社区讨论」** 评论者 Terrance Tao 在公开模型上提问的截图引发了对未来研究机会减少的担忧。部分观点认为，法律不应成为阻碍社会变革的障碍，而另一些声音则强调通过技术独立和灵活切换模型来应对管控。
 
-**「社区讨论」** 目前尚无社区评论可供总结。
-
-**标签**: `#artificial-intelligence`, `#open-source`, `#software-engineering`, `#industry-trends`
+**标签**: `#artificial-intelligence`, `#open-source`, `#software-engineering`, `#policy`
 
 ---
 
 <a id="item-tech-news-13"></a>
-### [Google DeepMind 为 Gemini 模型部署密码分析防护](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) ⭐️ 7.0/10
+### [针对 SHA-512 的实用碰撞攻击](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
 
-Google DeepMind 已开始为 Gemini 模型 Carbon 和 Neon 部署密码分析防护，并将更新生成式 AI 禁止使用政策，禁止模型生成削弱广泛使用加密方案的代码。预计防护仅影响极少数特定请求，开发者仍可使用 Gemini 进行后量子加密迁移、安全审查、教学与数学证明生成。
+研究人员报告了一种针对 80 轮 SHA-512 算法中 38 轮简化版本的实用碰撞攻击，其计算复杂度从 2^99 降至约 2^53.58，约需 1,479 个 V100 GPU 小时。该攻击展示了 AI 在加速密码分析方面的作用，但尚未威胁到完整的 SHA-512。
 
-telegram · zaihuapd · 12月27日 16:20
+hackernews · quantumauditlab · 12月27日 11:10 · [社区讨论](https://news.ycombinator.com/item?id=51072633)
 
-**「背景」** 此前美国机构于 12 月 2 日呼吁加快向后量子加密迁移，促使 Google DeepMind 针对这一安全需求采取具体技术措施。
+**「背景」** SHA-512 是一种广泛使用的安全哈希函数，其 80 轮设计旨在提供高安全性。近年来，针对其简化版本的碰撞攻击效率持续提升，例如 2024 年的攻击可降至 28 轮。
 
-**「影响」** 防护措施可能误拒合法请求，公司正在改进以减少误报，开发者需注意合规使用场景。
+**「影响」** 尽管该攻击仅针对 38 轮版本，但它凸显了 AI 在加速密码分析中的潜力，促使安全专家重新评估哈希函数的选择和参数设计。
 
-**标签**: `#artificial-intelligence`, `#cybersecurity`, `#encryption`, `#open-source`
+**「社区讨论」** 社区成员指出，虽然 38 轮攻击的效率显著提升，但完整的 SHA-512 仍安全，且从 38 轮到 39 轮的复杂度存在“悬崖效应”，进一步验证了其安全性。
+
+**标签**: `#cryptography`, `#security`, `#hash-functions`, `#cryptanalysis`, `#SHA-512`
 
 ---
 
 <a id="item-tech-news-14"></a>
-### [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
+### [Asahi Linux 发布 7.4 版本，Apple Silicon 硬件模拟取得进展](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 7.0/10
 
-字节跳动于今年 1 月推出的海外短剧应用 PineDrama 采用每集 1–3 分钟、全剧免费靠广告变现的模式，截至 12 月下旬已累计下载超过 1 亿次，并跻身美国苹果免费 iPhone 应用榜第五名。截至 9 月，该应用日活跃用户约 700 万，11 月单月下载量超过 1400 万次。
+Asahi Linux 发布了 7.4 版本，重点改进了在 Apple Silicon 芯片上运行 Linux 的技术细节，包括对触控板（Taptic Engine）的深入硬件模拟。该版本目前仍不支持 Touch ID，且部分用户对电池续航和睡眠问题保持观望。
 
-telegram · zaihuapd · 12月28日 01:49
+hackernews · hjun1052 · 12月27日 10:13 · [社区讨论](https://news.ycombinator.com/item?id=51072336)
 
-**「背景」** PineDrama 是字节跳动对标国内红果短剧的海外短剧应用，支持使用 TikTok 账号一键登录。
+**「背景」** Asahi Linux 是一个开源项目，旨在为 Apple 的 M1、M2 和 M3 系列芯片提供 Linux 支持。此前，该团队已成功实现了基本的系统引导和图形驱动，但硬件模拟和系统稳定性仍需持续优化。
 
-**「影响」** PineDrama 的快速增长验证了免费广告变现模式在海外短剧市场的潜力，使其在竞争激烈的海外短剧应用中占据重要位置。
+**「社区讨论」** 用户称赞 Asahi Linux 的技术报告内容详实，特别是对触控板 Taptic Engine 的物理机制分析。同时，部分用户因项目早期的访问限制而感到不满，也有用户因电池续航和睡眠问题而推迟安装。
 
-**「社区讨论」** 暂无社区评论。
-
-**标签**: `#ByteDance`, `#Micro-drama`, `#Mobile Apps`, `#Content Monetization`, `#Global Expansion`
+**标签**: `#linux`, `#apple-silicon`, `#open-source`, `#hardware-emulation`
 
 ---
 
 <a id="item-tech-news-15"></a>
-### [日本放宽无驾驶座自动驾驶车标准](https://claypier.com/mlit-driverless-vehicle-safety-standards) ⭐️ 7.0/10
+### [使用静态站点生成器发布 Git 仓库](https://simonwillison.net/2026/Dec/27/git-repos-static/) ⭐️ 7.0/10
 
-日本国土交通省自 12 月 27 日起对不设驾驶座的自动驾驶车免除方向盘、踏板和后视镜等要求，豁免仅限手动驾驶速度不超过每小时 6 公里的车辆，且仅适用于无驾驶座货车。同时，修订引入联合国 3 级、4 级自动驾驶国际标准，要求安全性不低于具备能力且谨慎的人类驾驶员，新型车自 2027 年 1 月 30 日起适用，继续生产车型自 2028 年 9 月 1 日起适用。
+Alex Chan 将其公开项目从 GitHub 迁移至自建静态托管，利用 Git 的“哑协议”通过静态文件提供只读仓库副本。该方案无需集中式平台，仅依赖标准 Git 协议和静态站点生成器即可实现。
 
-telegram · zaihuapd · 12月28日 02:34
+rss · Simon Willison · 12月27日 12:25
 
-**「背景」** 此前，日本车辆安全标准对方向盘、踏板等传统驾驶装置有强制要求，而联合国 3 级和 4 级自动驾驶国际标准则允许在特定条件下免除这些装置。
+**「背景」** Git 的“哑协议”允许通过 HTTP 静态文件服务只读仓库副本，而静态站点生成器可将内容转换为静态网页。
 
-**「影响」** 此次修订将加速无驾驶座自动驾驶车辆在低速场景下的部署，特别是针对无驾驶座货车的应用。
+**「影响」** 开发者可使用自托管方案替代 GitHub 等集中平台，降低对第三方服务的依赖并提升自主控制能力。
 
-**标签**: `#autonomous-driving`, `#regulation`, `#automotive`, `#AI`
+**「社区讨论」** 暂无社区评论。
+
+**标签**: `#git`, `#open-source`, `#self-hosting`, `#static-site-generator`
 
 ---
 
 <a id="item-tech-news-16"></a>
-### [中国发现针对 AI 开发环境的木马病毒，窃取凭据并盗用算力](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
+### [Armin Ronacher 对代理工程与开源未来的反思](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 7.0/10
 
-中国计算机病毒应急处理中心近日发现一种针对 Windows 平台人工智能开发环境的木马病毒，可长期驻留后台并窃取用户登录凭据，同时利用 CPU 和 GPU 算力恶意挖掘 30 余个加密货币。
+Armin Ronacher 在年终回顾中强调，代理工程正在重塑软件工程和开源社区，但许多有经验的声音选择退出，可能导致社区失去关键指导。他指出，大型语言模型虽然受益于开放数据，但商业公司正通过封闭生态限制开放软件的发展空间。
 
-telegram · zaihuapd · 12月28日 06:00
+rss · Simon Willison · 12月27日 11:54
 
-**「背景」** 此类恶意软件通常伪装成合法系统服务，通过延时休眠和反调试技术规避安全检测，以长期潜伏并执行恶意操作。
+**「背景」** 代理工程指利用自主智能体执行复杂任务的趋势，而开源社区此前通过自由软件和宽松许可证成功推动了软件的普及。
 
-**「影响」** 受影响用户可能面临敏感信息泄露风险，包括 Claude Code、Cursor IDE 等工具及 Telegram、Discord 等平台中保存的登录凭据被盗，同时 GPU 资源被占用可能导致开发任务性能下降。
+**「影响」** 随着代理工程和生成式 AI 的兴起，开源社区面临人才流失和生态封闭的风险，可能导致社区失去对技术方向的把控。
 
-**「社区讨论」** 目前暂无社区评论可供参考。
+**「社区讨论」** 目前没有可用的社区评论。
 
-**标签**: `#security`, `#malware`, `#ai-development`, `#gpu-hijacking`, `#credential-theft`
+**标签**: `#agentic-engineering`, `#open-source`, `#python`, `#artificial-intelligence`, `#software-engineering`
 
 ---
 
-## 财经新闻
+<a id="item-tech-news-17"></a>
+### [使用编码代理后对技术债务的容忍度显著降低](https://simonwillison.net/2026/Dec/27/hn-51072289/) ⭐️ 7.0/10
 
-<a id="item-finance-news-1"></a>
-### [特朗普拒绝签署但未否决，2026 年芯片出口管制法案将于 1 月 1 日自动生效](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
+自开始大量使用编码代理后，作者对技术债务的容忍度大幅下降。过去积累技术债务是为了在开发速度上换取未来的偿还，而现在只需通过提示词即可让代理自动重构代码、更新测试和文档，并在几分钟内完成审查。
 
-特朗普拒绝签署《2026 年出口管制现代化法案》，但未行使否决权，该法案将于 2027 年 1 月 1 日自动生效。新法案将芯片性能指标写入法律，禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口，并将管制范围从硬件扩展至云计算和盟友设备。
+rss · Simon Willison · 12月27日 10:05
 
-telegram · zaihuapd · 12月28日 01:01
+**「背景」** 技术债务通常指为了短期开发速度而牺牲代码质量和可维护性，需要在后续进行偿还。编码代理是利用人工智能自动执行代码重构、测试和文档更新的工具。
 
-**「背景」** 此前美国对华芯片限制多依赖商务部的行政规则，总统或行政部门拥有较大自由裁量权。新法案将具体芯片性能门槛写入法律，明确禁止特定级别芯片对华出口，并强制要求出口芯片配备位置验证机制以追踪流向。
+**「影响」** 开发人员现在可以更频繁地主动偿还技术债务，而无需承担长期的重构成本，从而在保持开发速度的同时提升代码质量。
 
-**「影响」** 受影响的包括英伟达等芯片制造商、依赖远程算力租赁的中国企业，以及美国盟友如荷兰 ASML 和日本东京威力科创。
+**标签**: `#coding-agents`, `#technical-debt`, `#software-engineering`, `#ai-tools`
 
-**标签**: `#US-China Trade`, `#Semiconductor Policy`, `#Export Controls`, `#AI Chips`
+---
+
+<a id="item-tech-news-18"></a>
+### [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
+
+字节跳动于今年 1 月推出的海外微短剧应用 PineDrama（对标国内红果短剧）已累计下载突破 1 亿次，并跻身美国苹果 App Store 免费榜第五名。该应用采用每集 1–3 分钟、全剧免费靠广告变现的模式，使用 TikTok 账号一键登录。
+
+telegram · zaihuapd · 12月28日 01:49
+
+**「背景」** PineDrama 是字节跳动在海外市场测试微短剧变现模式的最新产品，此前其国内对标应用红果短剧已积累一定用户基础。
+
+**「影响」** 凭借免费模式和 TikTok 登录入口，PineDrama 在海外短剧应用中快速崛起，截至 11 月单月下载量超 1400 万次，在同类应用中排名第三。
+
+**标签**: `#ByteDance`, `#Micro-drama`, `#App Store Rankings`, `#Monetization`, `#Short-form Video`
+
+---
+
+<a id="item-tech-news-19"></a>
+### [日本放宽自动驾驶车标准，12 月 27 日起免装方向盘](https://claypier.com/mlit-driverless-vehicle-safety-standards) ⭐️ 7.0/10
+
+日本国土交通省自 2026 年 12 月 27 日起，对不设驾驶座的自动驾驶车辆免除方向盘、踏板和后视镜等要求，但仅限手动驾驶速度不超过每小时 6 公里的车辆；碰撞乘员保护标准的豁免仅适用于无驾驶座货车。修订还引入联合国 3 级、4 级自动驾驶国际标准，要求安全性不低于具备能力且谨慎的人类驾驶员，新型车自 2027 年 1 月 30 日起适用，继续生产车型自 2028 年 9 月 1 日起适用。
+
+telegram · zaihuapd · 12月28日 02:34
+
+**「背景」** 此前，自动驾驶车辆的安全标准通常要求配备方向盘、踏板等传统驾驶控制装置，以应对紧急情况下的手动接管。
+
+**「影响」** 此次修订为无驾驶座自动驾驶车辆提供了明确的合规路径，将加速相关车型的研发与落地。
+
+**「社区讨论」** 暂无社区评论。
+
+**标签**: `#autonomous-vehicles`, `#regulation`, `#artificial-intelligence`, `#transportation`
 
 ---
 {% endraw %}
