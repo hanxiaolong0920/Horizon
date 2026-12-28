@@ -21,6 +21,7 @@ from .hackernews import HackerNewsScraper
 from .openbb import OpenBBScraper
 from .reddit import RedditScraper
 from .rss import RSSScraper
+from .scholarly import ScholarlyScraper
 from .telegram import TelegramScraper
 from .twitter import TwitterScraper
 from .twitter_playwright import TwitterPlaywrightScraper
@@ -165,6 +166,8 @@ class SourceCollector:
                     yield "GDELT", GDELTScraper(source, client)
                 case SourceType.GOOGLE_NEWS:
                     yield "Google News", GoogleNewsScraper(source, client)
+                case SourceType.SCHOLARLY:
+                    yield "Scholarly APIs", ScholarlyScraper(source, client)
                 case _:
                     raise NotImplementedError(f"No scraper for registered source: {name}")
 
