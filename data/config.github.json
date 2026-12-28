@@ -29,6 +29,10 @@
       "finance-news": {
         "threshold": 7.0,
         "topic_dedup": true
+      },
+      "automotive-ai": {
+  "threshold": 6.5,
+  "topic_dedup": true
       }
     }
   },
@@ -119,6 +123,20 @@
         "enabled": true,
         "category": "linux-kernel",
         "profile": "tech-news"
+      },
+      {
+        "name": "NVIDIA Automotive",
+        "url": "https://nvidianews.nvidia.com/cats/automotive.xml",
+        "enabled": true,
+        "category": "automotive",
+        "profile": "automotive-ai"
+      },
+      {
+        "name": "Automotive IQ - Autonomous Vehicles & SDV",
+        "url": "https://www.automotive-iq.com/rss/categories/autonomous-drive",
+        "enabled": true,
+        "category": "autonomous-driving",
+        "profile": "automotive-ai"
       }
     ],
     "reddit": {
@@ -164,6 +182,7 @@
   "digest": {
     "max_items": null,
     "profile_order": [
+      "automotive-ai",
       "tech-news",
       "tech-blog",
       "finance-news"
