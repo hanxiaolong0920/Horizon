@@ -1,0 +1,66 @@
+name: AI Provider Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Test configured AI provider chain
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          uv run python - <<'PY'
+          import asyncio
+          import json
+          import logging
+
+          from src.ai.client import create_ai_client
+          from src.storage.manager import StorageManager
+
+          logging.basicConfig(level=logging.INFO)
+          config = StorageManager(data_dir="data").load_config()
+          client = create_ai_client(config.ai)
+
+          response = asyncio.run(
+              client.complete(
+                  system="Return only a JSON object with one key named status.",
+                  user='Return exactly {"status":"ok"}.',
+                  temperature=0,
+                  max_tokens=128,
+              )
+          )
+          result = json.loads(response)
+          if result.get("status") != "ok":
+              raise SystemExit(f"Unexpected AI response structure: {result!r}")
+
+          print("AI provider chain smoke test passed.")
+          print("Configured primary/fallback order:")
+          for index, model in enumerate(config.ai.models, start=1):
+              print(f"{index}. {model.provider.value} / {model.model}")
+          PY
