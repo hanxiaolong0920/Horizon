@@ -1,0 +1,40 @@
+{
+  "id": "automotive-research",
+  "name": "Automotive AI Academic Research",
+  "display_names": {
+    "zh": "汽车学术研究"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 12000,
+    "enrichment_max_chars": 16000,
+    "sampling": "prefix"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "method",
+        "type": "section",
+        "tools": []
+      },
+      {
+        "id": "evidence",
+        "type": "section",
+        "tools": []
+      },
+      {
+        "id": "engineering_relevance",
+        "type": "section",
+        "tools": []
+      }
+    ]
+  }
+}
