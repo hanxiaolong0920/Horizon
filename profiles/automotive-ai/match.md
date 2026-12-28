@@ -106,3 +106,8 @@ Also cover intelligent driving/VLA, cockpit AI, automotive chips, manufacturing 
 - Continue to exclude ordinary PID, rule-based, or conventional MPC work when no learning component is demonstrated. Do not relabel conventional control as AI.
 - When the available source text is too thin to determine whether learning is involved, classify it as uncertain rather than confidently calling it AI; prioritize primary-source links for follow-up.
 
+
+
+## Channel Boundary: Industry News vs. Academic Research
+
+This profile is the automotive industry/news channel. Prioritize OEM and supplier announcements, products, engineering demonstrations, production milestones, partnerships, industrial strategy, and credible reporting. Raw journal papers, conference proceedings, and preprints should be routed to the dedicated `automotive-research` profile when their primary value is the research method or experimental result. A major institutional announcement about a paper may remain in this news channel only when the announcement itself is a meaningful industry or deployment event. Avoid duplicating routine paper records across both channels.
