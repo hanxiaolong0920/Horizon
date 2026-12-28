@@ -5,7 +5,17 @@ on:
 # GitHub scheduled workflows use UTC. 00:40 UTC is 08:40 Asia/Shanghai.
 # This workflow runs daily at 08:40 Beijing time.
     - cron: '40 0 * * *'
-  workflow_dispatch:      # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Collection window: 24 hours (daily), 168 hours (weekly backfill), or 2160 hours (initial 90-day backfill)'
+        required: true
+        default: '24'
+        type: choice
+        options:
+          - '24'
+          - '168'
+          - '2160'
 
 jobs:
   daily-summary:
@@ -44,7 +54,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
-        run: uv run horizon --hours 24
+        run: uv run horizon --hours "${{ inputs.hours || '24' }}"
 
       - name: Set current date as environment variable
         run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
