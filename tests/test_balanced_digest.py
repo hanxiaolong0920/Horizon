@@ -349,6 +349,7 @@ def test_publisher_completes_profile_order_without_changing_config() -> None:
         "tech-blog",
         "ai-creator",
         "automotive-ai",
+        "automotive-research",
         "finance-news",
         "flightsim-news",
     ]
