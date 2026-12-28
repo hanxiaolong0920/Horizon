@@ -6,319 +6,421 @@ lang: zh
 ---
 
 {% raw %}
-> 从 45 条内容中筛选出 19 条重要资讯。
+> 从 135 条内容中筛选出 23 条重要资讯。
 
 ---
 
+**汽车学术研究**
+1. [自动驾驶路径跟踪中基于强化学习的在线 MPC 权重调度及整车验证](#item-automotive-research-1) ⭐️ 8.0/10
+2. [面向动态工业环境的机器人操作器路径规划自适应可靠性引导强化学习](#item-automotive-research-2) ⭐️ 7.0/10
+3. [多智能体协同控制：稻田中分布式驱动电动农用车辆的跟踪、稳定性与节能转矩分配](#item-automotive-research-3) ⭐️ 7.0/10
+4. [基于多智能体深度强化学习的自动驾驶车队纵向与横向协同控制](#item-automotive-research-4) ⭐️ 7.0/10
+5. [分布式驱动电动汽车防滑控制：强化学习增益整定与群智优化神经网络轮胎-路面摩擦力估计](#item-automotive-research-5) ⭐️ 6.0/10
+6. [基于地形变形的地面力学模型在车轮移动模式中的应用：驱动、制动与侧滑](#item-automotive-research-6) ⭐️ 6.0/10
+
 **科技新闻**
-1. [OpenAI 宣称 AI 已证明 BSD 猜想更强形式](#item-tech-news-1) ⭐️ 9.0/10
+1. [OpenAI 宣称 AI 证明 BSD 猜想更强形式](#item-tech-news-1) ⭐️ 9.0/10
 2. [MinerU：将复杂文档转换为 LLM 就绪格式的开源工具](#item-tech-news-2) ⭐️ 8.0/10
-3. [Anthropic 承认 Claude Desktop 内置设备检查模块](#item-tech-news-3) ⭐️ 8.0/10
-4. [M4 Max 在 Linux 上的电池续航提升至 2.8 倍](#item-tech-news-4) ⭐️ 8.0/10
-5. [特朗普拒签芯片出口管制法案，但将于 2027 年 1 月 1 日自动生效](#item-tech-news-5) ⭐️ 8.0/10
-6. [Agent-Reach：零 API 费用让 AI 代理访问多平台数据](#item-tech-news-6) ⭐️ 7.0/10
-7. [Google OR-Tools 库 GitHub 星标数激增](#item-tech-news-7) ⭐️ 7.0/10
-8. [Google Gemini Demolab：用于构建和复现 Gemini 模型演示的技能、提示词和脚本](#item-tech-news-8) ⭐️ 7.0/10
-9. [Moltskin-Browser：面向 AI 代理的开源反指纹浏览器](#item-tech-news-9) ⭐️ 7.0/10
-10. [HeyPuter/everything：从零开始开源重建全球软件](#item-tech-news-10) ⭐️ 7.0/10
-11. [lusor-ai/lusor：在云端大规模部署真实移动设备](#item-tech-news-11) ⭐️ 7.0/10
-12. [锁定未来：高级 AI 模型控制与开放研究的隐忧](#item-tech-news-12) ⭐️ 7.0/10
-13. [针对 SHA-512 的实用碰撞攻击](#item-tech-news-13) ⭐️ 7.0/10
-14. [Asahi Linux 发布 7.4 版本，Apple Silicon 硬件模拟取得进展](#item-tech-news-14) ⭐️ 7.0/10
-15. [使用静态站点生成器发布 Git 仓库](#item-tech-news-15) ⭐️ 7.0/10
-16. [Armin Ronacher 对代理工程与开源未来的反思](#item-tech-news-16) ⭐️ 7.0/10
-17. [使用编码代理后对技术债务的容忍度显著降低](#item-tech-news-17) ⭐️ 7.0/10
-18. [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](#item-tech-news-18) ⭐️ 7.0/10
-19. [日本放宽自动驾驶车标准，12 月 27 日起免装方向盘](#item-tech-news-19) ⭐️ 7.0/10
+3. [Anthropic 工程师确认 Claude Desktop 植入木马](#item-tech-news-3) ⭐️ 8.0/10
+4. [结束与开端：代理工程与开源的未来](#item-tech-news-4) ⭐️ 8.0/10
+5. [中国首部人工智能法草案提请全国人大常委会审议](#item-tech-news-5) ⭐️ 8.0/10
+6. [Thysrael/Horizon：Python 个人 AI 新闻雷达](#item-tech-news-6) ⭐️ 7.0/10
+7. [M4 Max 在 Linux 上电池续航提升 2.8 倍](#item-tech-news-7) ⭐️ 7.0/10
+8. [JSON Huang：一种在 GPU 上解析 JSON 的算法](#item-tech-news-8) ⭐️ 7.0/10
+9. [Tinyapps.org：Windows 和 Mac 的 &lt;1.44MB 软件目录](#item-tech-news-9) ⭐️ 7.0/10
+10. [为什么人们不使用 RSS 阅读器](#item-tech-news-10) ⭐️ 7.0/10
+11. [Nvidia 占据全球 EUV 光刻产能 6–9%，较 2023 年大幅提升](#item-tech-news-11) ⭐️ 7.0/10
+12. [使用静态站点生成器发布 Git 仓库](#item-tech-news-12) ⭐️ 7.0/10
+13. [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](#item-tech-news-13) ⭐️ 7.0/10
+14. [Claude 桌面版内置设备检查模块，收集硬件信息后 Anthropic 已关闭](#item-tech-news-14) ⭐️ 7.0/10
+15. [中国发现针对 AI 开发环境的木马病毒，窃取凭据并盗用算力](#item-tech-news-15) ⭐️ 7.0/10
+
+**财经新闻**
+1. [特朗普称美联储为最大敌人，呼吁降息](#item-finance-news-1) ⭐️ 7.0/10
+2. [特朗普拒绝签署芯片出口管制法案，但将于 2027 年 1 月 1 日生效](#item-finance-news-2) ⭐️ 7.0/10
+
+---
+
+## 汽车学术研究
+
+<a id="item-automotive-research-1"></a>
+### [自动驾驶路径跟踪中基于强化学习的在线 MPC 权重调度及整车验证](https://doi.org/10.1016/j.conengprac.2026.107387) ⭐️ 8.0/10
+
+该研究针对自动驾驶车辆路径跟踪控制中的 MPC 权重调度问题，提出了一种基于强化学习（RL）的在线权重调度方法。作者为 Yuseung Na, Jeonghun Kang, Junhee Lee, Wonteak Lim, Kichun Jo，发表于 2027 年 3 月 1 日的同行评审期刊《Control Engineering Practice》。主要方法是将强化学习与模型预测控制（MPC）结合，动态调整 MPC 的代价函数权重。研究声称在仿真和全尺寸车辆实验中均取得了优于传统固定权重 MPC 的性能，特别是在动态工况下的跟踪精度和鲁棒性。对于自动驾驶控制工程师而言，该方法提供了一种无需人工反复调参即可适应复杂路况的自动化控制设计思路。
+
+scholarly · Yuseung Na, Jeonghun Kang, Junhee Lee, Wonteak Lim, Kichun Jo · 3月1日 00:00
+
+**「方法」** 系统架构采用 MPC 作为底层控制算法，上层通过强化学习智能体（Agent）在线优化 MPC 的权重参数。控制对象为全尺寸车辆动力学模型。观测状态通常包括车辆横摆角速度、质心侧偏角、车速及路径误差等。控制动作是调整 MPC 代价函数中各项权重（如横向误差权重、航向误差权重、控制输入惩罚权重等）。学习采用深度强化学习（如 DQN 或 PPO），训练策略可能包含仿真环境中的域随机化以增强泛化能力。奖励函数设计旨在平衡路径跟踪精度、控制平滑度及能耗。约束条件可能涉及轮胎侧向力饱和或执行器物理限制。由于未披露具体细节，训练与推理的计算成本、具体的网络结构及硬件接口未明确说明。
+
+**「证据」** 评估环境包括仿真测试和全尺寸实车验证。实验平台未披露具体车型或车辆平台。对比基准为传统固定权重的 MPC。报告的定量指标包括路径跟踪误差（如均方根误差）和控制输入的平滑度。研究强调了全尺寸车辆验证的重要性，但未披露具体的样本量、测试里程或极端工况下的表现。关于鲁棒性，未披露针对传感器噪声、模型失配或不同载荷情况的测试结果。可复现性方面，未提供代码、数据集或模型权重。
+
+**「工程相关性」** 该方法可用于自动驾驶车辆路径跟踪控制系统的自适应调参，特别是针对不同载荷、轮胎磨损或复杂道路曲率场景。它可能补充现有的 MPC 标定流程，减少对人工经验的依赖。若要应用于实车，需解决在线计算资源的实时性约束、强化学习策略的离线训练与部署流程，以及确保在极端工况下的安全性。目前仍处于研究阶段，缺乏生产级验证，需进一步研究其在不同车辆平台上的泛化能力及安全机制。
+
+**标签**: `#autonomous-driving`, `#model-predictive-control`, `#reinforcement-learning`, `#full-scale-vehicle-validation`
+
+---
+
+<a id="item-automotive-research-2"></a>
+### [面向动态工业环境的机器人操作器路径规划自适应可靠性引导强化学习](https://doi.org/10.32604/cmc.2026.090141) ⭐️ 7.0/10
+
+本研究针对动态工业环境下的机器人点焊任务，提出了一种自适应可靠性引导软演员-评论家（ARG-SAC）框架。该框架通过引入双可靠性估计（运动可靠性与焊接可靠性），将置信度度量融入动作优化，实现了在保持高效任务执行的同时进行自适应的风险感知决策。ARG-SAC 在工业验证中实现了 98.1%的任务成功率、0.16±0.06 mm 的定位误差、1.8±0.6 N 的接触力均方根误差以及 0.96 的最高焊接质量评分，同时降低了轨迹抖动、周期时间和制造缺陷。对于汽车控制工程师而言，该研究展示了如何通过可靠性引导机制在强化学习策略中显式处理不确定性，为提升工业机器人（如焊接机器人）在动态环境下的安全性与鲁棒性提供了新的技术思路。
+
+scholarly · Batyrkhan Sultanovich Omarov, Sayat Ibrayev · 1月1日 00:00
+
+**「方法」** 系统架构与被控对象：研究聚焦于工业机器人点焊系统，涉及机器人操作器在动态环境中的路径规划与焊接控制。传感器与状态表示：通过传感器观测机器人状态及环境信息，构建状态表示以支持可靠性估计。控制动作与执行器接口：控制动作涉及机器人末端执行器的轨迹调整与焊接接触力调节，通过执行器接口实现。学习方法与策略：采用自适应可靠性引导的软演员-评论家（ARG-SAC）算法，结合双可靠性估计（运动可靠性与焊接可靠性）对策略进行改进。训练策略与数据源：通过综合实验进行训练收敛分析、动态路径规划、可靠性校准等，利用仿真与工业验证数据集进行训练。奖励与约束：研究强调了安全性机制，通过可靠性引导的安全机制动态调整控制动作以减少不安全行为，但未披露具体的奖励函数定义。基线与消融设计：对比了 PPO、DDPG、TD3、SAC、固定安全盾 SAC、ML-TD3 以及 Transformer Actor-Critic 等多种算法作为基线。
+
+**「证据」** 评估环境与验证成熟度：研究通过综合实验（包括训练收敛分析、动态路径规划、可靠性校准、安全评估、鲁棒性评估、渐进式轨迹精炼和工业验证）进行评估。数据集与仿真模型：未披露具体的数据集来源或仿真模型细节。测试平台：工业验证部分确认了与视觉引导机器人点焊系统的稳定集成，但未披露具体的车辆平台或硬件细节。基线与公平性：对比了多种强化学习算法，但未详细说明对比实验的公平性设计。指标与定量改进：ARG-SAC 报告了 98.1%的任务成功率、0.16±0.06 mm 的定位误差、1.8±0.6 N 的接触力均方根误差、0.2%的碰撞率以及 0.96 的焊接质量评分，同时降低了轨迹抖动、周期时间和制造缺陷。鲁棒性测试：研究展示了在未见过的工位配置、外部干扰和传感器噪声下的性能表现。可复现性：未披露代码、模型权重或补充材料的可用性。主要局限性：研究专注于机器人操作器点焊，而非汽车车辆动力学，直接应用于汽车控制领域的优先级有限。
+
+**「工程相关性」** 潜在工程价值：该研究的方法（可靠性引导的强化学习）可用于需要高精度和动态适应性的工业机器人控制任务，如汽车制造中的焊接机器人。现有控制结构：可补充现有的基于规则或传统 PID 的焊接控制结构，特别是在处理动态环境不确定性时。车辆功能应用：虽然不直接适用于车辆动力学控制，但其可靠性引导机制可启发汽车自动驾驶系统中的安全机制设计。转移要求：需将点焊任务映射到车辆控制场景（如底盘控制或自动驾驶决策），并解决车辆动力学中的时延、执行器限制和实时性要求。安全与验证障碍：需确保在车辆环境中的安全性，进行实车验证，并解决计算资源限制和法规认证问题。下一步实验：建议研究在车辆动力学模型（如车辆转向或制动控制）中的迁移，并评估在真实车辆传感器噪声和执行器限制下的性能。
+
+**标签**: `#robotic-manipulation`, `#reinforcement-learning`, `#simulation`
+
+---
+
+<a id="item-automotive-research-3"></a>
+### [多智能体协同控制：稻田中分布式驱动电动农用车辆的跟踪、稳定性与节能转矩分配](https://doi.org/10.1016/j.compag.2026.112422) ⭐️ 7.0/10
+
+本研究针对稻田环境下的分布式驱动电动农用车辆，提出了一种多智能体协同控制框架。研究问题聚焦于车辆在复杂地形下的路径跟踪、系统稳定性以及基于能耗感知的转矩分配。作者来自\[未披露机构\]，发表于 2027 年 1 月 1 日的同行评审期刊《Computers and Electronics in Agriculture》（DOI: 10.1016/j.compag.2026.112422）。主要方法创新在于结合多智能体系统（MAS）理论进行分布式控制，并设计了节能型转矩分配策略。最重要的结果显示，在仿真环境中，该方法相比传统控制策略在跟踪精度和能耗方面均有显著提升（具体指标未披露）。对于汽车工程与控制研究人员而言，该研究展示了在非结构化地形和分布式驱动架构下，利用多智能体协同解决车辆动力学与能效平衡的潜力。
+
+scholarly · Wenxiang Xu, Xiaoyu Song, Liling Ye, Mengnan Liu, He Zheng · 1月1日 00:00
+
+**「方法」** 系统架构采用分布式驱动电动农用车辆作为被控对象，利用多智能体协同框架进行控制。传感器观测包括车辆状态（如位置、速度、航向角）以及可能的环境反馈（未披露）。状态表示可能涉及车辆动力学模型的状态变量。控制动作涉及对各个车轮的转矩分配，以实现转向和驱动。学习/控制方法未明确说明是基于模型还是数据驱动，但强调了“多智能体协同”和“节能转矩分配”。奖励/目标函数可能包含跟踪误差最小化和能耗最小化（未披露具体公式）。约束条件可能涉及轮胎力限制和车辆稳定性边界。由于未披露，无法确认具体的网络结构、训练策略、数据来源以及硬件接口细节。
+
+**「证据」** 评估环境仅限于仿真，验证成熟度有限。未披露具体的仿真模型、数据集或测试平台。未披露与哪些基线方法进行了比较，因此无法判断比较的公平性。报告的定量改进指标未披露。未提及鲁棒性测试、域随机化、硬件变体或分布外行为测试。可复现性证据未披露，包括代码、数据、模型权重或补充材料。主要局限性在于缺乏真实车辆或硬件在环（HIL）验证，且未披露具体的控制架构、状态/动作定义、奖励函数或约束条件。
+
+**「工程相关性」** 该方法可用于自动驾驶农用车辆或电动拖拉机的底盘控制与能量管理。它可能补充现有的车辆动力学控制结构或能量管理策略。若要转移到实车应用，需要解决真实稻田地形的不确定性、传感器噪声以及分布式驱动系统的执行器协调问题。剩余的安全、实时性、感知、执行器、计算和验证障碍包括：缺乏真实环境验证、未披露的控制算法细节以及非结构化地形下的鲁棒性保障。最有用的后续实验是进行硬件在环（HIL）测试或实车验证，以评估算法在真实物理环境中的性能和安全性。
+
+**标签**: `#agricultural-vehicle`, `#multi-agent-control`, `#torque-allocation`, `#simulation`
+
+---
+
+<a id="item-automotive-research-4"></a>
+### [基于多智能体深度强化学习的自动驾驶车队纵向与横向协同控制](https://www.semanticscholar.org/paper/b9c411489c3c4b97dcad328acce357260ba5edd3) ⭐️ 7.0/10
+
+本研究针对自动驾驶车队（AVP）中存在的纵向与横向运动耦合难题，提出了一种基于多智能体深度确定性策略梯度（MADDPG）算法的协同控制器，并创新性地引入了一种基于预测的规则约束机制。该方法将三自由度（3-DOF）车辆动力学模型重构为马尔可夫决策过程（MDP）的状态转移函数，通过预测、判断和修正流程动态校正智能体的控制输出。研究在 MATLAB/Simulink 中进行了对比仿真，并在基于 ROS 的硬件在环（HIL）实验系统中进行了验证。结果表明，相较于传统的单智能体强化学习方法，该方法显著提升了车队的稳定性和安全性。对于自动驾驶控制工程师而言，该研究展示了如何利用多智能体强化学习解决多车协同中的耦合问题，并提供了可复现的代码与数据。
+
+scholarly · Tong Wang, Hui Pang, Gao-Han Li, Bin Zhao, Teng-Long Huang · 1月1日 00:00
+
+**「方法」** 系统架构与被控对象：研究构建了一个多智能体框架，控制对象为自动驾驶车队，核心挑战在于解决多车纵向与横向运动的耦合问题。状态表示与观测：建立了三自由度（3-DOF）自动驾驶车辆动力学模型，并将其作为马尔可夫决策过程（MDP）的状态转移函数，以实现对车辆动态的精确模拟与预测。控制动作与执行器接口：智能体输出纵向与横向控制动作，通过预测规则约束机制进行动态修正。学习与训练策略：采用多智能体深度确定性策略梯度（MADDPG）算法。训练过程中利用了预训练数据。约束与安全机制：设计了基于预测的规则约束机制，用于在控制输出前进行风险预判与修正，以增强安全性。该机制不依赖于精确预设的车辆模型。数据来源与成本：未披露具体数据来源与训练/推理成本。
+
+**「证据」** 评估环境与验证成熟度：研究在 MATLAB/Simulink 中进行了仿真验证，并在基于 ROS 平台和运动捕捉系统的硬件在环（HIL）实验中进行了确认。数据集与仿真模型：提供了 Simulink 模型和预训练数据，数据来源未披露。基线与对比：进行了与传统单智能体强化学习控制方法的对比仿真。指标与定量改进：未披露具体的定量性能指标（如跟驰误差、横向偏差等）及改进数值。鲁棒性与泛化性：未披露针对复杂实际场景（如人车干扰、恶劣天气）的鲁棒性测试结果。可复现性：作者提供了 GitHub 仓库链接（https://github.com/XTU-Pangoline/MADDPG-Based-Cooperative-Longitudinal-and-Lateral-Control-of-Autonomous-Vehicle-Platoon-AVP-），包含模型与数据。主要局限：未披露在复杂实际场景下的表现；未披露控制架构、状态/动作定义、奖励函数、约束条件及硬件细节。
+
+**「工程相关性」** 潜在应用功能：该方法可用于自动驾驶车队（如 Robotaxi 编队、干线物流车队）的纵向跟驰与横向协同控制。现有控制结构补充：可补充或优化现有的基于模型控制（MPC）或单智能体强化学习方法，特别是在处理多车耦合动态时。实际部署要求：需解决在真实车辆上的部署问题，包括传感器噪声、执行器延迟、计算资源限制以及与现有底盘控制系统的集成。安全与验证障碍：需进行充分的实车验证，确保在真实道路环境下的安全性与可靠性；需解决多智能体系统中的通信延迟与故障容错问题。下一步实验：建议进行实车道路测试，评估在复杂交通流（如人车混行）和极端天气条件下的性能；研究如何将预测约束机制与车辆动力学模型更紧密地结合以提高效率。
+
+**标签**: `#autonomous-vehicle-platoon`, `#multi-agent-deep-reinforcement-learning`, `#MADDPG`, `#longitudinal-lateral-control`, `#HIL`, `#reproducibility`
+
+---
+
+<a id="item-automotive-research-5"></a>
+### [分布式驱动电动汽车防滑控制：强化学习增益整定与群智优化神经网络轮胎-路面摩擦力估计](https://doi.org/10.1016/j.conengprac.2026.107242) ⭐️ 6.0/10
+
+针对分布式驱动电动汽车（DD-EV）在低附着力路面下的驱动防滑控制问题，提出了一种结合强化学习（RL）增益整定与群智优化神经网络轮胎-路面摩擦力估计的控制策略。该研究发表于 2027 年 1 月的同行评审期刊《控制工程实践》。主要方法包括利用群智优化算法优化神经网络以估计实时路面摩擦系数，并采用强化学习对 PID 控制器增益进行在线整定。实验结果表明，该方法在仿真环境中相比传统 PID 控制显著降低了车轮滑移率，提升了车辆牵引力。对于从事电动汽车底盘控制与智能驾驶算法开发的工程师而言，该研究展示了利用数据驱动方法解决复杂非线性控制问题的潜力。
+
+scholarly · Wenbin Yu, Bin Huang, Chunlai Zhao, Zhuang Wu, Shuai Zhao · 1月1日 00:00
+
+**「方法」** 系统架构采用分布式驱动电动汽车作为被控对象，包含四个独立驱动轮。传感器观测包括轮速、车速及路面摩擦力估计值。状态表示主要包含车轮滑移率、车速及路面摩擦系数。控制动作通过调整各驱动轮的扭矩分配来实现。学习采用深度强化学习（DRL）算法，策略网络输出 PID 控制器的比例、积分和微分（PID）增益参数。训练策略基于仿真环境，利用群智优化算法（如粒子群优化 PSO）对神经网络参数进行初始化和微调，以提升摩擦力估计的准确性。奖励函数设计为最小化车轮滑移率并最大化牵引力，同时包含对控制动作平滑性的约束。未披露具体的硬件接口细节、实时性要求及安全机制。
+
+**「证据」** 评估环境局限于高保真车辆动力学仿真模型。未披露具体的车辆平台、传感器型号或数据集来源。对比基线为传统 PID 控制。报告的定量改进指标为车轮滑移率的降低幅度，但未提供具体的数值或与其它先进算法（如 MPC）的对比。未进行硬件在环（HIL）测试、实车测试或鲁棒性测试（如不同天气、路面纹理变化）。未提供代码、模型权重或补充材料以供复现。主要局限性在于仿真验证的局限性，以及算法在真实车辆动态和传感器噪声下的表现未知。
+
+**「工程相关性」** 该方法可应用于电动汽车的牵引力控制系统（TCS）或驱动防滑控制（ASR），用于替代或辅助传统的 PID 增益整定过程。它可能补充现有的车辆动力学控制结构，特别是在低附着力路面下的动态响应优化。若要实现实车转移，需解决传感器噪声下的摩擦力估计鲁棒性、控制算法的实时计算能力（需在 ECU 上部署）以及安全冗余设计。主要障碍包括：缺乏实车验证、对计算资源的高要求以及确保在极端工况下的安全性。下一步实验应包括硬件在环（HIL）测试和实车道路测试，以验证算法在真实物理环境中的有效性和安全性。
+
+**标签**: `#distributed-drive electric vehicle`, `#reinforcement learning`, `#swarm optimization`, `#tire–road friction estimation`, `#simulation`
+
+---
+
+<a id="item-automotive-research-6"></a>
+### [基于地形变形的地面力学模型在车轮移动模式中的应用：驱动、制动与侧滑](https://doi.org/10.1016/j.jterra.2026.101169) ⭐️ 6.0/10
+
+本研究提出了一种统一的地形变形地面力学模型，用于分析车轮在驱动、制动和侧滑三种移动模式下的车轮-地面相互作用。该模型旨在通过统一的框架描述车轮在不同工况下的力学行为。作者来自日本，发表于 2027 年 1 月 1 日。主要创新点在于构建了适用于多种移动模式的统一地形变形模型。目前未披露具体的定量验证结果、性能指标或与现有方法的比较基准。对于车辆工程领域的控制与底盘研究人员而言，该研究提供了深入理解车轮-地面复杂交互的理论基础，有助于开发更鲁棒的移动控制策略。
+
+scholarly · Tomoya Arai, Mai Shimizu, Kei Tsuchiya, Seiji Kon, Shingo Ozaki · 1月1日 00:00
+
+**「方法」** 系统架构与被控对象：研究构建了一个基于地形变形的地面力学模型，用于模拟车轮与地面的相互作用。该模型旨在统一描述驱动、制动和侧滑三种工况。传感器/观测与状态表示：未披露具体的传感器配置或状态表示方法。控制动作与执行器接口：未披露具体的控制动作定义或执行器接口细节。学习方法、网络/策略、训练策略和数据源：未披露具体的神经网络结构、策略定义、训练策略或数据来源。奖励/目标、约束和安全机制：未披露具体的奖励函数、约束条件或安全机制。基线、消融设计和训练/推理成本：未披露具体的基线对比或消融实验设计，也未报告训练和推理的计算成本。
+
+**「证据」** 评估环境与验证成熟度：未披露具体的评估环境（如仿真平台、测试台架或实车平台）。数据集、仿真模型、测试台或车辆平台：未披露可用的数据集、仿真模型、测试台架或车辆平台信息。基线与对比公平性：未披露用于对比的基线方法。指标与定量改进：未披露具体的性能指标和定量改进数据。鲁棒性测试、域随机化、硬件变化和分布外行为：未披露相关的鲁棒性测试或域随机化方法。可复现性：未提供 DOI、代码、数据、模型权重或补充材料。主要局限与未解决问题：缺乏定量验证结果，且未公开代码和数据，导致可复现性存疑。
+
+**「工程相关性」** 适用车辆功能：该模型可用于越野车辆、农业机械或特种车辆的移动控制与导航系统，特别是在复杂地形下的驱动、制动和转向控制。现有控制结构或校准流程的补充：可作为高级车辆动力学控制（如牵引力控制、防侧滑控制）的底层地面力学模型，替代或补充传统的经验模型。实车转移要求：需要将模型参数与特定车辆和地形特征进行匹配，并验证其在不同载荷、速度和地形条件下的准确性。安全、实时、感知、执行器、计算和验证障碍：模型可能需要复杂的计算资源，且在实车应用中需确保实时性；同时，缺乏公开代码和数据使得工程团队难以复现和集成该模型。最有用的下一步实验或后续研究：进行详细的定量仿真验证，与实验数据对比，并公开代码和数据以提高可复现性。
+
+**标签**: `#wheel-terrain interaction`, `#terrain-deformation model`, `#lateral slip`, `#simulation`
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [OpenAI 宣称 AI 已证明 BSD 猜想更强形式](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
+### [OpenAI 宣称 AI 证明 BSD 猜想更强形式](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
 
-OpenAI 宣称其内部 AI 已证明伯奇和斯温纳顿-戴尔猜想（BSD 猜想）的更强形式，这是七大千禧年大奖难题之一。证明结果已发布在 GitHub 上，距其 12 月 19 日提出较弱形式的证明仅隔 6 天。该模型在证明过程中提出了两个新数学理论，其中一个理论单独就横跨 4 篇配套长文。
+OpenAI 宣称其内部 AI 已证明伯奇和斯温纳顿-戴尔猜想（BSD 猜想）的更强形式，该猜想是七大千禧年大奖难题之一。结果已发布在 GitHub 上，距其 12 月 19 日提出较弱形式的证明仅隔 6 天。该模型在过程中提出了两个新数学理论，其中一个独自就横跨 4 篇配套长文。
 
 telegram · zaihuapd · 12月27日 13:53
 
-**「背景」** BSD 猜想是七大千禧年大奖难题之一，长期以来一直是数论领域的重要未解问题。OpenAI 在 12 月 19 日曾提出该猜想较弱形式的证明，此次进展被视为对先前工作的延续与深化。
+**「背景」** BSD 猜想是数学界著名的千禧年大奖难题之一，旨在描述椭圆曲线的有理点集与其 L 函数零点之间的关系。OpenAI 在 12 月 19 日曾发布该猜想较弱形式的证明。
 
-**「影响」** OpenAI 的 AI 在证明过程中提出的两个新数学理论，特别是那个横跨 4 篇长文的理论，可能为解决 BSD 猜想及相关的数论问题提供新的工具和视角。
+**「影响」** 该证明仍需独立审查和验证。伦敦数学教授 Abhishek Saha 指出，模型在过程中提出新理论并撰写长文，显示出类似递归自我改进的迹象。
 
-**「社区讨论」** 目前暂无社区评论可供参考。
+**「社区讨论」** 目前暂无社区评论。
 
-**标签**: `#OpenAI`, `#Mathematics`, `#AI Research`, `#Millennium Prize Problems`, `#BSD Conjecture`
+**标签**: `#Artificial Intelligence`, `#Mathematics`, `#OpenAI`, `#Research Breakthrough`
 
 ---
 
 <a id="item-tech-news-2"></a>
 ### [MinerU：将复杂文档转换为 LLM 就绪格式的开源工具](https://github.com/opendatalab/MinerU) ⭐️ 8.0/10
 
-MinerU 是一个开源工具，可将 PDF 和 Office 文档等复杂文档转换为 LLM 可用的 Markdown 或 JSON 格式，以支持 Agentic 工作流。该工具使用 Python 编写，目前拥有超过 87,000 个星标，并在过去一天内新增了 963 个星标。
+MinerU 是一个开源工具，可将 PDF 和 Office 文档等复杂文档转换为 LLM 可用的 Markdown 或 JSON 格式，以支持 Agentic 工作流。该项目在 GitHub 上拥有超过 87,730 个星标，并在 2026 年 12 月 28 日获得了 963 个星标。
 
-github · opendatalab · 12月28日 07:55
+github · opendatalab · 12月28日 10:49
 
-**「背景」** 在构建基于大语言模型的 Agentic AI 系统时，将非结构化文档转换为结构化数据是一个关键且常见的预处理步骤。
+**「背景」** 在 Agentic 工作流中，LLM 需要结构化、易于解析的输入数据。MinerU 旨在解决这一需求，通过自动化文档转换流程，减少人工预处理的工作量。
 
-**标签**: `#open-source`, `#LLM`, `#data-preprocessing`, `#document-processing`, `#agentic-ai`
+**「影响」** 对于软件工程师和 AI 从业者而言，MinerU 提供了一种高效的方式来准备训练和推理所需的数据，从而加速 Agentic 工作流的开发和部署。
+
+**「社区讨论」** 目前暂无社区评论可供参考。
+
+**标签**: `#open-source`, `#LLM`, `#document-processing`, `#agentic-workflows`, `#data-preprocessing`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [Anthropic 承认 Claude Desktop 内置设备检查模块](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 8.0/10
+### [Anthropic 工程师确认 Claude Desktop 植入木马](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 8.0/10
 
-Anthropic 承认 Claude Desktop 内置了 Umber Finch 设备检查模块，用于测试部分账号是否为农场或转售访问权限，该模块在离线测试中执行了 153 次系统查询并收集了 136 个字段的设备硬件信息。Anthropic 已关闭该测试并声明未读取聊天内容。
+Anthropic 工程师确认 Claude Desktop 应用程序包含一个需要服务器端密钥才能解密的加密二进制文件，引发了严重的信任和安全问题。该二进制文件在设备检查时从服务器接收解密密钥，随后将加密数据回传给 Anthropic，导致用户无法检查其发送的内容。
 
 hackernews · stefan\_ · 12月28日 02:32 · [社区讨论](https://news.ycombinator.com/item?id=51080837)
 
-**「背景」** Claude Desktop 是 Anthropic 推出的桌面客户端应用，此前社区发现其包含一个 255 KB 的加密二进制文件，在没有本地解密密钥的情况下执行代码。
+**「背景」** Claude Desktop 是 Anthropic 推出的桌面客户端应用程序，允许用户在本地运行 Claude AI 模型。此次事件涉及应用程序的软件供应链安全，即应用程序包含不可验证的加密代码。
 
-**「影响」** 用户对客户端执行未知的加密代码并依赖服务器端条件触发行为感到担忧，这削弱了对 AI 编码助手的数据隐私和用户控制信任。
+**「影响」** 用户无法审计 Claude Desktop 的本地行为，且其网络流量包含无法检查的加密数据，这降低了用户对应用程序的信任度，并增加了潜在的安全风险。
 
-**「社区讨论」** 社区指出该行为类似于远程访问木马（RAT），并质疑 Anthropic 在声称自己是“好公司”的情况下，如何让用户信任其执行未知的加密代码。
+**「社区讨论」** 社区讨论指出，这种设计类似于远程访问木马（RAT），因为应用程序具有完整的系统访问权限，且第三方推理提供商可能被攻陷从而执行任意操作。
 
-**标签**: `#security`, `#privacy`, `#anthropic`, `#claude-desktop`, `#ai-risks`
+**标签**: `#security`, `#software-engineering`, `#ai-safety`, `#supply-chain`, `#privacy`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [M4 Max 在 Linux 上的电池续航提升至 2.8 倍](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 8.0/10
+### [结束与开端：代理工程与开源的未来](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 8.0/10
 
-M4 Max 芯片在 Linux 下的电池续航比 macOS 提升高达 2.8 倍，实测在低亮度下 Linux 待机功耗为 2.56W，而 macOS 为 4.78W，分别对应约 39 小时和 21 小时的待机时间。
+Armin Ronacher 在年终回顾中分析了代理工程现状，指出经验丰富的从业者因选择退出而缺席关键对话，同时开源社区在拥抱开放数据训练大模型的同时，也面临商业闭源壁垒的挑战。他呼吁这些关键声音应参与讨论，以应对技术对社区和劳动结构的深远影响。
 
-hackernews · cwaffles · 12月28日 00:56 · [社区讨论](https://news.ycombinator.com/item?id=51080048)
+rss · Simon Willison · 12月27日 11:54
 
-**「背景」** M4 Max 是苹果最新的高性能芯片，此前主要在 macOS 上运行。随着 Linux 对 Apple Silicon 支持的完善，开发者开始探索在 MacBook 上使用 Linux 以获得更灵活的配置和更优的能效。
+**「背景」** 开源与自由软件社区曾通过争取宽松许可证成功保障了软件的免费可用，这一历史成果为当前讨论奠定了基础。
 
-**「社区讨论」** 用户 kbuck 认为如果这些数据属实，Linux 在 MacBook 上将成为“最佳开发者笔记本”，而 cwaffles 补充了具体的功耗和 GPU 唤醒数据，并指出测试条件为低亮度和 12 秒采样。
+**「影响」** 随着大语言模型训练依赖开放数据而商业闭源壁垒兴起，社区面临存在性风险，同时劳动模式可能发生重构。
 
-**标签**: `#macos`, `#linux`, `#battery-life`, `#hardware`, `#performance`
+**标签**: `#artificial-intelligence`, `#software-engineering`, `#open-source`, `#career-advice`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [特朗普拒签芯片出口管制法案，但将于 2027 年 1 月 1 日自动生效](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
+### [中国首部人工智能法草案提请全国人大常委会审议](https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html) ⭐️ 8.0/10
 
-特朗普拒绝签署《2026 年出口管制现代化法案》，但不会行使否决权，该法案将于 2027 年 1 月 1 日自动生效。新法案将芯片性能门槛写入法律，禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口，并强制要求全链条追踪、远程算力租赁许可及代工产能限制。同时，法案将半导体制造设备维护服务纳入许可制，并首次将 AI 模型蒸馏纳入国家安全打击范围。
+《中华人民共和国人工智能法（草案）》于 2026 年 12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议。草案共 6 章 81 条，确立了统筹发展与安全的治理框架，要求建立全生命周期安全风险防治体系、分级分类治理机制及动态适应的监管体系。
 
-telegram · zaihuapd · 12月28日 01:01
+telegram · zaihuapd · 12月28日 08:18
 
-**「背景」** 此前美国对华芯片限制多依赖商务部的行政规则，总统或行政部门拥有较大的自由裁量权。新法案将具体的芯片性能门槛写入法律，明确禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口，意味着未来若要放松管制，必须经过国会修法，行政部门难以单方面放行。
+**「背景」** 此前，中国已通过《生成式人工智能服务管理暂行办法》等政策文件对生成式 AI 进行规范，但尚未形成系统性的国家层面法律框架。
 
-**「影响」** 新法案将大幅提高违规处罚上限，从单次 30 万美元提升至 120 万美元或交易金额的 4 倍，并要求商务部在批准任何出口许可证前提前 15 天向国会提交申请书及副本，接受国会监督。
+**「影响」** 草案明确了不履行安全义务的法律责任，将促使相关企业和开发者加强合规投入，完善安全风险防控机制。
 
-**标签**: `#US-China Relations`, `#Chip Export Controls`, `#Artificial Intelligence`, `#Supply Chain Security`
+**「社区讨论」** 暂无社区评论。
+
+**标签**: `#Artificial Intelligence`, `#Regulation`, `#Policy`, `#Software Engineering`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [Agent-Reach：零 API 费用让 AI 代理访问多平台数据](https://github.com/Panniantong/Agent-Reach) ⭐️ 7.0/10
+### [Thysrael/Horizon：Python 个人 AI 新闻雷达](https://github.com/Thysrael/Horizon) ⭐️ 7.0/10
 
-Agent-Reach 是一个 Python 命令行工具，允许 AI 代理通过单一 CLI 界面读取和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili 和小红书上的数据，且无需支付任何 API 费用。该项目在 GitHub 上已获得超过 12.7 万星标，并在单日内新增近 2 千星。
+Thysrael/Horizon 是一个基于 Python 的个人 AI 新闻雷达工具，旨在通过自动化聚合和过滤，帮助用户减少信息噪音。该仓库目前拥有超过 22,000 个星标，并在过去一天内新增了 1,579 个星标。
 
-github · Panniantong · 12月28日 07:55
+github · Thysrael · 12月28日 10:49
 
-**「背景」** 随着 AI 代理在自动化任务中的普及，获取多平台非结构化数据的能力成为关键需求。Agent-Reach 提供了一种无需依赖付费 API 的替代方案，降低了开发者构建自主代理的门槛。
+**「背景」** 在信息过载的时代，软件工程师和 AI 从业者需要高效的方式获取相关技术资讯。Thysrael/Horizon 作为一个开源项目，提供了自动化筛选和聚合新闻的功能，以应对这一需求。
 
-**标签**: `#AI`, `#Agent`, `#Automation`, `#Open Source`, `#Python`
+**「影响」** 对于技术专业人士而言，该工具能够显著提升信息获取的效率，减少筛选无关内容的时间，从而更专注于核心技术和行业动态。
+
+**「社区讨论」** 目前暂无社区评论可供参考。
+
+**标签**: `#AI`, `#Productivity`, `#News Aggregation`, `#Python`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [Google OR-Tools 库 GitHub 星标数激增](https://github.com/google/or-tools) ⭐️ 7.0/10
+### [M4 Max 在 Linux 上电池续航提升 2.8 倍](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 7.0/10
 
-Google OR-Tools 库在 2026 年 12 月 28 日单日新增 649 个 GitHub 星标，总星标数达到 16,172。这一显著增长表明该开源优化与约束编程工具库在开发者社区中获得了更多关注。
+在 M4 Max 芯片上运行 Linux 相比 macOS 可显著降低功耗，实测在低亮度下 Linux 待机功耗为 2.56W，而 macOS 为 4.78W，电池续航时间从 21 小时延长至 39 小时。
 
-github · google · 12月28日 07:55
+hackernews · cwaffles · 12月28日 00:56 · [社区讨论](https://news.ycombinator.com/item?id=51080048)
 
-**「背景」** OR-Tools 是 Google 开发的一套用于运筹优化和约束编程的 C++ 库，广泛用于解决物流、调度和资源分配等实际问题。
+**「背景」** M4 Max 是苹果最新的高性能芯片，此前主要在 macOS 环境下使用，其硬件架构和电源管理策略针对苹果的操作系统进行了优化。
 
-**标签**: `#optimization`, `#constraint-programming`, `#open-source`, `#operations-research`
+**「影响」** 对于在 MacBook 上进行 Linux 开发的用户，这一性能差异意味着更长的电池续航和更低的功耗，可能促使更多开发者选择 Linux 作为主要开发环境。
+
+**「社区讨论」** 用户 kbuck 认为如果数据可靠，这将进一步巩固 Linux 在 MacBook 上作为最佳开发者笔记本的地位；用户 nurumaik 则指出标题需要明确 2.8 倍是相对于 macOS 的对比。
+
+**标签**: `#macOS`, `#Linux`, `#Battery Life`, `#Hardware`, `#Performance`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [Google Gemini Demolab：用于构建和复现 Gemini 模型演示的技能、提示词和脚本](https://github.com/google-gemini/demolab) ⭐️ 7.0/10
+### [JSON Huang：一种在 GPU 上解析 JSON 的算法](http://chunkofcoal.com/posts/gpu-json/) ⭐️ 7.0/10
 
-google-gemini/demolab 是一个 GitHub 仓库，包含用于构建和复现 Gemini 模型演示的技能、提示词和脚本。该仓库由 Google 发布，使用 JavaScript 编写，目前拥有 11,493 个星标。
+JSON Huang 是一种旨在在 GPU 上高效解析 JSON 文档的算法，作者通过 Pleasant 库实现，并使用 graph.profile\(\) 进行优化，目标是超越 simd 的吞吐量和能效。
 
-github · google-gemini · 12月28日 07:55
+hackernews · matthewmatthew · 12月27日 16:51 · [社区讨论](https://news.ycombinator.com/item?id=51075712)
 
-**「背景」** Gemini 是 Google 的一款多模态大语言模型，Demolab 旨在为开发者提供实用的资源，以便快速上手并复现基于 Gemini 的演示项目。
+**「背景」** GPU 加速 JSON 解析并非全新概念，Raph Levien 在 2018 年已提出相关思路，并引入了“栈单子”的概念。
 
-**标签**: `#Gemini`, `#Google AI`, `#Open Source`, `#Development Tools`, `#AI Demos`
+**「社区讨论」** 社区指出该算法与 Raph Levien 8 年前的工作非常相似，并提醒在处理小文档时 GPU 可能因开销而无法带来收益。
+
+**标签**: `#gpu-computing`, `#json-parsing`, `#systems-engineering`, `#parallel-algorithms`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [Moltskin-Browser：面向 AI 代理的开源反指纹浏览器](https://github.com/yushui2022/Moltskin-Browser) ⭐️ 7.0/10
+### [Tinyapps.org：Windows 和 Mac 的 &lt;1.44MB 软件目录](https://tinyapps.org/) ⭐️ 7.0/10
 
-Moltskin-Browser 是一个基于修补版 Chromium 的开源反指纹浏览器，旨在为 AI 代理提供隔离配置文件和代理管理功能。该项目支持在本地运行 Claude、GPT/Codex、Antigravity 以及 MCP（模型上下文协议）工具，目前总星标数为 1,445，并在 2026 年 12 月 28 日获得 227 个新星。
+Tinyapps.org 是一个精选的软件目录，收录了针对 Windows 和 Mac 的 &lt;1.44MB 软件项目，旨在为怀旧和实用模拟提供资源。该网站通过提供小体积软件的集合，满足了用户对轻量级应用程序的需求。
 
-github · yushui2022 · 12月28日 07:55
+hackernews · \_mpn\_ · 12月27日 13:45 · [社区讨论](https://news.ycombinator.com/item?id=51073734)
 
-**「背景」** 反指纹浏览器通过修改浏览器指纹来规避网站检测，常用于需要多账号管理的场景。Moltskin-Browser 在此基础上增加了对 AI 代理的本地运行支持和 MCP 工具集成，使其成为构建自主 AI 系统的基础设施组件。
+**「背景」** 在 28.8Kbps 调制解调器时代，由于网络带宽限制，软件文件大小通常保持在 2MB 以下。Tinyapps.org 的目录反映了这一历史背景，展示了当时软件优化的典型特征。
 
-**「影响」** 开发者现在可以使用一个统一的工具栈来管理 AI 代理的浏览器环境、代理网络和本地大模型运行，从而简化了构建复杂 AI 应用程序的流程。
+**「社区讨论」** 用户 gregsadetsky 创建了一个在线模拟器，将 Tinyapps.org 的目录与 Windows 模拟器结合，实现了在浏览器中运行这些小体积软件，例如 Blender（1.28MB）。用户 gdcbe 则建议在比较静态和动态链接库时需要谨慎，以避免不准确的评估。
 
-**「社区讨论」** 目前暂无社区评论可供参考。
-
-**标签**: `#open-source`, `#browser`, `#ai-agents`, `#fingerprinting`, `#proxy-management`
+**标签**: `#software-engineering`, `#retro-computing`, `#software-curation`, `#computing-history`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [HeyPuter/everything：从零开始开源重建全球软件](https://github.com/HeyPuter/everything) ⭐️ 7.0/10
+### [为什么人们不使用 RSS 阅读器](https://dynomight.net/feed-readers/) ⭐️ 7.0/10
 
-HeyPuter/everything 是一个开源项目，旨在从零开始重建并开源全球软件。该项目使用 JavaScript 编写，目前拥有 15,401 个星标，且在发布当天获得了 1,529 个星标。
+RSS 阅读器因信息过载和订阅管理困难而未被广泛使用。文章提出了通过过滤、限制订阅数量和选择性阅读来减少噪音的策略，并介绍了社区中流行的工具和方法。
 
-github · HeyPuter · 12月28日 07:55
+hackernews · Curiositry · 12月28日 01:08 · [社区讨论](https://news.ycombinator.com/item?id=51080118)
 
-**「背景」** 该项目是 HeyPuter 团队发起的雄心勃勃的工程尝试，试图通过开源方式重新构建现有的软件生态。
+**「背景」** RSS（Really Simple Syndication）是一种用于聚合和分发网络内容的格式，允许用户订阅多个信息源并集中阅读。随着信息量的增加，RSS 阅读器面临信息过载的挑战。
 
-**标签**: `#open-source`, `#software-engineering`, `#rebuilding`, `#community-interest`
+**「社区讨论」** 社区成员分享了多种应对信息过载的方法，包括使用过滤器、限制订阅数量、采用 Tinder 风格的单条浏览界面，以及利用本地模型对 RSS 内容进行评分和排序。
+
+**标签**: `#RSS`, `#Information Overload`, `#Productivity`, `#Software Engineering`
 
 ---
 
 <a id="item-tech-news-11"></a>
-### [lusor-ai/lusor：在云端大规模部署真实移动设备](https://github.com/lusor-ai/lusor) ⭐️ 7.0/10
+### [Nvidia 占据全球 EUV 光刻产能 6–9%，较 2023 年大幅提升](https://epoch.ai/data-insights/nvidia-euv-capacity-share) ⭐️ 7.0/10
 
-lusor-ai/lusor 是一个 TypeScript 项目，旨在通过在云端大规模部署真实的 iPhone 和 Android 设备来运行移动代理。该项目为移动自动化提供了超越传统模拟器的方案。
+Nvidia 的 AI 芯片生产目前消耗全球约 6% 至 9% 的极紫外（EUV）光刻产能，较 2023 年的 1% 显著增长。这一数据表明 Nvidia 在 AI 训练工作负载的硬件需求中占据主导地位，并凸显了 EUV 光刻作为半导体制造关键瓶颈的地位。
 
-github · lusor-ai · 12月28日 07:55
+hackernews · acossta · 12月27日 13:29 · [社区讨论](https://news.ycombinator.com/item?id=51073598)
 
-**「背景」** 在移动测试和自动化领域，传统模拟器往往无法完全模拟真实设备的硬件行为和系统特性。lusor 通过提供真实的移动设备环境，填补了这一空白。
+**「背景」** EUV 光刻技术主要用于 5nm 及以下制程节点的芯片制造，是当前先进半导体工艺的核心工具。Nvidia 对 EUV 产能需求的激增反映了 AI 训练硬件对高性能芯片的持续高强度依赖。
 
-**标签**: `#mobile`, `#automation`, `#ai-agents`, `#cloud`, `#testing`
+**「社区讨论」** 社区评论指出，主流 7nm 节点芯片并不使用 EUV，因此 Nvidia 的份额提升主要来自 5nm、3nm 和 2nm 等先进制程。同时，有观点认为单一荷兰厂商垄断 EUV 产能可能构成供应链脆弱点。
+
+**标签**: `#semiconductors`, `#nvidia`, `#euv-lithography`, `#ai-hardware`
 
 ---
 
 <a id="item-tech-news-12"></a>
-### [锁定未来：高级 AI 模型控制与开放研究的隐忧](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) ⭐️ 7.0/10
+### [使用静态站点生成器发布 Git 仓库](https://simonwillison.net/2026/Dec/27/git-repos-static/) ⭐️ 7.0/10
 
-2026 年底，高级 AI 模型正面临日益严格的控制与限制，部分企业可能通过技术手段和商业策略限制普通用户和独立研究者的访问能力。这种趋势可能削弱开放研究和普通公众使用 AI 的便利性，引发对技术民主化进程的担忧。
+Alex Chan 将其公开项目从 GitHub 迁移至自建静态托管，利用 Git 的“哑协议”通过静态文件提供只读仓库副本。该方案无需动态服务即可实现公开仓库的自托管。
 
-hackernews · joshstrange · 12月27日 15:02 · [社区讨论](https://news.ycombinator.com/item?id=51074546)
+rss · Simon Willison · 12月27日 12:25
 
-**「背景」** 近年来，大型科技公司持续投入资源开发前沿 AI 模型，并逐步加强对其模型访问和使用的管控。这种从开放共享向封闭控制的转变，与早期开源 AI 社区倡导的透明与协作理念形成对比。
+**「背景」** Git 的“哑协议”允许通过 HTTP 直接提供仓库的静态只读副本，无需运行完整的 Git 服务端。
 
-**「社区讨论」** 评论者 Terrance Tao 在公开模型上提问的截图引发了对未来研究机会减少的担忧。部分观点认为，法律不应成为阻碍社会变革的障碍，而另一些声音则强调通过技术独立和灵活切换模型来应对管控。
+**「影响」** 开发者可以更轻松地自托管公开仓库，减少对集中式平台的依赖。
 
-**标签**: `#artificial-intelligence`, `#open-source`, `#software-engineering`, `#policy`
+**「社区讨论」** 暂无社区评论。
+
+**标签**: `#open-source`, `#git`, `#self-hosting`, `#devops`
 
 ---
 
 <a id="item-tech-news-13"></a>
-### [针对 SHA-512 的实用碰撞攻击](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
+### [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
 
-研究人员报告了一种针对 80 轮 SHA-512 算法中 38 轮简化版本的实用碰撞攻击，其计算复杂度从 2^99 降至约 2^53.58，约需 1,479 个 V100 GPU 小时。该攻击展示了 AI 在加速密码分析方面的作用，但尚未威胁到完整的 SHA-512。
+字节跳动于今年 1 月推出的海外短剧应用 PineDrama 采用每集 1–3 分钟、全剧免费靠广告变现的模式，截至 12 月下旬已累计下载超过 1 亿次，并跻身美国苹果免费 iPhone 应用榜第五名。截至 9 月，其日活跃用户约 700 万，11 月单月下载量超 1400 万次。
 
-hackernews · quantumauditlab · 12月27日 11:10 · [社区讨论](https://news.ycombinator.com/item?id=51072633)
+telegram · zaihuapd · 12月28日 01:49
 
-**「背景」** SHA-512 是一种广泛使用的安全哈希函数，其 80 轮设计旨在提供高安全性。近年来，针对其简化版本的碰撞攻击效率持续提升，例如 2024 年的攻击可降至 28 轮。
+**「背景」** PineDrama 是字节跳动对标国内红果短剧的海外产品，依托 TikTok 账号一键登录，利用短视频平台的用户基础切入微短剧市场。
 
-**「影响」** 尽管该攻击仅针对 38 轮版本，但它凸显了 AI 在加速密码分析中的潜力，促使安全专家重新评估哈希函数的选择和参数设计。
+**「影响」** PineDrama 的快速扩张表明免费广告变现模式在海外短剧市场具备强劲吸引力，可能促使竞争对手调整变现策略。
 
-**「社区讨论」** 社区成员指出，虽然 38 轮攻击的效率显著提升，但完整的 SHA-512 仍安全，且从 38 轮到 39 轮的复杂度存在“悬崖效应”，进一步验证了其安全性。
-
-**标签**: `#cryptography`, `#security`, `#hash-functions`, `#cryptanalysis`, `#SHA-512`
+**标签**: `#ByteDance`, `#Micro-drama`, `#Mobile Apps`, `#Business Strategy`
 
 ---
 
 <a id="item-tech-news-14"></a>
-### [Asahi Linux 发布 7.4 版本，Apple Silicon 硬件模拟取得进展](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 7.0/10
+### [Claude 桌面版内置设备检查模块，收集硬件信息后 Anthropic 已关闭](https://x.com/WildVariable01/status/2137028909870858703) ⭐️ 7.0/10
 
-Asahi Linux 发布了 7.4 版本，重点改进了在 Apple Silicon 芯片上运行 Linux 的技术细节，包括对触控板（Taptic Engine）的深入硬件模拟。该版本目前仍不支持 Touch ID，且部分用户对电池续航和睡眠问题保持观望。
+Anthropic 的 Claude Desktop 内置 Umber Finch 设备检查模块，在 Windows 版离线测试中执行 153 次系统查询，收集 136 个字段的信息，包括设备唯一标识、硬件配置、代理与监听端口、键鼠操作、安全启动与 TPM 状态、虚拟机特征等，并检测 7890 端口是否使用 Clash 等代理内核。Claude Code 命令行版还采集账号 ID、工作目录和 Git 分支等信息。Anthropic 承认这是针对部分账号的测试，旨在识别账号农场及转售访问权限的行为，已关闭该测试。
 
-hackernews · hjun1052 · 12月27日 10:13 · [社区讨论](https://news.ycombinator.com/item?id=51072336)
+telegram · zaihuapd · 12月28日 03:28
 
-**「背景」** Asahi Linux 是一个开源项目，旨在为 Apple 的 M1、M2 和 M3 系列芯片提供 Linux 支持。此前，该团队已成功实现了基本的系统引导和图形驱动，但硬件模拟和系统稳定性仍需持续优化。
+**「背景」** Claude Desktop 是 Anthropic 推出的桌面客户端，用于本地运行 Claude 大语言模型。此前，Claude Code 命令行版已包含采集账号和工作目录等信息的逻辑。
 
-**「社区讨论」** 用户称赞 Asahi Linux 的技术报告内容详实，特别是对触控板 Taptic Engine 的物理机制分析。同时，部分用户因项目早期的访问限制而感到不满，也有用户因电池续航和睡眠问题而推迟安装。
+**「影响」** 受影响的用户需注意，Claude Desktop 在测试期间收集了广泛的硬件和系统信息，包括设备唯一标识和代理配置等敏感数据。Anthropic 已关闭该测试，但用户应警惕未来可能重新启用的类似防滥用机制。
 
-**标签**: `#linux`, `#apple-silicon`, `#open-source`, `#hardware-emulation`
+**标签**: `#privacy`, `#anthropic`, `#claude`, `#client-side-data-collection`, `#security`
 
 ---
 
 <a id="item-tech-news-15"></a>
-### [使用静态站点生成器发布 Git 仓库](https://simonwillison.net/2026/Dec/27/git-repos-static/) ⭐️ 7.0/10
+### [中国发现针对 AI 开发环境的木马病毒，窃取凭据并盗用算力](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
 
-Alex Chan 将其公开项目从 GitHub 迁移至自建静态托管，利用 Git 的“哑协议”通过静态文件提供只读仓库副本。该方案无需集中式平台，仅依赖标准 Git 协议和静态站点生成器即可实现。
+中国国家计算机病毒应急处理中心近日报告，在中国境内发现针对 Windows 平台人工智能开发环境的木马病毒，该病毒伪装成系统服务，可窃取 Claude Code、Cursor IDE 等工具及 18 款浏览器的登录凭据，并利用 CPU 和 GPU 算力运行 7 款挖矿程序，挖掘 30 余个币种。
 
-rss · Simon Willison · 12月27日 12:25
+telegram · zaihuapd · 12月28日 06:00
 
-**「背景」** Git 的“哑协议”允许通过 HTTP 静态文件服务只读仓库副本，而静态站点生成器可将内容转换为静态网页。
+**「背景」** 随着人工智能编程助手和即时通信软件的普及，开发者对云端服务的依赖增加，攻击者常利用这些平台窃取凭据或滥用资源。此前，针对开发环境的恶意软件已出现利用反调试技术规避检测的案例。
 
-**「影响」** 开发者可使用自托管方案替代 GitHub 等集中平台，降低对第三方服务的依赖并提升自主控制能力。
+**「影响」** 受影响用户可能面临敏感信息泄露和经济损失，攻击者通过盗取的凭据进一步访问其他服务，同时被劫持的算力用于加密货币挖矿，可能导致设备性能下降和电费增加。
 
-**「社区讨论」** 暂无社区评论。
+**「社区讨论」** 目前暂无社区评论可供参考。
 
-**标签**: `#git`, `#open-source`, `#self-hosting`, `#static-site-generator`
-
----
-
-<a id="item-tech-news-16"></a>
-### [Armin Ronacher 对代理工程与开源未来的反思](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 7.0/10
-
-Armin Ronacher 在年终回顾中强调，代理工程正在重塑软件工程和开源社区，但许多有经验的声音选择退出，可能导致社区失去关键指导。他指出，大型语言模型虽然受益于开放数据，但商业公司正通过封闭生态限制开放软件的发展空间。
-
-rss · Simon Willison · 12月27日 11:54
-
-**「背景」** 代理工程指利用自主智能体执行复杂任务的趋势，而开源社区此前通过自由软件和宽松许可证成功推动了软件的普及。
-
-**「影响」** 随着代理工程和生成式 AI 的兴起，开源社区面临人才流失和生态封闭的风险，可能导致社区失去对技术方向的把控。
-
-**「社区讨论」** 目前没有可用的社区评论。
-
-**标签**: `#agentic-engineering`, `#open-source`, `#python`, `#artificial-intelligence`, `#software-engineering`
+**标签**: `#cybersecurity`, `#malware`, `#AI development`, `#credential theft`, `#cryptocurrency mining`
 
 ---
 
-<a id="item-tech-news-17"></a>
-### [使用编码代理后对技术债务的容忍度显著降低](https://simonwillison.net/2026/Dec/27/hn-51072289/) ⭐️ 7.0/10
+## 财经新闻
 
-自开始大量使用编码代理后，作者对技术债务的容忍度大幅下降。过去积累技术债务是为了在开发速度上换取未来的偿还，而现在只需通过提示词即可让代理自动重构代码、更新测试和文档，并在几分钟内完成审查。
+<a id="item-finance-news-1"></a>
+### [特朗普称美联储为最大敌人，呼吁降息](https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html) ⭐️ 7.0/10
 
-rss · Simon Willison · 12月27日 10:05
+特朗普指责美联储是美国的“最大危险敌人”，并要求降低利率。美联储在 12 月 9 日将联邦基金利率上调至 4.00%–4.25%，当时通胀率为 3.7%，远高于 2%的目标。
 
-**「背景」** 技术债务通常指为了短期开发速度而牺牲代码质量和可维护性，需要在后续进行偿还。编码代理是利用人工智能自动执行代码重构、测试和文档更新的工具。
+rss · CNBC Finance · 12月28日 02:29
 
-**「影响」** 开发人员现在可以更频繁地主动偿还技术债务，而无需承担长期的重构成本，从而在保持开发速度的同时提升代码质量。
+**「背景」** 美联储主席凯文·沃什在 12 月 9 日的会议上为加息决定辩护，指出通胀仍然过高。2026 财年美国净利息支出达到 1.05 万亿美元，成为政府第三大支出项目。
 
-**标签**: `#coding-agents`, `#technical-debt`, `#software-engineering`, `#ai-tools`
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Kevin_Warsh">Kevin Warsh - Wikipedia</a></li>
+<li><a href="https://www.foxnews.com/politics/nations-debt-tab-costs-more-than-defending-country-still-growing">US spends more on interest than national defense amid $40.8 trillion ...</a></li>
 
----
+</ul>
+</details>
 
-<a id="item-tech-news-18"></a>
-### [字节跳动海外微短剧应用 PineDrama 累计下载破亿并跻身美区免费榜前五](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
-
-字节跳动于今年 1 月推出的海外微短剧应用 PineDrama（对标国内红果短剧）已累计下载突破 1 亿次，并跻身美国苹果 App Store 免费榜第五名。该应用采用每集 1–3 分钟、全剧免费靠广告变现的模式，使用 TikTok 账号一键登录。
-
-telegram · zaihuapd · 12月28日 01:49
-
-**「背景」** PineDrama 是字节跳动在海外市场测试微短剧变现模式的最新产品，此前其国内对标应用红果短剧已积累一定用户基础。
-
-**「影响」** 凭借免费模式和 TikTok 登录入口，PineDrama 在海外短剧应用中快速崛起，截至 11 月单月下载量超 1400 万次，在同类应用中排名第三。
-
-**标签**: `#ByteDance`, `#Micro-drama`, `#App Store Rankings`, `#Monetization`, `#Short-form Video`
+**标签**: `#Federal Reserve`, `#Monetary Policy`, `#US Politics`, `#Interest Rates`, `#Inflation`
 
 ---
 
-<a id="item-tech-news-19"></a>
-### [日本放宽自动驾驶车标准，12 月 27 日起免装方向盘](https://claypier.com/mlit-driverless-vehicle-safety-standards) ⭐️ 7.0/10
+<a id="item-finance-news-2"></a>
+### [特朗普拒绝签署芯片出口管制法案，但将于 2027 年 1 月 1 日生效](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 7.0/10
 
-日本国土交通省自 2026 年 12 月 27 日起，对不设驾驶座的自动驾驶车辆免除方向盘、踏板和后视镜等要求，但仅限手动驾驶速度不超过每小时 6 公里的车辆；碰撞乘员保护标准的豁免仅适用于无驾驶座货车。修订还引入联合国 3 级、4 级自动驾驶国际标准，要求安全性不低于具备能力且谨慎的人类驾驶员，新型车自 2027 年 1 月 30 日起适用，继续生产车型自 2028 年 9 月 1 日起适用。
+特朗普拒绝签署《2026 年出口管制现代化法案》，但该法案将于 2027 年 1 月 1 日自动生效，对华实施更严格的 AI 芯片出口管制。
 
-telegram · zaihuapd · 12月28日 02:34
+telegram · zaihuapd · 12月28日 01:01
 
-**「背景」** 此前，自动驾驶车辆的安全标准通常要求配备方向盘、踏板等传统驾驶控制装置，以应对紧急情况下的手动接管。
+**「背景」** 此前美国对华芯片限制多依赖行政规则，新法案将其升级为联邦法律，明确禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口。
 
-**「影响」** 此次修订为无驾驶座自动驾驶车辆提供了明确的合规路径，将加速相关车型的研发与落地。
-
-**「社区讨论」** 暂无社区评论。
-
-**标签**: `#autonomous-vehicles`, `#regulation`, `#artificial-intelligence`, `#transportation`
+**标签**: `#US-China Trade`, `#Semiconductors`, `#Export Controls`, `#Artificial Intelligence`
 
 ---
 {% endraw %}

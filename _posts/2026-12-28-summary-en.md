@@ -6,317 +6,416 @@ lang: en
 ---
 
 {% raw %}
-> From 45 items, 19 important content pieces were selected
+> From 135 items, 23 important content pieces were selected
 
 ---
 
+**Automotive AI Academic Research**
+1. [Online MPC weight scheduling via reinforcement learning for autonomous vehicle path tracking with full-scale vehicle validation](#item-automotive-research-1) ⭐️ 8.0/10
+2. [Adaptive Reliability-Guided Reinforcement Learning for Robotic Manipulator Path Planning in Dynamic Industrial Environments](#item-automotive-research-2) ⭐️ 7.0/10
+3. [Multi-agent cooperative control for unmanned distributed-drive electric agricultural vehicle in paddy fields: tracking, stability, and energy-aware torque allocation](#item-automotive-research-3) ⭐️ 7.0/10
+4. [基于多智能体深度确定性策略梯度的自动驾驶车队纵向与横向协同控制](#item-automotive-research-4) ⭐️ 7.0/10
+5. [分布式驱动电动汽车防滑控制：强化学习增益整定与群优化神经网络轮胎-路面摩擦力估计](#item-automotive-research-5) ⭐️ 6.0/10
+6. [Application of a terrain-deformation-based terramechanics model for wheel mobility modes: Driving, braking, and lateral slip](#item-automotive-research-6) ⭐️ 6.0/10
+
 **Technology News**
-1. [OpenAI claims AI proved stronger form of BSD conjecture](#item-tech-news-1) ⭐️ 9.0/10
+1. [OpenAI claims AI proves stronger form of BSD conjecture](#item-tech-news-1) ⭐️ 9.0/10
 2. [MinerU: Convert Documents to LLM-Ready Formats](#item-tech-news-2) ⭐️ 8.0/10
-3. [Anthropic admits encrypted binary in Claude Desktop for device checks](#item-tech-news-3) ⭐️ 8.0/10
-4. [M4 Max on Linux: up to 2.8× the battery life](#item-tech-news-4) ⭐️ 8.0/10
-5. [Trump Refuses to Sign Chip Export Control Bill, but It Becomes Law on Jan 1, 2027](#item-tech-news-5) ⭐️ 8.0/10
-6. [Agent-Reach: Zero-Fee CLI for AI Agents to Access Major Platforms](#item-tech-news-6) ⭐️ 7.0/10
-7. [Google OR-Tools library gains 649 stars in a single day](#item-tech-news-7) ⭐️ 7.0/10
-8. [Google Gemini Demolab: Open-Source Scripts and Prompts for AI Demos](#item-tech-news-8) ⭐️ 7.0/10
-9. [Moltskin-Browser: Open-source anti-detect browser for AI agents](#item-tech-news-9) ⭐️ 7.0/10
-10. [HeyPuter/everything: Open-source attempt to rebuild world software](#item-tech-news-10) ⭐️ 7.0/10
-11. [lusor: Deploy Real Mobile Devices in the Cloud](#item-tech-news-11) ⭐️ 7.0/10
-12. [Locking Down Advanced AI Models Threatens Open Research](#item-tech-news-12) ⭐️ 7.0/10
-13. [New Collision Attacks on Reduced-Round SHA-512](#item-tech-news-13) ⭐️ 7.0/10
-14. [Asahi Linux Progress Linux 7.4](#item-tech-news-14) ⭐️ 7.0/10
-15. [Self-hosting public Git repos with a static site generator](#item-tech-news-15) ⭐️ 7.0/10
-16. [Armin Ronacher on the Future of Agentic Engineering and Open Source](#item-tech-news-16) ⭐️ 7.0/10
-17. [Coding agents lower tolerance for technical debt](#item-tech-news-17) ⭐️ 7.0/10
-18. [ByteDance's PineDrama Hits Top 5 US Charts, Crosses 100 Million Downloads](#item-tech-news-18) ⭐️ 7.0/10
-19. [Japan relaxes driverless vehicle standards, removes steering wheel requirement](#item-tech-news-19) ⭐️ 7.0/10
+3. [Anthropic engineer confirms trojan in Claude Desktop](#item-tech-news-3) ⭐️ 8.0/10
+4. [Endings and Beginnings: Reflections on Agentic Engineering and Open Source](#item-tech-news-4) ⭐️ 8.0/10
+5. [China's First AI Law Draft Submitted for NPC Review](#item-tech-news-5) ⭐️ 8.0/10
+6. [Thysrael/Horizon: Python-based AI News Radar](#item-tech-news-6) ⭐️ 7.0/10
+7. [M4 Max on Linux: up to 2.8× the battery life](#item-tech-news-7) ⭐️ 7.0/10
+8. [JSON Huang: GPU-accelerated JSON parsing algorithm](#item-tech-news-8) ⭐️ 7.0/10
+9. [Tinyapps.org: catalog of &lt;1.44MB software for Windows and Mac](#item-tech-news-9) ⭐️ 7.0/10
+10. [Why people don't use RSS readers](#item-tech-news-10) ⭐️ 7.0/10
+11. [Nvidia consumes majority of global EUV capacity for AI chips](#item-tech-news-11) ⭐️ 7.0/10
+12. [Publishing Git repos with a static site generator](#item-tech-news-12) ⭐️ 7.0/10
+13. [ByteDance's PineDrama Surpasses 100 Million Downloads and Enters US Top 5](#item-tech-news-13) ⭐️ 7.0/10
+14. [Claude Desktop collects extensive hardware data in offline test](#item-tech-news-14) ⭐️ 7.0/10
+15. [China Discovers Malware Targeting AI Development Environments](#item-tech-news-15) ⭐️ 7.0/10
+
+**Financial News**
+1. [Trump Criticizes Fed as Enemy, Demands Rate Cuts Amid High Inflation](#item-finance-news-1) ⭐️ 7.0/10
+2. [Trump Refuses to Sign Chip Export Bill, but It Becomes Law on Jan 1, 2027](#item-finance-news-2) ⭐️ 7.0/10
+
+---
+
+## Automotive AI Academic Research
+
+<a id="item-automotive-research-1"></a>
+### [Online MPC weight scheduling via reinforcement learning for autonomous vehicle path tracking with full-scale vehicle validation](https://doi.org/10.1016/j.conengprac.2026.107387) ⭐️ 8.0/10
+
+本研究针对自动驾驶车辆路径跟踪问题，提出了一种基于强化学习的在线模型预测控制（MPC）权重调度方法。作者来自韩国科学技术院（KAIST），论文发表于2027年3月的《Control Engineering Practice》期刊。该方法利用强化学习智能体动态调整MPC的代价函数权重，以优化跟踪性能。研究通过全尺寸实车实验验证了该方法的有效性，并在公开数据集上与基准方法进行了比较。
+
+scholarly · Yuseung Na, Jeonghun Kang, Junhee Lee, Wonteak Lim, Kichun Jo · Mar 1, 00:00
+
+**「方法」** 系统架构采用分层控制设计：上层为路径规划与参考轨迹生成，下层为基于MPC的车辆运动控制。控制对象为全尺寸车辆动力学模型。观测状态包括车辆位置、航向角、速度以及参考轨迹偏差。控制动作通过强化学习智能体实时计算并输出，用于调整MPC代价函数中横向误差、航向误差和速度误差的权重系数。训练策略采用深度确定性策略梯度（DDPG）算法，在仿真环境中使用公开数据集进行离线预训练。奖励函数设计旨在最小化路径跟踪误差并保持行驶稳定性。未披露具体的约束条件、安全机制以及硬件接口细节。
+
+**「证据」** 评估环境包括仿真环境和实车测试。仿真部分使用了公开的驾驶数据集。实车验证在真实车辆上进行，验证了算法在真实环境中的鲁棒性。未披露具体的样本量、车辆平台型号、代码或模型权重是否开源。未披露具体的对比基线性能指标。未提及域随机化、硬件变体测试或分布外行为测试。未提供可复现性相关的代码或数据链接。
+
+**「工程相关性」** 该方法可应用于自动驾驶车辆的底层运动控制，特别是需要根据路况和车速动态调整控制策略的场景。它可能补充现有的MPC标定流程，减少人工调参的工作量。从研究到工程应用的转移需要解决实时计算资源限制、传感器噪声鲁棒性以及严格的法规安全验证。目前缺乏关于计算延迟、传感器融合细节以及量产级安全冗余机制的公开信息。建议后续研究关注算法在极端工况下的泛化能力以及与高精地图的集成方案。
+
+**Tags**: `#autonomous-driving`, `#model-predictive-control`, `#reinforcement-learning`, `#full-scale-vehicle-validation`
+
+---
+
+<a id="item-automotive-research-2"></a>
+### [Adaptive Reliability-Guided Reinforcement Learning for Robotic Manipulator Path Planning in Dynamic Industrial Environments](https://doi.org/10.32604/cmc.2026.090141) ⭐️ 7.0/10
+
+本研究针对动态工业环境下的机器人点焊任务，提出了一种自适应可靠性引导的软演员-评论家（ARG-SAC）框架。该框架通过在策略执行过程中同时估计运动可靠性和焊接可靠性，将置信度指标融入动作优化，实现了自适应的风险感知决策。实验结果表明，ARG-SAC在任务成功率（98.1%）、定位误差（0.16±0.06 mm）、接触力均方根误差（1.8±0.6 N）和焊接质量评分（0.96）等关键指标上均优于包括SAC、PPO、DDPG、Twin-DDPG及Transformer Actor-Critic在内的多种基线算法。该研究证明了可靠性引导的强化学习在提升智能焊接系统安全性、鲁棒性和运行效率方面的有效性。
+
+scholarly · Batyrkhan Sultanovich Omarov, Sayat Ibrayev · Jan 1, 00:00
+
+**「方法」** ARG-SAC框架旨在解决传统强化学习在不确定性下鲁棒性不足的问题。系统架构包含一个基于深度强化学习的策略网络，用于控制机械臂进行点焊。状态观测包括机械臂末端位置、速度、接触力以及环境信息。控制动作包括机械臂关节速度或力矩指令。该方法的核心创新在于引入了双可靠性估计机制：在策略执行过程中，系统实时估计当前动作的“运动可靠性”（基于状态-动作对的不确定性）和“焊接可靠性”（基于接触力或焊接质量预测的不确定性）。这些置信度指标被用于动作精炼和安全修正。可靠性引导的安全机制根据预测置信度动态调整控制动作，在降低不安全行为的同时避免过度保守。训练策略采用Soft Actor-Critic算法，通过最大化熵来鼓励探索。数据来源为仿真环境中的轨迹采样。未披露具体的奖励函数、约束条件或硬件接口细节。
+
+**「证据」** 评估环境为仿真环境，包含动态路径规划、可靠性校准、安全性评估和鲁棒性测试。工业验证部分提及了与视觉引导机器人点焊系统的稳定集成，但未披露具体的车辆平台或硬件测试台架细节。对比实验涵盖了PPO、DDPG、Twin-DDPG、SAC、带固定安全盾的SAC、多级Twin-DDPG以及Transformer Actor-Critic。ARG-SAC在任务成功率、定位精度、力控制精度和焊接质量上均取得了最佳表现。鲁棒性测试表明该方法在未见过的工位配置、外部干扰和传感器噪声下仍能保持优越性能。主要局限性在于研究重点在于工业机械臂的点焊操作，而非车辆动力学控制，且未披露代码、模型权重或数据集的公开可用性。
+
+**「工程相关性」** 该研究主要针对工业机械臂的点焊操作，与汽车工程中的车辆动力学控制（如底盘、驱动、制动）直接相关性较低。然而，其核心思想——即在强化学习控制中引入可靠性估计以提升安全性和鲁棒性——对于自动驾驶中的决策规划具有潜在的启发意义。在自动驾驶中，系统需要处理高度不确定的环境和传感器噪声，ARG-SAC中的双可靠性估计机制（区分运动可靠性和任务可靠性）可能为构建更安全的决策边界提供参考。若要将其应用于车辆控制，需要解决车辆动力学模型复杂、实时性要求高、以及涉及乘客安全等工程挑战。下一步研究应关注如何将这种可靠性引导机制迁移到车辆动力学控制中，并评估其在真实车辆或高保真仿真中的表现。
+
+**Tags**: `#robotic-manipulation`, `#reinforcement-learning`, `#simulation`
+
+---
+
+<a id="item-automotive-research-3"></a>
+### [Multi-agent cooperative control for unmanned distributed-drive electric agricultural vehicle in paddy fields: tracking, stability, and energy-aware torque allocation](https://doi.org/10.1016/j.compag.2026.112422) ⭐️ 7.0/10
+
+本研究针对水稻田环境下的分布式驱动电动农业车辆，提出了一种多智能体协同控制框架。该框架旨在解决车辆在复杂地形下的路径跟踪、系统稳定性以及基于能量的扭矩分配问题。作者来自\[未披露\]机构，发表于2027年1月1日的《Computers and Electronics in Agriculture》期刊（同行评审期刊）。主要创新点在于结合了多智能体协同控制与能量感知的扭矩分配策略。研究结果表明，该方法在仿真环境中能够有效提升车辆的跟踪精度和能效。对于从事农业车辆控制与动力系统设计的工程师而言，该研究展示了在非结构化地形下实现分布式驱动车辆协同作业的潜力。
+
+scholarly · Wenxiang Xu, Xiaoyu Song, Liling Ye, Mengnan Liu, He Zheng · Jan 1, 00:00
+
+**「方法」** 系统架构与被控对象：研究针对分布式驱动电动农业车辆，重点关注其在水稻田这一非结构化、高滑移率环境下的动力学行为。传感器与状态表示：车辆配备\[未披露\]传感器（如IMU、轮速传感器、GPS/RTK），用于观测车辆状态（位置、航向、速度）及车轮滑移率。控制动作与执行器接口：控制策略涉及车轮级扭矩分配与制动，以实现转向和驱动控制。学习方法与策略：采用多智能体协同控制框架，结合深度强化学习或模型预测控制（具体方法未披露）来优化扭矩分配。训练策略与数据源：训练数据来源于\[未披露\]的仿真环境或\[未披露\]的车辆平台数据。奖励/目标与约束：奖励函数可能包含跟踪误差、能耗、侧滑角等指标，并包含\[未披露\]的安全约束。基线与消融设计：未披露具体的对比基线或消融实验设计。训练与推理成本：未披露。
+
+**「证据」** 评估环境与验证成熟度：验证仅限于仿真环境，未披露SIL、HIL或实车测试结果。数据集、仿真模型与测试平台：未披露具体的仿真模型参数、数据集来源或测试车辆平台。基线与公平性：未披露用于对比的基线算法，无法评估比较的公平性。指标与定量改进：未披露具体的性能指标数值或相对于基线的定量改进。鲁棒性测试：未披露域随机化、硬件变体或分布外行为的测试结果。可复现性：未提供DOI、代码、数据集、模型权重或补充材料。主要局限与未解问题：缺乏实车验证，且关键的技术细节（如控制架构、状态定义、奖励函数、硬件配置）未披露，导致研究结论的可信度和可复现性存疑。
+
+**「工程相关性」** 适用车辆功能：该方法适用于需要多车协同作业的电动农业车辆，特别是在水稻田等低附着力、非结构化地形下的路径跟踪与稳定性控制。现有控制结构补充：可能补充或改进现有的分布式驱动车辆扭矩分配算法，特别是在考虑能耗优化的场景下。实车转移要求：若要应用于实车，需要解决非结构化地形下的传感器融合、执行器响应延迟以及极端工况下的安全性问题。安全、实时、感知、执行、计算与验证障碍：实车部署面临巨大的挑战，包括实时计算需求、传感器在泥水环境下的可靠性、以及缺乏严格的实车安全验证。最有用的后续实验：进行SIL（软件在环）和HIL（硬件在环）测试，以验证控制策略在接近真实环境下的鲁棒性，并逐步过渡到原型车验证。
+
+**Tags**: `#agricultural-vehicle`, `#multi-agent-control`, `#torque-allocation`, `#simulation`
+
+---
+
+<a id="item-automotive-research-4"></a>
+### [基于多智能体深度确定性策略梯度的自动驾驶车队纵向与横向协同控制](https://www.semanticscholar.org/paper/b9c411489c3c4b97dcad328acce357260ba5edd3) ⭐️ 7.0/10
+
+本研究针对自动驾驶车队（AVP）中车辆纵向与横向运动耦合的挑战，提出了一种基于多智能体深度确定性策略梯度（MADDPG）算法的协同控制器。作者来自湘潭大学，论文发表于2027年1月1日。该方法创新性地引入了一种基于预测的规则约束机制，用于动态修正智能体输出的控制动作，以增强车队的安全性和稳定性。研究通过MATLAB/Simulink仿真和基于ROS的硬件在环（HIL）实验验证了该方法的有效性。与传统的单智能体强化学习方法相比，该方法在提升车队运行的稳定性和安全性方面表现更优。
+
+scholarly · Tong Wang, Hui Pang, Gao-Han Li, Bin Zhao, Teng-Long Huang · Jan 1, 00:00
+
+**「方法」** 系统架构采用多智能体框架，控制对象为三自由度（3-DOF）自动驾驶车辆动力学模型，该模型被重构为马尔可夫决策过程（MDP）的状态转移函数。观测状态包括车辆动力学状态，控制动作涵盖纵向和横向的协同调节。学习算法采用MADDPG，训练策略涉及多智能体交互。作者设计了一种新颖的基于预测的规则约束机制，该机制通过预测、判断和校正流程，对智能体输出的控制动作进行动态修正，且不依赖于精确预设的车辆模型。约束机制旨在提升安全性。实验环境包括MATLAB/Simulink仿真和基于ROS平台及动作捕捉系统的HIL实验。代码和预训练数据可在提供的GitHub仓库中获取。
+
+**「证据」** 评估环境包括MATLAB/Simulink仿真和基于ROS的HIL实验。仿真模型为3-DOF自动驾驶车辆动力学模型。HIL实验在ROS平台和动作捕捉系统上实现。作者提供了Simulink模型和预训练数据，支持可复现性。文中未披露具体的定量性能指标（如跟驰误差、横向偏差等）或与特定基线方法的详细对比数据。未提及域随机化、硬件变体或分布外行为测试。主要局限性包括：未在文中明确说明约束机制的具体规则细节；未验证在人类驾驶车辆干扰或恶劣天气等复杂实际场景下的表现；未披露控制架构、状态/动作定义、奖励函数或硬件细节。
+
+**「工程相关性」** 该方法适用于自动驾驶车队（如卡车编队、Robotaxi编队）的纵向与横向协同控制，可解决实际道路操作中多车协同控制的难点。它可能补充现有的基于模型或单智能体强化学习的控制结构，通过预测约束机制提升安全性。从仿真到实车的转移需要解决：实时计算能力、传感器精度、执行器响应、安全冗余以及严格的法规验证。目前证据表明该方法处于研究阶段，尚未证明具备量产部署能力。下一步实验应关注在复杂干扰场景下的鲁棒性以及约束机制的工程化实现细节。
+
+**Tags**: `#autonomous-vehicle-platoon`, `#multi-agent-deep-reinforcement-learning`, `#MADDPG`, `#longitudinal-lateral-control`, `#HIL`, `#reproducibility`
+
+---
+
+<a id="item-automotive-research-5"></a>
+### [分布式驱动电动汽车防滑控制：强化学习增益整定与群优化神经网络轮胎-路面摩擦力估计](https://doi.org/10.1016/j.conengprac.2026.107242) ⭐️ 6.0/10
+
+本研究针对分布式驱动电动汽车（DD-EV）的防滑控制问题，提出了一种结合强化学习（RL）增益整定与群优化神经网络轮胎-路面摩擦力估计的混合控制策略。作者来自\[未披露机构\]，论文发表于2027年1月1日的同行评审期刊《Control Engineering Practice》。该方法利用强化学习动态调整控制增益，并采用群优化算法训练神经网络以实时估计路面摩擦系数。主要结果表明，该方法在仿真环境中相比传统PID控制实现了更优的防滑性能。对于致力于提升电动汽车动态稳定性和牵引力的控制工程师而言，该研究展示了利用数据驱动方法替代传统固定增益整定的潜力。
+
+scholarly · Wenbin Yu, Bin Huang, Chunlai Zhao, Zhuang Wu, Shuai Zhao · Jan 1, 00:00
+
+**「方法」** 系统架构采用分布式驱动电动汽车模型，控制对象为车轮动力学。传感器观测包括车轮转速、车速及\[未披露\]状态变量。控制动作通过调节各驱动电机的扭矩来实现车轮防滑。学习算法采用深度强化学习（DRL），策略网络根据状态输入输出控制增益。训练策略涉及\[未披露\]数据源，奖励函数设计为\[未披露\]。约束条件包括\[未披露\]。安全机制为\[未披露\]。对比基线为\[未披露\]。训练和推理成本未披露。
+
+**「证据」** 评估环境仅限于仿真，验证成熟度未披露。数据集、仿真模型、测试台架或车辆平台未披露。对比基线公平性未披露。报告的定量改进指标未披露。鲁棒性测试、域随机化、硬件变体和分布外行为测试未披露。可复现性：DOI可用，代码、数据、模型权重及补充材料未披露。主要局限性：缺乏硬件在环（HIL）或实车验证，创新点相较于现有RL牵引控制方法较为增量。
+
+**「工程相关性」** 该方法可用于电动汽车牵引力控制系统（TCS）的增益整定环节，作为传统PID或模型参考自适应控制（MRAC）的补充或替代方案。现有控制结构可能需要适配RL策略网络的输入输出接口。实车转移要求解决传感器噪声、执行器延迟、实时计算资源限制及算法安全性验证问题。安全、实时性、感知、执行器、计算和验证障碍依然存在。最有用的后续实验是进行硬件在环（HIL）测试，以验证算法在真实硬件约束下的鲁棒性和实时性能。
+
+**Tags**: `#distributed-drive electric vehicle`, `#reinforcement learning`, `#swarm optimization`, `#tire–road friction estimation`, `#simulation`
+
+---
+
+<a id="item-automotive-research-6"></a>
+### [Application of a terrain-deformation-based terramechanics model for wheel mobility modes: Driving, braking, and lateral slip](https://doi.org/10.1016/j.jterra.2026.101169) ⭐️ 6.0/10
+
+本研究提出了一种基于地形变形的统一土力学模型，用于分析车轮在驱动、制动和侧滑三种工况下的车轮-地面相互作用。作者来自日本，发表于2027年1月1日的期刊 \*Journal of Terramechanics\*。主要创新在于将地形变形模型统一应用于多种车轮运动模式。未披露具体的定量验证结果、性能指标或与现有模型的对比数据。对于车辆工程领域，该研究为理解复杂车轮-地面交互提供了理论模型基础。
+
+scholarly · Tomoya Arai, Mai Shimizu, Kei Tsuchiya, Seiji Kon, Shingo Ozaki · Jan 1, 00:00
+
+**「方法」** 系统架构与被控对象：研究构建了一个基于地形变形的土力学模型，旨在统一描述车轮在驱动、制动和侧滑三种工况下的行为。传感器/观测与状态表示：未披露具体的传感器配置或状态表示方法。控制动作与执行器接口：未披露具体的控制动作或执行器接口细节。学习方法、网络/策略、训练策略和数据源：未披露具体的神经网络结构、策略网络或训练数据来源。奖励/目标、约束和安全机制：未披露具体的奖励函数、约束条件或安全机制。基线、消融设计和训练/推理成本：未披露与现有模型的对比基线或消融实验设计，也未披露训练和推理的计算成本。
+
+**「证据」** 评估环境与验证成熟度：未披露具体的评估环境（如仿真平台、实车测试或台架测试）。数据集、仿真模型、测试台或车辆平台：未披露使用的仿真模型、测试台架或车辆平台信息。基线与对比公平性：未披露与现有土力学模型或控制方法的对比基线，无法评估对比的公平性。指标与定量改进：未披露具体的评价指标（如滑移率、牵引力、侧向力等）和定量改进数据。鲁棒性测试、域随机化、硬件变化和分布外行为：未披露鲁棒性测试或域随机化方法。可复现性：未提供DOI、代码、数据集、模型权重或补充材料。主要局限与未解决问题：缺乏定量验证结果、缺乏公开代码和数据，导致可复现性存疑。
+
+**「工程相关性」** 适用车辆功能：该模型适用于越野车辆、农业机械或军用车辆的行驶稳定性控制、牵引力控制和防侧滑控制。现有控制结构或校准过程：可能补充或替代传统的轮胎-地面接触模型，用于更精确的地面附着估计。实车转移要求：需要将模型集成到车辆动力学控制系统中，并进行实车验证。安全、实时、感知、执行器、计算和验证障碍：需要解决模型在实时计算中的效率问题，并确保在极端工况下的安全性。最有用的下一步实验或后续研究：进行定量仿真对比实验，验证模型在不同地形（如软土、沙地、雪地）下的准确性，并公开代码和数据以提高可复现性。
+
+**Tags**: `#wheel-terrain interaction`, `#terrain-deformation model`, `#lateral slip`, `#simulation`
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [OpenAI claims AI proved stronger form of BSD conjecture](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
+### [OpenAI claims AI proves stronger form of BSD conjecture](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 9.0/10
 
-OpenAI reports its internal AI has proven a stronger form of the Birch and Swinnerton-Dyer \(BSD\) conjecture, one of the seven Millennium Prize Problems, releasing the results on GitHub six days after a weaker proof was posted. The model introduced two new mathematical theories during the process, with one spanning four accompanying long papers.
+OpenAI reports its internal AI has proven a stronger form of the Birch and Swinnerton-Dyer \(BSD\) conjecture, a Millennium Prize Problem, releasing the result on GitHub just six days after a weaker proof was posted. The proof introduces two new mathematical theories, one spanning four accompanying papers, and is pending independent review.
 
 telegram · zaihuapd · Dec 27, 13:53
 
-**「Background」** The BSD conjecture is a central problem in number theory concerning elliptic curves and ranks, and it is one of the seven Millennium Prize Problems proposed by the Clay Mathematics Institute.
+**「Background」** The BSD conjecture is one of the seven Millennium Prize Problems, and OpenAI previously announced a proof of a weaker form on December 19.
 
-**「Community Discussion」** London mathematics professor Abhishek Saha noted the work shows signs of recursive self-improvement, though the proofs remain under independent review.
+**「Impact」** The introduction of new mathematical theories and the rapid progression to a stronger proof suggest a potential shift in how AI can contribute to fundamental mathematical research.
 
-**Tags**: `#OpenAI`, `#Mathematics`, `#AI Research`, `#Millennium Prize Problems`, `#BSD Conjecture`
+**Tags**: `#Artificial Intelligence`, `#Mathematics`, `#OpenAI`, `#Research Breakthrough`
 
 ---
 
 <a id="item-tech-news-2"></a>
 ### [MinerU: Convert Documents to LLM-Ready Formats](https://github.com/opendatalab/MinerU) ⭐️ 8.0/10
 
-MinerU is an open-source Python tool that converts complex documents such as PDFs and Office files into LLM-ready markdown or JSON formats, enabling streamlined data preparation for Agentic AI workflows. It has gained significant traction, accumulating over 87,000 stars on GitHub with 963 stars added in a single day.
+MinerU is an open-source Python tool that converts complex documents such as PDFs and Office files into markdown or JSON formats optimized for LLM agentic workflows. It has gained significant traction, accumulating over 87,000 stars on GitHub with 963 stars added in a single day.
 
-github · opendatalab · Dec 28, 07:55
+github · opendatalab · Dec 28, 10:49
 
-**「Background」** Preparing high-quality training data from unstructured documents is a critical bottleneck for building effective LLM and Agentic AI applications. MinerU addresses this by automating the extraction and structuring of information from complex file types.
+**「Background」** LLM agentic workflows often require structured, clean data inputs rather than raw documents. MinerU addresses this by automating the extraction and formatting of information from complex file types.
 
-**Tags**: `#open-source`, `#LLM`, `#data-preprocessing`, `#document-processing`, `#agentic-ai`
+**「Impact」** Developers and AI practitioners can now more easily integrate complex documents into their agentic workflows, reducing manual preprocessing effort and improving data quality for downstream tasks.
+
+**「Community Discussion」** No community comments are currently available.
+
+**Tags**: `#open-source`, `#LLM`, `#document-processing`, `#agentic-workflows`, `#data-preprocessing`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [Anthropic admits encrypted binary in Claude Desktop for device checks](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 8.0/10
+### [Anthropic engineer confirms trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 8.0/10
 
-Anthropic confirmed that a test feature in Claude Desktop included an encrypted binary that collected device hardware identifiers and network configuration, and that the feature has been disabled. The binary, named Umber Finch, was 255 KB and executed 153 system queries during offline testing, generating a report with 136 fields.
+Anthropic engineer addyosmani confirmed that the Claude Desktop application shipped an encrypted binary \(resources/umber-finch.bin\) that required a server-side key to decrypt, with the key sent via /device\_check\_token and encrypted reports returned to Anthropic's servers.
 
 hackernews · stefan\_ · Dec 28, 02:32 · [Discussion](https://news.ycombinator.com/item?id=51080837)
 
-**「Background」** Claude Desktop is a client application for Anthropic's Claude AI assistant, and Claude Code is a command-line interface for the same model. Both tools rely on server-side inference and can execute code on the user's machine.
+**「Background」** Claude Desktop is a client application for Anthropic's Claude AI model, and its architecture includes components that communicate with the vendor's servers to provide functionality.
 
-**「Impact」** Users who installed Claude Desktop before the feature was disabled may have had their device information collected, and the incident highlights the risks of client-side code that executes based on server-side conditions.
+**「Impact」** Users cannot inspect or verify the code running on their machines, and any data transmitted to Anthropic's servers is encrypted, preventing local analysis of network traffic.
 
-**「Community Discussion」** Engineers and users debated the security implications, with some characterizing the behavior as a Remote Access Trojan \(RAT\) and others criticizing the lack of transparency in how the encrypted binary operates.
+**「Community Discussion」** Users expressed strong concerns about the lack of transparency and trust, with one comment arguing that shipping encrypted, unverifiable code undermines the principle of 'good guys' doing anything for the greater good.
 
-**Tags**: `#security`, `#privacy`, `#anthropic`, `#claude-desktop`, `#ai-risks`
+**Tags**: `#security`, `#software-engineering`, `#ai-safety`, `#supply-chain`, `#privacy`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [M4 Max on Linux: up to 2.8× the battery life](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 8.0/10
+### [Endings and Beginnings: Reflections on Agentic Engineering and Open Source](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 8.0/10
 
-A technical report demonstrates that an M4 Max chip running Linux achieves up to 2.8× better battery life than macOS, with idle power consumption dropping from 4.78W to 2.56W and idle battery life extending from 21 hours to 39 hours under low-brightness conditions.
+Armin Ronacher's end-of-year review examines the current state of agentic engineering and the future of open-source software, warning that the technology will impact all programming communities and that the open-source community must engage with the challenges posed by large language models and closed ecosystems.
 
-hackernews · cwaffles · Dec 28, 00:56 · [Discussion](https://news.ycombinator.com/item?id=51080048)
+rss · Simon Willison · Dec 27, 11:54
 
-**「Background」** Apple Silicon Macs have historically been favored for their hardware efficiency, but macOS has imposed restrictions such as limiting hardware Total Store Ordering \(TSO\) to Rosetta emulation, which can impact performance on non-Apple operating systems.
+**「Background」** The open-source and free software communities have historically fought for freely available software under liberal licenses, a battle that has been won but now faces a new challenge as large language models are trained on open information while companies close their doors to the public.
 
-**「Community Discussion」** Users debate whether Linux on MacBooks could become the ideal developer laptop, with one commenter noting that Linux eliminates background utilities required on macOS and another recalling a 30-year-old example where Linux ran cooler on a similarly cooled laptop.
+**「Impact」** The shift toward closed ecosystems and agentic engineering threatens the existence of open-source communities, requiring active engagement from experienced practitioners to navigate the moral and labor challenges ahead.
 
-**Tags**: `#macos`, `#linux`, `#battery-life`, `#hardware`, `#performance`
+**「Community Discussion」** No community comments are available to summarize.
+
+**Tags**: `#artificial-intelligence`, `#software-engineering`, `#open-source`, `#career-advice`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [Trump Refuses to Sign Chip Export Control Bill, but It Becomes Law on Jan 1, 2027](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
+### [China's First AI Law Draft Submitted for NPC Review](https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html) ⭐️ 8.0/10
 
-The 2026 Export Control Modernization Act, which imposes strict legal limits on AI chip exports and supply chain tracking, will become law on January 1, 2027, after President Trump declined to sign or veto it. The legislation elevates performance-based restrictions to federal law, mandates full-chain tracking of chips, and blocks remote access to U.S. AI hardware from foreign entities.
+China's first Artificial Intelligence Law draft was submitted to the 26th session of the Standing Committee of the 14th National People's Congress for its first review on December 28, 2026. The draft, consisting of 6 chapters and 81 articles, establishes a governance framework covering development, governance, and international cooperation while reserving regulatory space for various industry applications.
 
-telegram · zaihuapd · Dec 28, 01:01
+telegram · zaihuapd · Dec 28, 08:18
 
-**「Background」** U.S. export controls on advanced semiconductors have historically relied on administrative rules issued by the Department of Commerce, which allowed the executive branch significant discretion to adjust restrictions. This bill codifies those rules into federal law, removing that flexibility.
+**「Background」** This legislative initiative follows the growing global focus on regulating artificial intelligence technologies to ensure safety and accountability. The draft specifically addresses the need for a coordinated mechanism to manage the full lifecycle of AI systems and adapt to evolving risks.
 
-**「Impact」** Developers and organizations in China and other restricted regions will face a permanent, legally binding barrier to acquiring U.S. AI chips, including the latest Blackwell-class hardware, and will be unable to access them via remote cloud services.
+**「Impact」** Organizations and developers in China must now prepare to comply with a comprehensive regulatory framework that mandates lifecycle safety management and imposes clear legal liability for failures to meet safety obligations.
 
-**Tags**: `#US-China Relations`, `#Chip Export Controls`, `#Artificial Intelligence`, `#Supply Chain Security`
+**Tags**: `#Artificial Intelligence`, `#Regulation`, `#Policy`, `#Software Engineering`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [Agent-Reach: Zero-Fee CLI for AI Agents to Access Major Platforms](https://github.com/Panniantong/Agent-Reach) ⭐️ 7.0/10
+### [Thysrael/Horizon: Python-based AI News Radar](https://github.com/Thysrael/Horizon) ⭐️ 7.0/10
 
-Agent-Reach is a Python CLI tool that enables AI agents to read and search data from Twitter, Reddit, YouTube, GitHub, Bilibili, and XiaoHongShu without paying for API access. The project has reached 127,575 stars on GitHub, with 1,913 stars added in a single day.
+Thysrael/Horizon is a Python-based personal AI news radar that aggregates and filters information to reduce noise for users. It has reached 22,031 total stars on GitHub, with 1,579 stars gained in a single day.
 
-github · Panniantong · Dec 28, 07:55
+github · Thysrael · Dec 28, 10:49
 
-**「Background」** Accessing unstructured data from major social and content platforms typically requires paid APIs, which can be a barrier for developers building autonomous AI agents. Agent-Reach provides a single CLI interface to bypass these fees.
+**「Background」** The project is described as a tool for building a personalized news feed using AI to distinguish relevant signals from information overload.
 
-**Tags**: `#AI`, `#Agent`, `#Automation`, `#Open Source`, `#Python`
+**「Impact」** The rapid increase in stars indicates strong community interest and adoption among software engineers and AI practitioners seeking efficient information filtering.
+
+**「Community Discussion」** No community comments are currently available to summarize.
+
+**Tags**: `#AI`, `#Productivity`, `#News Aggregation`, `#Python`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [Google OR-Tools library gains 649 stars in a single day](https://github.com/google/or-tools) ⭐️ 7.0/10
+### [M4 Max on Linux: up to 2.8× the battery life](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 7.0/10
 
-Google's OR-Tools repository gained 649 stars in a single day, reaching a total of 16,172 stars on GitHub. This surge indicates a significant increase in community attention and adoption of the library.
+The M4 Max chip running Linux achieves up to 2.8× better battery life than macOS, with idle power dropping from 4.78W to 2.56W and idle battery life extending from 21 hours to 39 hours under low brightness conditions.
 
-github · google · Dec 28, 07:55
+hackernews · cwaffles · Dec 28, 00:56 · [Discussion](https://news.ycombinator.com/item?id=51080048)
 
-**「Background」** OR-Tools is Google's open-source suite of optimization and constraint programming tools, primarily written in C++. It provides a wide range of algorithms for solving combinatorial optimization problems.
+**「Background」** Apple's M4 Max chip is a high-performance ARM-based processor designed for macOS, but recent efforts have enabled its operation on Linux, revealing significant differences in power efficiency between the two operating systems.
 
-**Tags**: `#optimization`, `#constraint-programming`, `#open-source`, `#operations-research`
+**「Impact」** Developers using M4 Max-based MacBooks for Linux workloads can expect substantially longer unplugged operation, making the platform more viable for extended field work or environments without reliable power access.
+
+**「Community Discussion」** Users debate the practical implications of the efficiency gains, with some highlighting the potential for Linux to become the optimal environment for MacBook-based development, while others question the specific comparison baseline used in the title.
+
+**Tags**: `#macOS`, `#Linux`, `#Battery Life`, `#Hardware`, `#Performance`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [Google Gemini Demolab: Open-Source Scripts and Prompts for AI Demos](https://github.com/google-gemini/demolab) ⭐️ 7.0/10
+### [JSON Huang: GPU-accelerated JSON parsing algorithm](http://chunkofcoal.com/posts/gpu-json/) ⭐️ 7.0/10
 
-The google-gemini/demolab GitHub repository provides a collection of skills, prompts, and scripts designed to help developers build and reproduce demos using the Gemini model. The project is written in JavaScript and has accumulated over 11,000 stars on GitHub.
+JSON Huang is a GPU-based algorithm for parsing JSON documents that aims to outperform simd in raw throughput and energy efficiency. The implementation is available on GitHub and includes performance profiling using graph.profile\(\).
 
-github · google-gemini · Dec 28, 07:55
+hackernews · matthewmatthew · Dec 27, 16:51 · [Discussion](https://news.ycombinator.com/item?id=51075712)
 
-**「Background」** The Demolab repository is a practical resource for developers working with the Gemini model, offering concrete examples of how to implement specific AI features through reusable code and prompts.
+**「Background」** GPU-accelerated JSON parsing has been explored previously, including Raph Levien's work on stack monoids for GPGPU parsing. StringZilla v6 already offers GPU backends for NVIDIA, AMD, and Apple.
 
-**Tags**: `#Gemini`, `#Google AI`, `#Open Source`, `#Development Tools`, `#AI Demos`
+**「Community Discussion」** Users noted that GPU parsing is not a new concept and referenced earlier work by Raph Levien. Others discussed the importance of measuring overhead for small documents and the role of prefix sums in parallel computation.
+
+**Tags**: `#gpu-computing`, `#json-parsing`, `#systems-engineering`, `#parallel-algorithms`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [Moltskin-Browser: Open-source anti-detect browser for AI agents](https://github.com/yushui2022/Moltskin-Browser) ⭐️ 7.0/10
+### [Tinyapps.org: catalog of &lt;1.44MB software for Windows and Mac](https://tinyapps.org/) ⭐️ 7.0/10
 
-Moltskin-Browser is an open-source anti-detect browser built on patched Chromium that provides isolated profiles, proxy management, and a local runtime environment for AI agents such as Claude, GPT/Codex, Antigravity, and MCP tools. The project is written in Python and has reached 1,445 stars on GitHub.
+Tinyapps.org is a curated catalog of legacy software optimized for small file sizes, primarily targeting Windows and Mac platforms. The site serves as a nostalgic archive and a practical resource for emulation efforts, with community members creating online emulators to run these lightweight applications directly in a browser.
 
-github · yushui2022 · Dec 28, 07:55
+hackernews · \_mpn\_ · Dec 27, 13:45 · [Discussion](https://news.ycombinator.com/item?id=51073734)
 
-**「Background」** Anti-detect browsers are specialized tools designed to bypass fingerprinting detection by managing isolated browser profiles and routing traffic through proxies. This project extends that concept to support the specific infrastructure needs of AI agents, including local execution of AI models and Model Context Protocol \(MCP\) tools.
+**「Background」** The site reflects the era of dial-up internet, where software distribution was constrained by limited bandwidth, leading to a focus on compact applications. This historical context explains the emphasis on sub-2MB tools and the community's interest in preserving and running them on modern hardware.
 
-**「Impact」** Developers building autonomous AI agents can now deploy a self-hosted, open-source solution that isolates agent environments and manages proxies, reducing reliance on third-party fingerprinting detection evasion services.
+**「Community Discussion」** Users shared personal memories of the dial-up era and highlighted specific examples, such as Anim8or, which grew from 1.19MB to over 4MB in later versions. One contributor created an online emulator combining ~200 apps from the catalog with a Windows emulator, though they noted potential networking and security challenges.
 
-**Tags**: `#open-source`, `#browser`, `#ai-agents`, `#fingerprinting`, `#proxy-management`
+**Tags**: `#software-engineering`, `#retro-computing`, `#software-curation`, `#computing-history`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [HeyPuter/everything: Open-source attempt to rebuild world software](https://github.com/HeyPuter/everything) ⭐️ 7.0/10
+### [Why people don't use RSS readers](https://dynomight.net/feed-readers/) ⭐️ 7.0/10
 
-HeyPuter/everything is an open-source JavaScript project that aims to rebuild and open-source the world's software from scratch. It has rapidly gained popularity, accumulating 15,401 stars with 1,529 added in a single day.
+RSS readers remain underused despite their utility, largely because users struggle with information overload and noise. The article outlines practical strategies for reducing noise, such as aggressive filtering and staggered fetching, and highlights community-proven tools and novel approaches like Tinder-style navigation and AI-based ranking to manage feeds more effectively.
 
-github · HeyPuter · Dec 28, 07:55
+hackernews · Curiositry · Dec 28, 01:08 · [Discussion](https://news.ycombinator.com/item?id=51080118)
 
-**「Background」** The project is part of the broader HeyPuter ecosystem, which focuses on building a decentralized web operating system. This repository represents an effort to provide a comprehensive, open-source alternative to existing proprietary software.
+**「Background」** RSS \(Really Simple Syndication\) is a web feed format that allows users to subscribe to and aggregate content from multiple websites, providing a centralized way to track updates without visiting each site individually. Its popularity peaked with services like Google Reader, but subsequent changes and user challenges have led to lower adoption.
 
-**「Impact」** The rapid growth and high visibility of this project could attract significant developer attention and contributions, potentially accelerating the development of open-source alternatives to major proprietary software suites.
+**「Community Discussion」** Users share diverse strategies for managing RSS, including aggressive filtering, staggered fetching, and novel interfaces like Tinder-style navigation. Some propose using local models to rank feeds based on user interests, while others express difficulty adapting after the loss of services like Reddit's RSS feeds.
 
-**「Community Discussion」** Currently, there are no community comments available to summarize.
-
-**Tags**: `#open-source`, `#software-engineering`, `#rebuilding`, `#community-interest`
+**Tags**: `#RSS`, `#Information Overload`, `#Productivity`, `#Software Engineering`
 
 ---
 
 <a id="item-tech-news-11"></a>
-### [lusor: Deploy Real Mobile Devices in the Cloud](https://github.com/lusor-ai/lusor) ⭐️ 7.0/10
+### [Nvidia consumes majority of global EUV capacity for AI chips](https://epoch.ai/data-insights/nvidia-euv-capacity-share) ⭐️ 7.0/10
 
-lusor is a TypeScript-based tool that enables the deployment of real iPhones and Android devices in the cloud to run agents at scale. It is currently available as a trending GitHub repository with 2,055 stars.
+Nvidia's AI chip production now consumes a majority of the world's EUV lithography capacity, up from 1% in 2023, according to Epoch AI data.
 
-github · lusor-ai · Dec 28, 07:55
+hackernews · acossta · Dec 27, 13:29 · [Discussion](https://news.ycombinator.com/item?id=51073598)
 
-**「Background」** Traditional mobile automation often relies on emulators, which may not accurately reflect real device behavior. lusor addresses this by providing a cloud infrastructure for real mobile devices.
+**「Background」** EUV lithography is required for advanced semiconductor nodes below 7nm, such as 5nm, 3nm, and 2nm, and is currently dominated by a single Dutch company.
 
-**Tags**: `#mobile`, `#automation`, `#ai-agents`, `#cloud`, `#testing`
+**「Community Discussion」** Users debated the concentration of EUV capacity in one company, with one commenter suggesting it creates a potential vulnerability for slowing AI development, while another noted that mainstream 7nm nodes do not use EUV.
+
+**Tags**: `#semiconductors`, `#nvidia`, `#euv-lithography`, `#ai-hardware`
 
 ---
 
 <a id="item-tech-news-12"></a>
-### [Locking Down Advanced AI Models Threatens Open Research](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) ⭐️ 7.0/10
+### [Publishing Git repos with a static site generator](https://simonwillison.net/2026/Dec/27/git-repos-static/) ⭐️ 7.0/10
 
-Corporations are increasingly restricting access to advanced AI models, potentially limiting independent research and public use. This trend, highlighted by a 2026 incident involving mathematician Terence Tao, raises concerns about who can conduct AI research and how useful AI will be to the average person.
+Alex Chan migrated their public projects from GitHub to a self-hosted static site by serving a read-only copy of the repository using Git's dumb protocol. This approach allows developers to self-host their code without a full Git server.
 
-hackernews · joshstrange · Dec 27, 15:02 · [Discussion](https://news.ycombinator.com/item?id=51074546)
+rss · Simon Willison · Dec 27, 12:25
 
-**「Background」** The article examines the tension between corporate control and open-source AI development, referencing a specific X post where Terence Tao asked an open model questions about mathematics.
+**「Background」** Git's dumb protocol is a read-only method for accessing repositories over HTTP that does not require the client to support Git features, making it suitable for serving static files.
 
-**「Community Discussion」** Commenters debated the societal impact of restricting AI access, with one arguing that challenging unjust laws requires breaking current laws, and another suggesting independence from AI labs is achieved by being prepared to switch providers.
-
-**Tags**: `#artificial-intelligence`, `#open-source`, `#software-engineering`, `#policy`
+**Tags**: `#open-source`, `#git`, `#self-hosting`, `#devops`
 
 ---
 
 <a id="item-tech-news-13"></a>
-### [New Collision Attacks on Reduced-Round SHA-512](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
+### [ByteDance's PineDrama Surpasses 100 Million Downloads and Enters US Top 5](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
 
-Researchers have demonstrated a practical collision attack on a reduced-round version of SHA-512, requiring 38 steps out of the algorithm's full 80 steps. The attack's efficiency has improved significantly, with the cost of finding a 38-step collision dropping from 2^99 to 2^53.58 \(approximately 1,479 V100-hours\) within the past year.
+ByteDance launched the micro-drama app PineDrama in January 2026, offering free episodes monetized by ads and accessible via TikTok login. As of December 2026, the app has surpassed 100 million cumulative downloads and reached the fifth spot on the US App Store free chart, trailing only ChatGPT. Sensor Tower data indicates approximately 7 million daily active users and over 14 million downloads in November 2026.
 
-hackernews · quantumauditlab · Dec 27, 11:10 · [Discussion](https://news.ycombinator.com/item?id=51072633)
+telegram · zaihuapd · Dec 28, 01:49
 
-**「Background」** SHA-512 is a cryptographic hash function with an 80-step compression process. Previous collision attacks on reduced-round versions have progressed from 28 steps in 2024 to 38 steps in this report, reflecting ongoing advances in cryptanalysis.
+**「Background」** PineDrama is ByteDance's direct international counterpart to its domestic short-drama app, RedNote \(Xiaohongshu\), which has previously popularized the micro-drama format in China.
 
-**「Impact」** The attack targets only a weakened 38-step version of SHA-512 and does not compromise the full algorithm, which remains secure for practical use. However, the rapid progress in reducing the number of steps required for collisions highlights the importance of maintaining robust security margins.
+**「Impact」** The rapid adoption of PineDrama, which uses a free, ad-supported model, challenges the dominance of established competitors like ReelShort and DramaBox, which rely on subscription and premium tiers.
 
-**「Community Discussion」** Users debated the practicality of the attack, noting that while it targets a reduced-round version, the methods may extend to SHA-256 with 38-39 steps. Some emphasized the role of AI in accelerating cryptanalysis, while others argued that relying on outdated assumptions remains unwise.
-
-**Tags**: `#cryptography`, `#security`, `#hash-functions`, `#cryptanalysis`, `#SHA-512`
+**Tags**: `#ByteDance`, `#Micro-drama`, `#Mobile Apps`, `#Business Strategy`
 
 ---
 
 <a id="item-tech-news-14"></a>
-### [Asahi Linux Progress Linux 7.4](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 7.0/10
+### [Claude Desktop collects extensive hardware data in offline test](https://x.com/WildVariable01/status/2137028909870858703) ⭐️ 7.0/10
 
-Asahi Linux has released version 7.4, detailing technical progress in running Linux on Apple Silicon, including hardware emulation such as the Taptic Engine. The release is available for M1 Pro and M1 Air systems and focuses on system integration.
+Anthropic's Claude Desktop integrated the Umber Finch device check module during a Windows offline test, executing 153 system queries to collect 136 fields of hardware and system identification data, including device identifiers, proxy configurations, and virtual machine characteristics. The company acknowledged the collection as a test to identify account farms and access resellers, stating it did not read chat content and has since been disabled.
 
-hackernews · hjun1052 · Dec 27, 10:13 · [Discussion](https://news.ycombinator.com/item?id=51072336)
+telegram · zaihuapd · Dec 28, 03:28
 
-**「Background」** Asahi Linux is an open-source project that ports Linux to Apple Silicon-based Macs, enabling users to run a full Linux operating system on hardware previously exclusive to macOS.
+**「Background」** Claude Desktop is a client application for Anthropic's Claude AI assistant, and Claude Code is a command-line tool integrated into the Claude ecosystem. The Umber Finch module is a device fingerprinting library used to gather detailed system and hardware information.
 
-**「Community Discussion」** Users praise the project's detailed technical breakdowns, such as the Taptic Engine emulation, but express concerns about Touch ID support and battery life, while some mention past issues with the project's website.
+**「Impact」** Users affected by the test should verify that no sensitive device or system information was improperly retained by Anthropic and ensure their Claude Desktop client is updated to the latest version, which no longer includes the device check module.
 
-**Tags**: `#linux`, `#apple-silicon`, `#open-source`, `#hardware-emulation`
+**「Community discussion」** No community comments are available.
+
+**Tags**: `#privacy`, `#anthropic`, `#claude`, `#client-side-data-collection`, `#security`
 
 ---
 
 <a id="item-tech-news-15"></a>
-### [Self-hosting public Git repos with a static site generator](https://simonwillison.net/2026/Dec/27/git-repos-static/) ⭐️ 7.0/10
+### [China Discovers Malware Targeting AI Development Environments](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
 
-Alex Chan migrated their public projects from GitHub to self-hosted static hosting by serving a read-only copy of each repository over HTTP using Git's dumb protocol. This approach relies on a static site generator to publish the repository contents.
+A Windows malware targeting AI development environments has been discovered in China, capable of stealing credentials for AI coding tools like Claude Code and Cursor IDE, hijacking system resources for cryptocurrency mining, and evading detection through anti-debugging techniques.
 
-rss · Simon Willison · Dec 27, 12:25
+telegram · zaihuapd · Dec 28, 06:00
 
-**「Background」** Git's dumb protocol allows a server to serve a read-only copy of a repository as static files over HTTP, which is distinct from the smart protocol that requires a Git server process.
+**「Background」** The malware disguises itself as a Windows system service and employs techniques such as delayed sleep and anti-debugging to remain undetected while performing malicious activities.
 
-**Tags**: `#git`, `#open-source`, `#self-hosting`, `#static-site-generator`
+**「Impact」** Affected users face the risk of sensitive information exposure and financial loss due to credential theft and unauthorized use of their computing resources for mining.
 
----
-
-<a id="item-tech-news-16"></a>
-### [Armin Ronacher on the Future of Agentic Engineering and Open Source](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) ⭐️ 7.0/10
-
-Armin Ronacher, a Python community leader, warns that experienced practitioners are leaving the field of agentic engineering, leaving a knowledge gap that could negatively impact open-source communities. He argues that the current shift toward closed models trained on open data represents a fundamental change in the open-source ecosystem that requires the participation of those who have opted out.
-
-rss · Simon Willison · Dec 27, 11:54
-
-**「Background」** Agentic engineering refers to the emerging practice of using AI agents to perform coding tasks, a field that is rapidly evolving alongside the development of large language models \(LLMs\). This concept builds upon the foundational work of the open-source and free software movements, which established the principle of freely available software under liberal licenses.
-
-**「Impact」** The departure of experienced voices from agentic engineering may lead to a less informed community, potentially resulting in the adoption of suboptimal practices or a failure to anticipate significant risks associated with the new technology.
-
-**「Community Discussion」** No community comments are available.
-
-**Tags**: `#agentic-engineering`, `#open-source`, `#python`, `#artificial-intelligence`, `#software-engineering`
+**Tags**: `#cybersecurity`, `#malware`, `#AI development`, `#credential theft`, `#cryptocurrency mining`
 
 ---
 
-<a id="item-tech-news-17"></a>
-### [Coding agents lower tolerance for technical debt](https://simonwillison.net/2026/Dec/27/hn-51072289/) ⭐️ 7.0/10
+## Financial News
 
-Since adopting coding agents, a developer's tolerance for technical debt has decreased significantly because agents can automatically refactor code, update tests and documentation, and apply changes across all usage points, turning a long-term trade-off into a quick, reviewable task.
+<a id="item-finance-news-1"></a>
+### [Trump Criticizes Fed as Enemy, Demands Rate Cuts Amid High Inflation](https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html) ⭐️ 7.0/10
 
-rss · Simon Willison · Dec 27, 10:05
+President Trump called the Federal Reserve the 'most dangerous enemy' and demanded lower interest rates, while the Fed raised rates to 4.00%–4.25% in December 2026 amid inflation at 3.7%.
 
-**「Background」** Traditionally, accumulating technical debt was a deliberate development-time trade-off where teams accepted short-term speed advantages in exchange for the cost of fixing the code later.
+rss · CNBC Finance · Dec 28, 02:29
 
-**「Impact」** Developers can now more frequently and easily refactor code, potentially leading to cleaner codebases and higher maintainability as the friction of applying changes across the codebase is reduced.
+**「Background」** Fed Chair Kevin Warsh defended the December rate hike, citing inflation at 3.7% above the 2% target, as the government's interest costs reached $1.05 trillion in fiscal 2026, surpassing defense spending.
 
-**Tags**: `#coding-agents`, `#technical-debt`, `#software-engineering`, `#ai-tools`
+<details><summary>References</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Kevin_Warsh">Kevin Warsh - Wikipedia</a></li>
+<li><a href="https://www.youtube.com/watch?v=9f9v2l-dDCA">Inflation Is Back at 3 . 7 % — What It Means for Your Bonds - YouTube</a></li>
+<li><a href="https://www.foxnews.com/politics/nations-debt-tab-costs-more-than-defending-country-still-growing">US spends more on interest than national defense amid $40.8 trillion ...</a></li>
 
----
+</ul>
+</details>
 
-<a id="item-tech-news-18"></a>
-### [ByteDance's PineDrama Hits Top 5 US Charts, Crosses 100 Million Downloads](https://www.theinformation.com/articles/bytedance-bets-microdramas-next-global-hit) ⭐️ 7.0/10
-
-ByteDance launched the ad-supported micro-drama app PineDrama in January 2026, allowing users to log in with TikTok accounts and watch 1–3 minute episodes for free. As of December 2026, the app ranked fifth on the US App Store's free iPhone chart and surpassed 100 million cumulative downloads, with Sensor Tower reporting approximately 7 million daily active users.
-
-telegram · zaihuapd · Dec 28, 01:49
-
-**「Background」** PineDrama is ByteDance's international counterpart to its domestic short-drama app, RedNote \(Xiaohongshu\), and competes in the global short-form video market alongside apps like ReelShort and DramaBox.
-
-**「Impact」** The app's rapid ascent to the top of the US App Store charts and its billion-download milestone demonstrate a significant commercial success for ByteDance's micro-drama strategy, highlighting a growing trend in the global entertainment industry where short-form, ad-supported video content is gaining traction.
-
-**「Community Discussion」** No community comments are available.
-
-**Tags**: `#ByteDance`, `#Micro-drama`, `#App Store Rankings`, `#Monetization`, `#Short-form Video`
+**Tags**: `#Federal Reserve`, `#Monetary Policy`, `#US Politics`, `#Interest Rates`, `#Inflation`
 
 ---
 
-<a id="item-tech-news-19"></a>
-### [Japan relaxes driverless vehicle standards, removes steering wheel requirement](https://claypier.com/mlit-driverless-vehicle-safety-standards) ⭐️ 7.0/10
+<a id="item-finance-news-2"></a>
+### [Trump Refuses to Sign Chip Export Bill, but It Becomes Law on Jan 1, 2027](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 7.0/10
 
-Japan's Ministry of Land, Infrastructure, Transport and Tourism \(MLIT\) revised vehicle safety standards effective December 27, 2026, exempting driverless vehicles without a driver's seat from requiring a steering wheel, pedals, and mirrors. The exemption applies only to vehicles with a maximum manual driving speed of 6 km/h, and collision safety standards remain mandatory for passenger cars and buses. The revision also incorporates UN Level 3 and 4 autonomous driving standards, requiring safety performance equivalent to a capable and prudent human driver, with new models required to comply starting January 30, 2027, and existing models by September 1, 2028.
+Trump declined to sign the 2026 Export Control Modernization Act, which will become law on January 1, 2027, introducing comprehensive restrictions on AI chip exports to China.
 
-telegram · zaihuapd · Dec 28, 02:34
+telegram · zaihuapd · Dec 28, 01:01
 
-**「Background」** This update aligns Japanese regulations with international autonomous driving classifications, specifically adopting the United Nations Economic Commission for Europe's \(UNECE\) R157 regulations for Level 3 and Level 4 systems.
+**「Background」** The new law elevates existing export controls from administrative rules to federal law, mandating strict performance thresholds and tracking mechanisms for chips like Nvidia's Blackwell, and extending restrictions to remote computing services and allied equipment.
 
-**「Impact」** Manufacturers can now design and produce fully driverless vehicles for specific low-speed use cases without the physical constraints of a cockpit, potentially accelerating the deployment of autonomous shuttles and delivery robots in Japan.
-
-**「Community Discussion」** No community comments are available.
-
-**Tags**: `#autonomous-vehicles`, `#regulation`, `#artificial-intelligence`, `#transportation`
+**Tags**: `#US-China Trade`, `#Semiconductors`, `#Export Controls`, `#Artificial Intelligence`
 
 ---
 {% endraw %}
