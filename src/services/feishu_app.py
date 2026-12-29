@@ -8,7 +8,7 @@ from .pdf_report import render_item_pdf, safe_pdf_filename
 logger=logging.getLogger(__name__)
 API='https://open.feishu.cn/open-apis'
 TOKEN_URL='https://accounts.feishu.cn/oauth/v3/token'
-REQUIRED_SCOPES='im:chat im:resource im:message:send_as_bot'
+REQUIRED_SCOPES='im:resource im:message:send_as_bot'
 @dataclass(frozen=True)
 class FeishuFileDelivery:
     sent:int
