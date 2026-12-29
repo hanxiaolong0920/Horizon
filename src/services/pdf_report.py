@@ -4,14 +4,6 @@ import re
 from datetime import timezone
 from html import escape
 from io import BytesIO
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.cidfonts import UnicodeCIDFont
-from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from ..models import ContentItem
 
 def _plain(value: str) -> str:
@@ -30,6 +22,18 @@ def _p(value: str, style):
     return Paragraph(escape(_plain(value)).replace('\\n','<br/>') or '—', style)
 
 def render_item_pdf(item: ContentItem, language: str='zh') -> bytes:
+    try:
+        from reportlab.lib import colors
+        from reportlab.lib.enums import TA_LEFT
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+        from reportlab.lib.units import mm
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    except ImportError as exc:
+        raise RuntimeError("PDF delivery requires the optional ReportLab package; install it with `pip install 'reportlab>=4.2.0'`.") from exc
+
     pdfmetrics.registerFont(UnicodeCIDFont('STSong-Light'))
     base=getSampleStyleSheet()
     title=ParagraphStyle('HT',parent=base['Title'],fontName='STSong-Light',fontSize=17,leading=23,alignment=TA_LEFT,textColor=colors.HexColor('#17365D'))
