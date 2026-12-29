@@ -15,7 +15,15 @@ def test_pdf_filename_is_safe():
     name=safe_pdf_filename(item(),2)
     assert name.startswith('Horizon_02_') and name.endswith('.pdf') and '/' not in name
 
-def test_feishu_notifier_requires_chat_id(monkeypatch):
+def test_feishu_pdf_delivery_is_disabled_by_default(monkeypatch):
+    monkeypatch.setenv('FEISHU_APP_ID','app')
+    monkeypatch.setenv('FEISHU_APP_SECRET','secret')
+    monkeypatch.setenv('FEISHU_CHAT_ID','chat')
+    monkeypatch.delenv('FEISHU_PDF_ENABLED',raising=False)
+    assert FeishuAppBotNotifier.from_env() is None
+
+def test_feishu_notifier_requires_chat_id_when_enabled(monkeypatch):
+    monkeypatch.setenv('FEISHU_PDF_ENABLED','true')
     monkeypatch.setenv('FEISHU_APP_ID','app')
     monkeypatch.setenv('FEISHU_APP_SECRET','secret')
     monkeypatch.delenv('FEISHU_CHAT_ID',raising=False)
