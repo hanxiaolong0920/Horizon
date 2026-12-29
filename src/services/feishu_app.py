@@ -19,6 +19,9 @@ class FeishuAppBotNotifier:
         self.app_id=app_id.strip(); self.app_secret=app_secret.strip(); self.chat_id=chat_id.strip()
     @classmethod
     def from_env(cls):
+        # PDF delivery stays disabled until the production Feishu app is approved.
+        if os.getenv('FEISHU_PDF_ENABLED', '').strip().lower() not in {'1', 'true', 'yes'}:
+            return None
         values=[os.getenv(k,'').strip() for k in ('FEISHU_APP_ID','FEISHU_APP_SECRET','FEISHU_CHAT_ID')]
         return cls(*values) if all(values) else None
     async def _token(self,client):
