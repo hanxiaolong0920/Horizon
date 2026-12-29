@@ -248,6 +248,21 @@ def test_authentication_failure_disables_provider_for_remaining_requests():
     assert len(backup.calls) == 2
 
 
+def test_rate_limited_provider_is_disabled_for_remaining_requests():
+    """A provider that returns 429 is skipped for the rest of this run."""
+    primary = _DummyClient(exc=_status_error(OpenAIStatusError, 429, "daily quota exceeded"))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.GEMINI), _make_config(AIProvider.OPENAI)],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second")) == "fallback ok"
+    assert len(primary.calls) == 1
+    assert len(backup.calls) == 2
+
+
 def test_all_providers_fail():
     """When all providers fail, raise RuntimeError."""
     cfg1 = _make_config(AIProvider.OPENAI)
