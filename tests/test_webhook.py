@@ -1832,3 +1832,29 @@ class TestWeComWebhook:
             summary="english", important_items=[_make_item()], all_items_count=1,
             date="2026-12-25", lang="en", summarizer=DailySummarizer(),
         ) == []
+
+
+
+def test_feishu_collapsible_overview_includes_run_diagnostics(monkeypatch):
+    monkeypatch.setenv(_TEST_URL_ENV, _TEST_URL)
+    notifier = WebhookNotifier(
+        WebhookConfig(
+            enabled=True,
+            url_env=_TEST_URL_ENV,
+            platform="feishu",
+            layout="collapsible",
+        )
+    )
+    diagnostics = "## 本次运行数据与 AI 策略评估\n- 236 collected → 199 unique."
+    messages = notifier.build_daily_summary_messages(
+        summary="# Full summary",
+        important_items=[_make_item(title="Vehicle AI")],
+        all_items_count=236,
+        date="2026-12-29",
+        lang="zh",
+        summarizer=DailySummarizer(),
+        run_diagnostics=diagnostics,
+    )
+    overview = messages[0]["_request_body_override"]["card"]["body"]["elements"][0]["content"]
+    assert diagnostics in overview
+    monkeypatch.delenv(_TEST_URL_ENV, raising=False)
