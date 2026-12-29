@@ -19,6 +19,7 @@ def _plain(value: str) -> str:
     return '\n'.join(lines).strip()
 
 def _p(value: str, style):
+    from reportlab.platypus import Paragraph
     return Paragraph(escape(_plain(value)).replace('\\n','<br/>') or '—', style)
 
 def render_item_pdf(item: ContentItem, language: str='zh') -> bytes:
