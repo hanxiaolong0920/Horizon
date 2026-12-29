@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --extra dev
 
+      - name: Install PDF renderer
+        run: uv pip install "reportlab>=4.2.0"
+
       - name: Check CLI version
         run: uv run --locked --extra dev horizon --version
 
