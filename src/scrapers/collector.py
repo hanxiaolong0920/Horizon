@@ -4,7 +4,7 @@ import asyncio
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 import httpx
@@ -150,7 +150,14 @@ class SourceCollector:
                 case SourceType.HACKERNEWS:
                     yield "Hacker News", HackerNewsScraper(source, client)
                 case SourceType.RSS:
-                    yield "RSS Feeds", RSSScraper(source, client, ExtractorRegistry(self.config.extractors))
+                    academic_since = datetime.now(timezone.utc) - timedelta(
+                        hours=self.config.collection.academic_time_window_hours
+                    )
+                    yield "RSS Feeds", RSSScraper(
+                        source, client, ExtractorRegistry(self.config.extractors),
+                        academic_since=academic_since,
+                        academic_profiles=self.config.collection.academic_profiles,
+                    )
                 case SourceType.REDDIT:
                     yield "Reddit", RedditScraper(source, client)
                 case SourceType.TELEGRAM:
@@ -181,10 +188,19 @@ class SourceCollector:
                 "from your config to silence this warning.[/yellow]"
             )
 
+        academic_since = datetime.now(timezone.utc) - timedelta(
+            hours=self.config.collection.academic_time_window_hours
+        )
         async with httpx.AsyncClient(timeout=30.0) as client:
             scrapers = list(self._scrapers(client))
             outcomes = await asyncio.gather(
-                *(self.fetch_source(name, scraper, since) for name, scraper in scrapers)
+                *(
+                    self.fetch_source(
+                        name, scraper,
+                        academic_since if name == "Scholarly APIs" else since,
+                    )
+                    for name, scraper in scrapers
+                )
             )
         return FetchReport(outcomes)
 
