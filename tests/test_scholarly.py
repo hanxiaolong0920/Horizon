@@ -120,3 +120,15 @@ def test_semantic_scholar_skips_retry_when_retry_after_exceeds_budget(monkeypatc
         asyncio.run(run())
     assert len(requests) == 1
     sleep.assert_not_awaited()
+
+
+def test_academic_status_never_equates_journal_or_conference_record_with_verified_peer_review():
+    from src.scrapers.scholarly import _academic_status
+
+    assert _academic_status("crossref", "posted-content") == "preprint"
+    assert _academic_status("crossref", "journal-article") == "journal_record_unverified"
+    assert _academic_status("crossref", "proceedings-article") == "conference_record_unverified"
+    assert _academic_status("crossref", "report") == "technical_report"
+    assert _academic_status("openalex", "article", "repository") == "repository_record_unverified"
+    assert _academic_status("semantic_scholar", ["Conference"]) == "conference_record_unverified"
+    assert _academic_status("unknown", "unknown") == "unverified"
