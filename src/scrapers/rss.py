@@ -110,6 +110,9 @@ class RSSScraper(BaseScraper):
         sources: List[RSSSourceConfig],
         http_client: httpx.AsyncClient,
         extractors: Optional[ExtractorRegistry] = None,
+        *,
+        academic_since: Optional[datetime] = None,
+        academic_profiles: Optional[List[str]] = None,
     ):
         """Initialize RSS scraper.
 
@@ -120,6 +123,8 @@ class RSSScraper(BaseScraper):
         """
         super().__init__({"sources": sources}, http_client)
         self._extractors = extractors
+        self._academic_since = academic_since
+        self._academic_profiles = set(academic_profiles or ["automotive-research"])
 
     async def fetch(self, since: datetime) -> FetchResult:
         """Fetch RSS feed items.
@@ -140,7 +145,14 @@ class RSSScraper(BaseScraper):
             # from one host cannot prevent other hosts from making progress.
             async with host_locks[source.url.host], slots:
                 try:
-                    return await self._fetch_feed(source, since)
+                    route = source.profile
+                    routes = {route} if isinstance(route, str) else set(route or [])
+                    feed_since = (
+                        self._academic_since
+                        if self._academic_since is not None and routes.intersection(self._academic_profiles)
+                        else since
+                    )
+                    return await self._fetch_feed(source, feed_since)
                 except Exception as exc:
                     failure = FetchResult()
                     safe_url = _sanitize_feed_url(str(source.url))
