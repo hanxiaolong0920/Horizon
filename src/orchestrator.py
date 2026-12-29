@@ -152,13 +152,13 @@ class HorizonOrchestrator:
             and item.processing.analysis.score is not None
         )
         failed = max(0, len(analyzed_items) - analyzed)
-        threshold_count = selection.threshold_count
-        topic_count = selection.topic_dedup_count
-        after_reanalysis = (
-            selection.eligible_count
-            if selection.eligible_count is not None else topic_count
-        )
         selected_count = len(selection.items)
+        # Keep integrations and tests that provide a lightweight selection
+        # result compatible; production DigestSelector supplies every metric.
+        threshold_count = getattr(selection, "threshold_count", analyzed)
+        topic_count = getattr(selection, "topic_dedup_count", threshold_count)
+        eligible_count = getattr(selection, "eligible_count", None)
+        after_reanalysis = eligible_count if eligible_count is not None else topic_count
         cross_duplicates = max(0, total - merged)
         threshold_removed = max(0, analyzed - threshold_count)
         topic_removed = max(0, threshold_count - topic_count)
