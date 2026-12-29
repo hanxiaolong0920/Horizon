@@ -40,6 +40,9 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Install PDF renderer
+        run: uv pip install "reportlab>=4.2.0"
+
       - name: Prepare GitHub Actions config
         run: cp data/config.github.json data/config.json
 
