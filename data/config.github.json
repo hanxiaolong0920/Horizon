@@ -271,6 +271,41 @@
         "category": "china-automotive-conferences",
         "profile": "automotive-research",
         "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Lobsters — Community-curated Computing",
+        "url": "https://lobste.rs/rss",
+        "enabled": true,
+        "category": "community-computing",
+        "profile": "tech-news"
+      },
+      {
+        "name": "DEV.to — Machine Learning",
+        "url": "https://dev.to/feed/tag/machinelearning",
+        "enabled": true,
+        "category": "community-machine-learning",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "DEV.to — LLMOps",
+        "url": "https://dev.to/feed/tag/llmops",
+        "enabled": true,
+        "category": "community-llmops",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "DEV.to — PyTorch",
+        "url": "https://dev.to/feed/tag/pytorch",
+        "enabled": true,
+        "category": "community-pytorch",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "DEV.to — Transformers",
+        "url": "https://dev.to/feed/tag/transformers",
+        "enabled": true,
+        "category": "community-transformers",
+        "profile": "tech-blog"
       }
     ],
     "reddit": {
