@@ -27,7 +27,8 @@ Return valid JSON only:
   "reason": "<concise explanation>",
   "summary": "<one-sentence summary>",
   "tags": ["<tag>", "..."],
-  "validation_stage": "theory | offline_data | simulation | sil | hil | bench | prototype_vehicle | production_vehicle | not_disclosed | null"
+  "validation_stage": null,
+  // Or exactly one of: "theory", "offline_data", "simulation", "sil", "hil", "bench", "prototype_vehicle", "production_vehicle", "not_disclosed"
 }}"""
 
 
