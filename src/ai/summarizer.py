@@ -220,13 +220,16 @@ class DailySummarizer:
         labels = get_labels(language)
 
         if not items:
-            return self._generate_empty_summary(date, total_fetched, labels)
+            empty = self._generate_empty_summary(date, total_fetched, labels)
+            return empty + ("\n\n" + run_diagnostics if run_diagnostics else "")
 
         header = (
             f"# {labels['header']} - {date}\n\n"
             f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
             "---\n\n"
         )
+        if run_diagnostics:
+            header += run_diagnostics + "\n\n---\n\n"
 
         toc_sections = []
         body_sections = []
