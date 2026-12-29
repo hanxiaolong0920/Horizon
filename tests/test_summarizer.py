@@ -865,3 +865,25 @@ def test_cleaning_leaves_links_written_in_an_article_alone():
     text = "Write `[text](#item-1)` for a link, or:\n\n```md\n1. [text](#item-2)\n```"
 
     assert clean_app_summary_markdown(text) == text
+
+
+def test_scholarly_digest_displays_academic_status_and_validation_maturity():
+    item = _make_item(1)
+    item.source_type = SourceType.SCHOLARLY
+    item.metadata["academic_status"] = "journal_record_unverified"
+    item.processing.analysis.validation_stage = "hil"
+
+    result = _run_async(DailySummarizer().generate_summary([item], "2026-04-25", 1, language="zh"))
+
+    assert "**学术状态**：期刊记录（同行评审状态未核实）" in result
+    assert "**工程验证**：硬件在环（HIL）" in result
+
+
+def test_scholarly_digest_defaults_unknown_evidence_to_unverified_and_not_disclosed():
+    item = _make_item(1)
+    item.source_type = SourceType.SCHOLARLY
+
+    result = _run_async(DailySummarizer().generate_summary([item], "2026-04-25", 1, language="en"))
+
+    assert "Publication status unverified" in result
+    assert "Validation stage not disclosed" in result
