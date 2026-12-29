@@ -354,7 +354,7 @@
           "provider": "openalex",
           "query": "vehicle torque vectoring and integrated chassis control torque allocation direct yaw moment",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "vehicle torque vectoring chassis control",
           "profile": "automotive-research"
         },
@@ -362,7 +362,7 @@
           "provider": "openalex",
           "query": "hybrid powertrain engine start stop engine restart generator motor coordination",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "hybrid powertrain engine start stop",
           "profile": "automotive-research"
         },
@@ -370,7 +370,7 @@
           "provider": "openalex",
           "query": "off road vehicle traction control wheel slip tire terrain interaction vehicle recovery",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "off road traction control",
           "profile": "automotive-research"
         },
@@ -378,7 +378,7 @@
           "provider": "openalex",
           "query": "reinforcement learning safe learning based vehicle dynamics automotive control",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "reinforcement learning vehicle dynamics",
           "profile": "automotive-research"
         },
@@ -386,7 +386,7 @@
           "provider": "crossref",
           "query": "vehicle torque vectoring and integrated chassis control torque allocation direct yaw moment",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "vehicle torque vectoring chassis control",
           "profile": "automotive-research"
         },
@@ -394,7 +394,7 @@
           "provider": "crossref",
           "query": "hybrid powertrain engine start stop engine restart generator motor coordination",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "hybrid powertrain engine start stop",
           "profile": "automotive-research"
         },
@@ -402,7 +402,7 @@
           "provider": "crossref",
           "query": "off road vehicle traction control wheel slip tire terrain interaction vehicle recovery",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "off road traction control",
           "profile": "automotive-research"
         },
@@ -410,7 +410,7 @@
           "provider": "crossref",
           "query": "reinforcement learning safe learning based vehicle dynamics automotive control",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "reinforcement learning vehicle dynamics",
           "profile": "automotive-research"
         },
@@ -418,7 +418,7 @@
           "provider": "semantic_scholar",
           "query": "vehicle torque vectoring and integrated chassis control torque allocation direct yaw moment",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "vehicle torque vectoring chassis control",
           "profile": "automotive-research"
         },
@@ -426,7 +426,7 @@
           "provider": "semantic_scholar",
           "query": "hybrid powertrain engine start stop engine restart generator motor coordination",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "hybrid powertrain engine start stop",
           "profile": "automotive-research"
         },
@@ -434,7 +434,7 @@
           "provider": "semantic_scholar",
           "query": "off road vehicle traction control wheel slip tire terrain interaction vehicle recovery",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "off road traction control",
           "profile": "automotive-research"
         },
@@ -442,7 +442,7 @@
           "provider": "semantic_scholar",
           "query": "reinforcement learning safe learning based vehicle dynamics automotive control",
           "enabled": true,
-          "max_results": 20,
+          "max_results": 40,
           "category": "reinforcement learning vehicle dynamics",
           "profile": "automotive-research"
         },
@@ -450,7 +450,7 @@
           "provider": "openalex",
           "query": "active suspension vehicle body attitude control reinforcement learning data driven",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "active suspension and vehicle posture control",
           "profile": "automotive-research"
         },
@@ -458,7 +458,7 @@
           "provider": "openalex",
           "query": "hybrid engine start stop restart NVH vibration torque coordination motor generator control",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "hybrid restart quality and NVH",
           "profile": "automotive-research"
         },
@@ -466,7 +466,7 @@
           "provider": "openalex",
           "query": "vehicle state estimation tire forces road friction wheel load learning based control",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "vehicle dynamics state and tire force estimation",
           "profile": "automotive-research"
         },
@@ -474,7 +474,7 @@
           "provider": "openalex",
           "query": "safe reinforcement learning sim to real vehicle dynamics chassis control hardware in loop",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "safe RL and sim-to-real vehicle control",
           "profile": "automotive-research"
         },
@@ -482,7 +482,7 @@
           "provider": "crossref",
           "query": "active suspension vehicle body attitude control reinforcement learning data driven",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "active suspension and vehicle posture control",
           "profile": "automotive-research"
         },
@@ -490,7 +490,7 @@
           "provider": "crossref",
           "query": "hybrid engine start stop restart NVH vibration torque coordination motor generator control",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "hybrid restart quality and NVH",
           "profile": "automotive-research"
         },
@@ -498,7 +498,7 @@
           "provider": "crossref",
           "query": "vehicle state estimation tire forces road friction wheel load learning based control",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "vehicle dynamics state and tire force estimation",
           "profile": "automotive-research"
         },
@@ -506,7 +506,7 @@
           "provider": "crossref",
           "query": "safe reinforcement learning sim to real vehicle dynamics chassis control hardware in loop",
           "enabled": true,
-          "max_results": 15,
+          "max_results": 40,
           "category": "safe RL and sim-to-real vehicle control",
           "profile": "automotive-research"
         }
@@ -516,7 +516,11 @@
     }
   },
   "collection": {
-    "time_window_hours": 24
+    "time_window_hours": 24,
+    "academic_time_window_hours": 4320,
+    "academic_profiles": [
+      "automotive-research"
+    ]
   },
   "digest": {
     "max_items": null,
