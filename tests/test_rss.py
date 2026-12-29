@@ -714,3 +714,21 @@ def test_feed_http_error_redacts_expanded_query_credentials(monkeypatch) -> None
     assert result.failures["Private"].startswith("HTTPStatusError:")
     assert "403" in result.failures["Private"]
     assert "s3cr3t-value" not in result.failures["Private"]
+
+@pytest.mark.parametrize(
+    "profile,expected_count",
+    [("automotive-research", 1), ("automotive-ai", 0)],
+)
+def test_rss_uses_six_month_window_only_for_academic_profiles(profile, expected_count):
+    old_feed = _FEED.replace(
+        "Fri, 24 Apr 2026 12:00:00 GMT", "Fri, 24 Jan 2026 12:00:00 GMT"
+    )
+    client = _make_feed_client(old_feed)
+    source = RSSSourceConfig(
+        name="Test", url="https://example.com/feed.xml", profile=profile
+    )
+    scraper = RSSScraper(
+        [source], client, academic_since=datetime(2026, 1, 1, tzinfo=timezone.utc)
+    )
+    items = asyncio.run(scraper.fetch(datetime(2026, 4, 23, tzinfo=timezone.utc))).items
+    assert len(items) == expected_count
