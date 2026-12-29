@@ -59,6 +59,35 @@ def _clean_abstract(value: Any) -> str:
     return re.sub(r"<[^>]+>", " ", value).replace("\\n", " ").strip()
 
 
+def _academic_status(provider: str, paper_type: Any, source_type: Any = None) -> str:
+    """Classify bibliographic records conservatively; record type does not prove peer review."""
+    values = paper_type if isinstance(paper_type, list) else [paper_type]
+    kinds = {str(value).strip().casefold().replace("_", "-") for value in values if value}
+    source = str(source_type or "").strip().casefold()
+    if "posted-content" in kinds or "preprint" in kinds:
+        return "preprint"
+    if provider == "crossref":
+        if "journal-article" in kinds:
+            return "journal_record_unverified"
+        if "proceedings-article" in kinds or "proceedings" in kinds:
+            return "conference_record_unverified"
+        if "report" in kinds:
+            return "technical_report"
+    if provider == "openalex":
+        if source == "journal":
+            return "journal_record_unverified"
+        if source == "conference":
+            return "conference_record_unverified"
+        if source == "repository":
+            return "repository_record_unverified"
+    if provider == "semantic_scholar":
+        if "journalarticle" in kinds:
+            return "journal_record_unverified"
+        if "conference" in kinds or "conferencepaper" in kinds:
+            return "conference_record_unverified"
+    return "unverified"
+
+
 class ScholarlyScraper(BaseScraper):
     """Search scholarly metadata APIs and normalize records into ContentItems."""
 
@@ -213,12 +242,15 @@ class ScholarlyScraper(BaseScraper):
         if not title.strip() or not published or published < since or not url or not native_id:
             return None
         authors = [name for name in authors if name]
+        primary_source_type = (record.get("primary_location") or {}).get("source", {}).get("type") if provider == "openalex" else None
+        academic_status = _academic_status(provider, paper_type, primary_source_type)
         metadata = {
             "provider": provider,
             "scholarly_record": True,
             "doi": doi,
             "venue": venue,
             "publication_type": paper_type,
+            "academic_status": academic_status,
             "authors": authors[:12],
             "category": query.category,
             "abstract_available": bool(abstract),
