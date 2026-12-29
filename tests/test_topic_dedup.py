@@ -332,3 +332,13 @@ def test_account_failure_stops_dedup_instead_of_continuing_pipeline(monkeypatch)
     orchestrator = make_orchestrator()
     with pytest.raises(AIProviderUnavailableError):
         asyncio.run(orchestrator.merge_topic_duplicates([make_item("one", 9), make_item("two", 8)], log=False))
+
+def test_unscored_items_without_profile_threshold_are_not_eligible() -> None:
+    orchestrator = make_orchestrator()
+    unscored = make_item("unscored", None)
+    unscored.processing.classification.profile = "unconfigured-profile"
+    scored = make_item("scored", 7.0)
+    scored.processing.classification.profile = "unconfigured-profile"
+
+    assert not orchestrator.selector.passes_profile_filter(unscored)
+    assert orchestrator.selector.passes_profile_filter(scored)
