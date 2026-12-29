@@ -164,9 +164,14 @@ class RSSScraper(BaseScraper):
         async with asyncio.TaskGroup() as group:
             tasks = [group.create_task(fetch_source(source)) for source in sources]
 
-        # Preserve configured feed order regardless of completion order.
-        for task in tasks:
+        # Preserve configured feed order regardless of completion order, and
+        # log zero-result feeds as well as productive ones for source-health audits.
+        for source, task in zip(sources, tasks, strict=True):
             feed_result = task.result()
+            logger.info(
+                "RSS feed %s: %d items, %d entry failures",
+                source.name, len(feed_result.items), len(feed_result.failures),
+            )
             result.items.extend(feed_result.items)
             result.failures.update(feed_result.failures)
             result.successful += feed_result.successful
