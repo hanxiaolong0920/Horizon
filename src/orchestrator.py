@@ -245,6 +245,15 @@ class HorizonOrchestrator:
             zh_assessment += " 临界区比例未显示明显的门槛过严信号；仍建议定期抽样复核 AI 评分理由。"
             en_assessment += " The near-miss share does not indicate an obvious overly strict threshold; periodic rationale spot-checks are still recommended."
 
+        rubric_zh = [
+            "- 评分框架：汽车 AI 新闻按技术创新 3 分、汽车相关性 3 分、产业影响 2 分、证据可信度 2 分评价；汽车学术研究按方法创新 3 分、汽车控制相关性 3 分、验证严谨性 2 分、证据/可复现性 2 分评价。",
+            "- 策略原则：不以期刊/会议名气直接加分；区分论文实际证明、作者主张和未验证信息；仿真/离线研究不因尚未上车而自动判低分。",
+        ]
+        rubric_en = [
+            "- Scoring rubric: automotive AI news uses technical innovation (3), automotive relevance (3), industrial impact (2), and evidence credibility (2); academic research uses methodological novelty (3), automotive-control relevance (3), validation rigor (2), and evidence/reproducibility (2).",
+            "- Policy: venue prestige alone earns no points; distinguish demonstrated results from author claims and unverified details; simulation/offline work is not automatically penalized for lacking vehicle deployment.",
+        ]
+
         zh = [
             "## 本次运行数据与 AI 策略评估",
             f"- 数据流：采集 {total} 条 → 跨源去重 {cross_duplicates} 条 → 剩余 {merged} 条 → AI 分析成功 {analyzed} / 失败 {failed} → 达到评分门槛 {threshold_count} 条 → 主题去重后 {topic_count} 条 → 最终入选 {selected_count} 条。",
@@ -253,6 +262,7 @@ class HorizonOrchestrator:
             *source_lines,
             "- 各主题评分分布：",
             *(zh_profiles or ["- 无可用评分数据"]),
+            *rubric_zh,
             f"- 策略合理性检查：{zh_assessment}",
             "- 评估边界：以上为流程统计和规则诊断，不等同于 AI 评分准确率；需结合入选样本、临界样本和低分样本人工抽检。",
         ]
@@ -264,6 +274,7 @@ class HorizonOrchestrator:
             *source_lines,
             "- Score distribution by profile:",
             *(en_profiles or ["- No score data available"]),
+            *rubric_en,
             f"- Strategy check: {en_assessment}",
             "- Scope: these are pipeline metrics and deterministic diagnostics, not a measurement of AI scoring accuracy. Human spot-checks should include selected, near-miss, and low-score items.",
         ]
