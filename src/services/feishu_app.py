@@ -1,0 +1,46 @@
+"""Feishu application-bot file delivery using tenant access tokens."""
+from __future__ import annotations
+import logging, os
+from dataclasses import dataclass
+import httpx
+from ..models import ContentItem
+from .pdf_report import render_item_pdf, safe_pdf_filename
+logger=logging.getLogger(__name__)
+API='https://open.feishu.cn/open-apis'
+@dataclass(frozen=True)
+class FeishuFileDelivery:
+    sent:int
+    failed:int
+    skipped:int=0
+class FeishuAppBotNotifier:
+    def __init__(self,app_id:str,app_secret:str,chat_id:str):
+        self.app_id=app_id.strip(); self.app_secret=app_secret.strip(); self.chat_id=chat_id.strip()
+    @classmethod
+    def from_env(cls):
+        values=[os.getenv(k,'').strip() for k in ('FEISHU_APP_ID','FEISHU_APP_SECRET','FEISHU_CHAT_ID')]
+        return cls(*values) if all(values) else None
+    async def _token(self,client):
+        response=await client.post(f'{API}/auth/v3/tenant_access_token/internal',json={'app_id':self.app_id,'app_secret':self.app_secret})
+        response.raise_for_status(); data=response.json()
+        if data.get('code')!=0 or not data.get('tenant_access_token'): raise RuntimeError(f"Feishu token error: code={data.get('code')} msg={data.get('msg')}")
+        return data['tenant_access_token']
+    async def send_item_pdf(self,item:ContentItem,*,language:str,index:int):
+        pdf=render_item_pdf(item,language); filename=safe_pdf_filename(item,index)
+        if len(pdf)>30*1024*1024: raise ValueError(f'PDF exceeds Feishu 30 MB limit: {filename}')
+        async with httpx.AsyncClient(timeout=httpx.Timeout(60.0)) as client:
+            headers={'Authorization':f'Bearer {await self._token(client)}'}
+            upload=await client.post(f'{API}/im/v1/files',headers=headers,data={'file_type':'pdf','file_name':filename},files={'file':(filename,pdf,'application/pdf')})
+            upload.raise_for_status(); uploaded=upload.json()
+            if uploaded.get('code')!=0 or not uploaded.get('data',{}).get('file_key'): raise RuntimeError(f"Feishu upload failed: code={uploaded.get('code')} msg={uploaded.get('msg')}")
+            sent=await client.post(f'{API}/im/v1/messages',params={'receive_id_type':'chat_id'},headers={**headers,'Content-Type':'application/json; charset=utf-8'},json={'receive_id':self.chat_id,'msg_type':'file','content':{'file_key':uploaded['data']['file_key']}})
+            sent.raise_for_status(); result=sent.json()
+            if result.get('code')!=0: raise RuntimeError(f"Feishu send failed: code={result.get('code')} msg={result.get('msg')}")
+    async def send_daily_pdfs(self,items:list[ContentItem],*,language:str)->FeishuFileDelivery:
+        sent=failed=0
+        for index,item in enumerate(items,start=1):
+            try:
+                await self.send_item_pdf(item,language=language,index=index); sent+=1
+            except Exception as exc:
+                failed+=1; logger.exception('Feishu PDF delivery failed for item %s: %s',item.id,exc)
+        logger.info('Feishu PDF delivery complete: sent=%d failed=%d',sent,failed)
+        return FeishuFileDelivery(sent=sent,failed=failed)
