@@ -815,7 +815,7 @@ class CollectionConfig(BaseModel):
     # Positivity is collection_hours(), applied once before a run. This field
     # stores the configured number and does not check it again.
     time_window_hours: int = 24
-    academic_time_window_hours: int = 24
+    academic_time_window_hours: int = 4320
     academic_profiles: List[str] = Field(default_factory=lambda: ["automotive-research"])
 
     @field_validator("time_window_hours", "academic_time_window_hours", mode="before")
