@@ -132,3 +132,39 @@ def test_academic_status_never_equates_journal_or_conference_record_with_verifie
     assert _academic_status("openalex", "article", "repository") == "repository_record_unverified"
     assert _academic_status("semantic_scholar", ["Conference"]) == "conference_record_unverified"
     assert _academic_status("unknown", "unknown") == "unverified"
+
+
+
+def test_scholarly_provider_stops_after_first_429_in_run(monkeypatch):
+    import asyncio
+    import httpx
+    from unittest.mock import AsyncMock
+
+    from src.scrapers.scholarly import ScholarlyScraper
+
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(429, headers={"Retry-After": "60"})
+
+    sleep = AsyncMock()
+    monkeypatch.setattr("src.scrapers.scholarly.asyncio.sleep", sleep)
+    config = ScholarlyConfig.model_validate({
+        "enabled": True,
+        "queries": [
+            {"provider": "openalex", "query": "vehicle torque vectoring", "max_results": 5},
+            {"provider": "openalex", "query": "hybrid engine restart", "max_results": 5},
+        ],
+    })
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await ScholarlyScraper(config, client).fetch(
+                datetime(2026, 12, 1, tzinfo=timezone.utc)
+            )
+
+    result = asyncio.run(run())
+    assert len(requests) == 1
+    assert len(result.failures) == 2
+    assert all("429" in message for message in result.failures.values())
