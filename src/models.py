@@ -266,6 +266,7 @@ class AIModelConfig(BaseModel):
     model: str
     base_url: Optional[str] = None
     api_key_env: str
+    enabled: bool = True
     chatgpt_account: Optional[str] = None
     extra_body: Optional[Dict[str, Any]] = None
     # Azure OpenAI specific; required when provider == AZURE
@@ -341,11 +342,18 @@ class AIModelList(AISettings):
     def validate_models(cls, models: List[AIModelConfig]) -> List[AIModelConfig]:
         if any(not entry.model.strip() for entry in models):
             raise ValueError("Each ai.models entry needs a non-empty model name")
+        if not any(entry.enabled for entry in models):
+            raise ValueError("At least one AI model must be enabled")
         return models
 
     def client_configs(self) -> List[AIConfig]:
+        """Build runtime clients only for explicitly enabled model entries."""
         shared = self.model_dump(exclude={"models"})
-        return [AIConfig(**shared, **entry.model_dump()) for entry in self.models]
+        return [
+            AIConfig(**shared, **entry.model_dump(exclude={"enabled"}))
+            for entry in self.models
+            if entry.enabled
+        ]
 
 
 def configured_models(ai: AIConfig | AIModelList) -> List[AIModelConfig]:
