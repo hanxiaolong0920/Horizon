@@ -24,7 +24,7 @@ async def main() -> None:
         author="Horizon automated test",
         metadata={"feed_name": "Horizon PDF delivery test"},
         processing=ProcessingResult(
-            classification=ClassificationResult(profile="vehicle-control", method="test"),
+            classification=ClassificationResult(profile="vehicle-control", method="ai_match"),
             analysis=ContentAnalysis(
                 score=9.0,
                 reason="验证飞书 PDF 文件上传与消息投递链路。",
