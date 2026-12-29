@@ -9,7 +9,7 @@ import httpx
 
 API = "https://open.feishu.cn/open-apis"
 TOKEN_URL = "https://accounts.feishu.cn/oauth/v3/token"
-REQUESTED_SCOPE = "im:chat"
+REQUESTED_SCOPE = "im:chat:create"
 
 
 def main() -> None:
@@ -41,7 +41,7 @@ def main() -> None:
                 f"Feishu token request failed: http_status={token_response.status_code} "
                 f"code={token_data.get('code', token_data.get('error'))} "
                 f"msg={token_data.get('msg', token_data.get('error_description'))}. "
-                "If code=20068, Feishu does not recognize im:chat as an activated "
+                "If code=20068, Feishu does not recognize im:chat:create as an activated "
                 "application-identity scope for this app/tenant."
             )
 
@@ -51,7 +51,7 @@ def main() -> None:
         print(f"Effective tenant_access_token scopes: {effective_scope or '(scope field absent)'}")
         if REQUESTED_SCOPE not in effective_scope.split():
             raise SystemExit(
-                "Token was issued but the requested im:chat scope is absent. "
+                "Token was issued but the requested im:chat:create scope is absent. "
                 "The Feishu permission configuration is not reflected in this token."
             )
 
