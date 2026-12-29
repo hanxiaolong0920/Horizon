@@ -441,3 +441,22 @@ def test_analyze_batch_logs_provider_error_after_retries(monkeypatch, caplog):
     assert item.processing.analysis.reason == "Analysis failed"
     assert "Error code: 403 - model not enabled for this key" in caplog.text
     assert "RetryError" not in caplog.text
+
+
+
+def test_analysis_validation_stage_normalizes_common_model_variants():
+    from src.models import ContentAnalysis
+
+    base = {"score": 8, "reason": "Relevant", "summary": "Useful result"}
+    assert ContentAnalysis.model_validate(
+        {**base, "validation_stage": "Not Disclosed"}
+    ).validation_stage == "not_disclosed"
+    assert ContentAnalysis.model_validate(
+        {**base, "validation_stage": "prototype-vehicle"}
+    ).validation_stage == "prototype_vehicle"
+    assert ContentAnalysis.model_validate(
+        {**base, "validation_stage": "not applicable"}
+    ).validation_stage is None
+    assert ContentAnalysis.model_validate(
+        {**base, "validation_stage": "model invented an unsupported label"}
+    ).validation_stage is None
