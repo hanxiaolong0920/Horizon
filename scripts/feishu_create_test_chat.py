@@ -29,6 +29,14 @@ def main() -> None:
                 f"msg={token_data.get('msg')}"
             )
 
+        effective_scope = token_data.get("scope", "")
+        if isinstance(effective_scope, list):
+            scope_text = " ".join(str(x) for x in effective_scope)
+        else:
+            scope_text = str(effective_scope)
+        print(f"Feishu credential App ID suffix: ...{app_id[-6:]}")
+        print(f"Effective tenant_access_token scopes: {scope_text or '(scope field absent)'}")
+
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         response = client.post(
             f"{API}/im/v1/chats",
