@@ -673,6 +673,10 @@ class ChainedAIClient(AIClient):
         self.configs = configs
         self._client_factory = client_factory or _create_single_client
         self._client_cache: Dict[int, AIClient] = {}
+        # A provider with an authentication/authorization failure is not
+        # expected to recover during this process run. Skip it for subsequent
+        # requests instead of paying the SDK/network retry cost for every item.
+        self._disabled_provider_indices: set[int] = set()
         # Allow tests to inject pre-built clients directly
         if clients is not None:
             for idx, client in enumerate(clients):
@@ -692,6 +696,8 @@ class ChainedAIClient(AIClient):
     ) -> str:
         last_error: Optional[Exception] = None
         for i in range(len(self.configs)):
+            if i in self._disabled_provider_indices:
+                continue
             try:
                 client = self._get_client(i)
                 result = await client.complete(system, user, temperature, max_tokens)
@@ -702,6 +708,13 @@ class ChainedAIClient(AIClient):
                 if not self._should_fallback(exc):
                     raise
                 last_error = exc
+                status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
+                if status in {401, 403}:
+                    self._disabled_provider_indices.add(i)
+                    logger.error(
+                        "Disabling provider %s for the rest of this run after HTTP %s authentication/authorization failure.",
+                        self.configs[i].provider.value, status,
+                    )
                 if i < len(self.configs) - 1:
                     logger.warning(
                         "Provider %s failed (%s), falling back to %s...",
