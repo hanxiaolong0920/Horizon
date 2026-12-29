@@ -273,17 +273,21 @@ class DailySummarizer:
         date: str,
         total_fetched: int,
         language: str = "en",
+        run_diagnostics: Optional[str] = None,
     ) -> str:
         """Generate a compact overview for multi-message webhook delivery."""
         labels = get_labels(language)
         if not items:
-            return self._generate_empty_summary(date, total_fetched, labels)
+            empty = self._generate_empty_summary(date, total_fetched, labels)
+            return empty + ("\n\n" + run_diagnostics if run_diagnostics else "")
 
         header = (
             f"# {labels['header']} - {date}\n\n"
             f"> {labels['overview_selected'].format(selected=len(items), total=total_fetched)}\n\n"
             f"{labels['overview_details']}\n\n"
         )
+        if run_diagnostics:
+            header += run_diagnostics + "\n\n---\n\n"
 
         sections = []
         view = self.build_view(items, language)
