@@ -34,8 +34,13 @@
       }
 
       // Source line: pattern like "source · site · date"
-      if (/^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news)\s*·/i.test(text)) {
+      if (/^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news|scholarly)\s*·/i.test(text)) {
         p.classList.add('source-line');
+        return;
+      }
+
+      if (/^(Academic status|学术状态)\s*[:：]/.test(text)) {
+        p.classList.add('academic-meta');
         return;
       }
     });
