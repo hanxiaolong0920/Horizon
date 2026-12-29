@@ -98,11 +98,29 @@ class ScholarlyScraper(BaseScraper):
     async def fetch(self, since: datetime) -> FetchResult:
         result = FetchResult()
         queries = [q for q in self.config.queries if q.enabled and q.query.strip()]
+        rate_limited_providers: set[str] = set()
         for query in queries:
-            await result.collect(
-                f"{query.provider}:{query.query[:70]}",
-                self._fetch_query(query, since),
-            )
+            label = f"{query.provider}:{query.query[:70]}"
+            if query.provider in rate_limited_providers:
+                result.fail(label, RuntimeError(
+                    f"{query.provider} skipped after HTTP 429 rate limiting earlier in this run"
+                ))
+                continue
+            try:
+                items = await self._fetch_query(query, since)
+            except httpx.HTTPStatusError as exc:
+                result.fail(label, exc)
+                if exc.response.status_code == 429:
+                    rate_limited_providers.add(query.provider)
+                    logger.warning(
+                        "Scholarly provider %s returned HTTP 429; skipping its remaining queries for this run",
+                        query.provider,
+                    )
+            except Exception as exc:
+                result.fail(label, exc)
+            else:
+                result.items.extend(items)
+                result.successful += 1
             # Keep requests gentle, especially for public endpoints.
             await asyncio.sleep(3.0 if query.provider == "semantic_scholar" else 0.2)
         return result
