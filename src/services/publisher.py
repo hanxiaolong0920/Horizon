@@ -1,6 +1,7 @@
 """Publish localized digests and notify subscribers about failed runs."""
 
 from dataclasses import dataclass, field
+import logging
 from datetime import datetime, timezone
 
 from rich.console import Console
@@ -10,9 +11,12 @@ from ..models import Config, ContentItem
 from ..processing import ProfileRegistry
 from ..storage.manager import StorageManager
 from .email import EmailManager
+from .feishu_app import FeishuAppBotNotifier
 from .pages import save_pages_post
 from .webhook import WebhookNotifier
 from .wechat import WeChatNotifier
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -61,6 +65,7 @@ class DigestPublisher:
             WebhookNotifier(config.webhook, console=console, icons=icons)
             if config.webhook and config.webhook.enabled else None
         )
+        self.feishu_app = FeishuAppBotNotifier.from_env()
         self.wechat = (
             WeChatNotifier(config.wechat, storage, console=console, icons=icons)
             if config.wechat and config.wechat.enabled else None
@@ -97,6 +102,14 @@ class DigestPublisher:
                     summarizer=self.summarizer,
                 )
                 digest.deliveries["Webhook"] = DeliveryCount(sum(m.sent for m in messages), len(messages))
+            if self.feishu_app:
+                try:
+                    result = await self.feishu_app.send_daily_pdfs(localized, language=lang)
+                    digest.deliveries["Feishu PDF"] = DeliveryCount(result.sent, result.sent + result.failed)
+                    self.console.print(f"Feishu PDF delivery ({lang.upper()}): {result.sent} sent, {result.failed} failed", markup=False)
+                except Exception as exc:
+                    logger.exception("Feishu PDF delivery batch failed for %s: %s", lang, exc)
+                    digest.deliveries["Feishu PDF"] = DeliveryCount(0, len(localized))
             if self.wechat:
                 result = await self.wechat.send_daily_summary(summary, lang)
                 digest.deliveries["WeChat"] = DeliveryCount(int(result.sent), 0 if result.language_filtered else 1)
