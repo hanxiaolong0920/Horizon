@@ -33,7 +33,7 @@ jobs:
       - name: Prevent duplicate six-month backfill
         run: |
           git fetch origin gh-pages:refs/remotes/origin/gh-pages
-          if git cat-file -e origin/gh-pages:.horizon-academic-backfill-complete 2>/dev/null; then
+          if git cat-file -e origin/gh-pages:horizon-academic-backfill-complete.txt 2>/dev/null; then
             echo "The six-month academic backfill has already completed. Refusing to publish duplicates."
             exit 1
           fi
@@ -60,7 +60,7 @@ jobs:
         run: bash scripts/pages-language-index.sh --include-published
 
       - name: Mark six-month academic backfill complete
-        run: echo "completed $(date -u +'%Y-%m-%dT%H:%M:%SZ')" > docs/.horizon-academic-backfill-complete
+        run: echo "completed $(date -u +'%Y-%m-%dT%H:%M:%SZ')" > docs/horizon-academic-backfill-complete.txt
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
