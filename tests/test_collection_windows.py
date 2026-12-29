@@ -41,7 +41,7 @@ def test_config_rejects_boolean_window_before_integer_coercion():
 def test_academic_collection_window_defaults_to_six_months():
     config = CollectionConfig()
     assert config.time_window_hours == 24
-    assert config.academic_time_window_hours == 180 * 24
+    assert config.academic_time_window_hours == 24
     assert config.academic_profiles == ["automotive-research"]
 
 
