@@ -9,7 +9,6 @@ import httpx
 
 API = "https://open.feishu.cn/open-apis"
 TOKEN_URL = "https://accounts.feishu.cn/oauth/v3/token"
-REQUIRED_SCOPE = "im:chat"
 
 
 def main() -> None:
@@ -25,7 +24,6 @@ def main() -> None:
                 "grant_type": "client_credentials",
                 "client_id": app_id,
                 "client_secret": app_secret,
-                "scope": REQUIRED_SCOPE,
             },
         )
         token_data = token_response.json()
@@ -39,12 +37,6 @@ def main() -> None:
         effective_scope = str(token_data.get("scope", ""))
         print(f"Feishu credential App ID suffix: ...{app_id[-6:]}")
         print(f"Effective tenant_access_token scopes: {effective_scope or '(scope field absent)'}")
-        if REQUIRED_SCOPE not in effective_scope.split():
-            raise SystemExit(
-                f"Token was issued without required scope {REQUIRED_SCOPE}; "
-                "check app identity permission activation and test-tenant installation."
-            )
-
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         response = client.post(
             f"{API}/im/v1/chats",
