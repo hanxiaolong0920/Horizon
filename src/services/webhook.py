@@ -385,6 +385,7 @@ class WebhookNotifier:
         date: str,
         lang: str,
         summarizer: DailySummarizer,
+        run_diagnostics: str | None = None,
     ) -> List[dict[str, Any]]:
         """Build the variables for all webhook messages for one language."""
         if self.config.languages and lang not in self.config.languages:
@@ -406,6 +407,7 @@ class WebhookNotifier:
                 date=date,
                 lang=lang,
                 summarizer=summarizer,
+                run_diagnostics=run_diagnostics,
             )
             return [{**base_vars, **message}]
 
@@ -416,6 +418,7 @@ class WebhookNotifier:
                 date,
                 all_items_count,
                 language=lang,
+                run_diagnostics=run_diagnostics,
             )
             overview_message = {
                 **base_vars,
@@ -732,6 +735,7 @@ class WebhookNotifier:
         date: str,
         lang: str,
         summarizer: DailySummarizer,
+        run_diagnostics: str | None = None,
     ) -> list[WebhookDeliveryResult]:
         """Return one result per message in delivery order, or [] for a filtered language.
 
@@ -750,6 +754,7 @@ class WebhookNotifier:
             date=date,
             lang=lang,
             summarizer=summarizer,
+            run_diagnostics=run_diagnostics,
         )
         if not messages:
             self.console.print(
