@@ -793,15 +793,25 @@ class CollectionConfig(BaseModel):
     # Positivity is collection_hours(), applied once before a run. This field
     # stores the configured number and does not check it again.
     time_window_hours: int = 24
+    academic_time_window_hours: int = 4320
+    academic_profiles: List[str] = Field(default_factory=lambda: ["automotive-research"])
 
-    @field_validator("time_window_hours", mode="before")
+    @field_validator("time_window_hours", "academic_time_window_hours", mode="before")
     @classmethod
     def reject_boolean_time_window(cls, value: Any) -> Any:
         # Pydantic's lax int conversion accepts bool as 0/1, so reject it before
         # collection_hours() can only see the coerced integer.
         if isinstance(value, bool):
-            raise ValueError("time_window_hours must be an integer, not a boolean")
+            raise ValueError("collection time windows must be integers, not booleans")
         return value
+
+    @field_validator("academic_profiles")
+    @classmethod
+    def validate_academic_profiles(cls, value: List[str]) -> List[str]:
+        normalized = [profile.strip() for profile in value if profile.strip()]
+        if len(normalized) != len(value) or len(normalized) != len(set(normalized)):
+            raise ValueError("academic_profiles must contain unique, non-empty profile IDs")
+        return normalized
 
 
 class DigestConfig(BaseModel):
