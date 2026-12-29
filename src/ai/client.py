@@ -677,6 +677,7 @@ class ChainedAIClient(AIClient):
         # expected to recover during this process run. Skip it for subsequent
         # requests instead of paying the SDK/network retry cost for every item.
         self._disabled_provider_indices: set[int] = set()
+        self._rate_limit_failures: Dict[int, int] = {}
         # Allow tests to inject pre-built clients directly
         if clients is not None:
             for idx, client in enumerate(clients):
@@ -709,22 +710,48 @@ class ChainedAIClient(AIClient):
                     raise
                 last_error = exc
                 status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
-                if status in {401, 403, 429}:
+                if status in {401, 403}:
                     self._disabled_provider_indices.add(i)
-                    reason = (
-                        "rate limit/quota exhaustion" if status == 429
-                        else "authentication/authorization failure"
+                    logger.error(
+                        "Disabling provider %s for the rest of this run after HTTP %s authentication/authorization failure.",
+                        self.configs[i].provider.value, status,
                     )
-                    logger.warning(
-                        "Disabling provider %s for the rest of this run after HTTP %s (%s).",
-                        self.configs[i].provider.value, status, reason,
-                    )
+                elif status == 429:
+                    failures = self._rate_limit_failures.get(i, 0) + 1
+                    self._rate_limit_failures[i] = failures
+                    quota_exhausted = self._is_quota_exhausted(exc)
+                    if quota_exhausted or failures >= 3:
+                        self._disabled_provider_indices.add(i)
+                        logger.warning(
+                            "Disabling provider %s for the rest of this run after HTTP 429 (%s).",
+                            self.configs[i].provider.value,
+                            "quota exhausted" if quota_exhausted else "3 rate-limit failures",
+                        )
+                    else:
+                        logger.warning(
+                            "Provider %s returned HTTP 429 (%d/3); keeping it available for later items.",
+                            self.configs[i].provider.value, failures,
+                        )
                 if i < len(self.configs) - 1:
                     logger.warning(
                         "Provider %s failed (%s), falling back to %s...",
                         self.configs[i].provider.value, exc, self.configs[i + 1].provider.value,
                     )
         raise RuntimeError(f"All providers failed. Last error: {last_error}")
+
+    @staticmethod
+    def _is_quota_exhausted(exc: Exception) -> bool:
+        """Identify hard quota exhaustion separately from transient overload."""
+        message = str(exc).lower()
+        markers = (
+            "free_tier_requests",
+            "daily quota",
+            "per_day",
+            "quota exceeded",
+            "exceeded your current quota",
+            "quotaid",
+        )
+        return any(marker in message for marker in markers)
 
     @staticmethod
     def _should_fallback(exc: Exception) -> bool:
