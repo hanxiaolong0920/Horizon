@@ -1,0 +1,34 @@
+name: Feishu PDF delivery smoke test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send-test-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install project dependencies
+        run: uv sync
+
+      - name: Install PDF renderer
+        run: uv pip install "reportlab>=4.2.0"
+
+      - name: Send one synthetic PDF to Feishu
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_CHAT_ID: ${{ secrets.FEISHU_CHAT_ID }}
+        run: uv run python scripts/feishu_pdf_smoke_test.py
