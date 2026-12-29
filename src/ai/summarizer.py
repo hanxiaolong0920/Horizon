@@ -399,6 +399,34 @@ class DailySummarizer:
             lines.extend(["", primary_content])
         lines.extend(["", source_line])
 
+        if source_type == "scholarly":
+            status_labels = {
+                "preprint": ("预印本（未同行评审）", "Preprint (not peer reviewed)"),
+                "journal_record_unverified": ("期刊记录（同行评审状态未核实）", "Journal record (peer-review status unverified)"),
+                "conference_record_unverified": ("会议论文记录（同行评审状态未核实）", "Conference record (peer-review status unverified)"),
+                "repository_record_unverified": ("仓储记录（发表状态未核实）", "Repository record (publication status unverified)"),
+                "technical_report": ("技术报告", "Technical report"),
+                "unverified": ("发表状态未核实", "Publication status unverified"),
+            }
+            stage_labels = {
+                "theory": ("理论/方法研究", "Theory/method study"),
+                "offline_data": ("离线数据验证", "Offline-data validation"),
+                "simulation": ("仿真验证", "Simulation"),
+                "sil": ("软件在环（SIL）", "Software-in-the-loop (SIL)"),
+                "hil": ("硬件在环（HIL）", "Hardware-in-the-loop (HIL)"),
+                "bench": ("台架验证", "Bench testing"),
+                "prototype_vehicle": ("样车验证", "Prototype-vehicle testing"),
+                "production_vehicle": ("量产车验证", "Production-vehicle validation"),
+                "not_disclosed": ("验证阶段未披露", "Validation stage not disclosed"),
+            }
+            status = status_labels.get(meta.get("academic_status", "unverified"), status_labels["unverified"])
+            stage_key = analysis.validation_stage if analysis and analysis.validation_stage else "not_disclosed"
+            stage = stage_labels.get(stage_key, stage_labels["not_disclosed"])
+            if language.replace("_", "-").split("-")[0].lower() == "zh":
+                lines.extend(["", f"**学术状态**：{status[0]} · **工程验证**：{stage[0]}"])
+            else:
+                lines.extend(["", f"**Academic status**: {status[1]} · **Engineering validation**: {stage[1]}"])
+
         if artifact:
             for block in artifact.blocks:
                 if block.primary:
