@@ -48,6 +48,8 @@ class FeishuAppBotNotifier:
             if sent.is_error:
                 raise RuntimeError(f"Feishu send HTTP {sent.status_code}: code={result.get('code')} msg={result.get('msg', result.get('error'))}")
             if result.get('code')!=0: raise RuntimeError(f"Feishu send failed: code={result.get('code')} msg={result.get('msg')}")
+            data=result.get('data') or {}
+            logger.info('Feishu PDF message accepted: message_id=%s chat_id=%s receive_id=%s', data.get('message_id'), data.get('chat_id'), data.get('receive_id'))
     async def send_daily_pdfs(self,items:list[ContentItem],*,language:str)->FeishuFileDelivery:
         sent=failed=0
         for index,item in enumerate(items,start=1):
