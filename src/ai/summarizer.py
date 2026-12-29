@@ -203,6 +203,7 @@ class DailySummarizer:
         date: str,
         total_fetched: int,
         language: str = "en",
+        run_diagnostics: Optional[str] = None,
     ) -> str:
         """Generate daily summary in Markdown format.
 
