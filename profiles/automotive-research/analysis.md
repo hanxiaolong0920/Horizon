@@ -79,3 +79,5 @@ Separate:
 ## 5. Required output
 
 Return valid JSON according to the system output contract. The reason should briefly identify the strongest contribution and the main limitation. The summary should state the research problem, method and principal finding without overstating evidence. Use tags for the vehicle domain, algorithm and validation stage.
+
+For `validation_stage`, choose exactly one value from the output contract. Use `not_disclosed` unless the supplied title, abstract, or source explicitly demonstrates a validation stage. Do not infer HIL, bench, prototype-vehicle, or production-vehicle validation from author affiliations, venue, or generic claims such as “real-world relevance”. If multiple stages are explicitly reported, choose the most advanced stage actually completed in the described study, not a planned future stage.
