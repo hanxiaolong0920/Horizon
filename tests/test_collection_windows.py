@@ -32,8 +32,22 @@ def test_config_stores_a_nonpositive_window_without_checking():
 
 
 def test_config_rejects_boolean_window_before_integer_coercion():
-    with pytest.raises(ValidationError, match="time_window_hours must be an integer"):
+    with pytest.raises(ValidationError, match="collection time windows must be integers"):
         CollectionConfig.model_validate({"time_window_hours": True})
+    with pytest.raises(ValidationError, match="collection time windows must be integers"):
+        CollectionConfig.model_validate({"academic_time_window_hours": True})
+
+
+def test_academic_collection_window_defaults_to_six_months():
+    config = CollectionConfig()
+    assert config.time_window_hours == 24
+    assert config.academic_time_window_hours == 180 * 24
+    assert config.academic_profiles == ["automotive-research"]
+
+
+def test_academic_profile_configuration_is_validated():
+    with pytest.raises(ValidationError, match="unique, non-empty"):
+        CollectionConfig.model_validate({"academic_profiles": ["automotive-research", "automotive-research"]})
 
 
 @pytest.mark.parametrize(
