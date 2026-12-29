@@ -165,11 +165,31 @@ class HorizonOrchestrator:
         reanalysis_removed = max(0, topic_count - after_reanalysis)
         quota_removed = max(0, after_reanalysis - selected_count)
 
-        source_lines = [
-            f"- {outcome.source_name}: {len(outcome.items)}"
-            + (f"（异常：{outcome.status}）" if outcome.status in {"failure", "partial_failure"} else "")
-            for outcome in report.outcomes
-        ]
+        source_lines: list[str] = []
+        for outcome in report.outcomes:
+            status_note = (
+                f"（异常：{outcome.status}）"
+                if outcome.status in {"failure", "partial_failure"} else ""
+            )
+            source_lines.append(f"- {outcome.source_name}: {len(outcome.items)}{status_note}")
+            if outcome.source_name == "Scholarly APIs":
+                provider_items = Counter(
+                    str(item.metadata.get("provider", "unknown"))
+                    for item in outcome.items
+                )
+                provider_failures = Counter(
+                    label.split(":", 1)[0] for label in outcome.failures
+                )
+                for provider in sorted(set(provider_items) | set(provider_failures)):
+                    source_lines.append(
+                        f"  - {provider}: {provider_items.get(provider, 0)} records, "
+                        f"{provider_failures.get(provider, 0)} failed queries"
+                    )
+            elif outcome.failures:
+                for label, error in list(outcome.failures.items())[:3]:
+                    source_lines.append(f"  - {label}: {error[:180]}")
+                if len(outcome.failures) > 3:
+                    source_lines.append(f"  - ... and {len(outcome.failures) - 3} more source errors")
         profiles: dict[str, dict[str, float | int]] = {}
         for item in analyzed_items:
             processing = item.processing
