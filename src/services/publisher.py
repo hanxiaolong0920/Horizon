@@ -100,6 +100,7 @@ class DigestPublisher:
                     date=date,
                     lang=lang,
                     summarizer=self.summarizer,
+                    run_diagnostics=(run_diagnostics or {}).get(lang),
                 )
                 digest.deliveries["Webhook"] = DeliveryCount(sum(m.sent for m in messages), len(messages))
             if self.feishu_app:
