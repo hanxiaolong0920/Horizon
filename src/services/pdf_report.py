@@ -15,10 +15,16 @@ from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer,
 from ..models import ContentItem
 
 def _plain(value: str) -> str:
-    value = re.sub(r'\\[([^\\]]+)\\]\\((https?://[^)]+)\\)', r'\\1 (\\2)', value or '')
-    value = re.sub(r'\\*\\*(.*?)\\*\\*|\\*([^*]+)\\*|`([^`]+)`', lambda m: next(x for x in m.groups() if x is not None), value)
-    value = re.sub(r'^\\s{0,3}#{1,6}\\s*|^\\s*[-*+]\\s+', '', value, flags=re.M)
-    return re.sub(r'\\n{3,}', '\\n\\n', value).strip()
+    lines = []
+    for line in (value or '').splitlines():
+        line = line.strip()
+        while line.startswith('#'):
+            line = line[1:].lstrip()
+        if line.startswith(('- ', '* ', '+ ')):
+            line = '• ' + line[2:]
+        line = line.replace('**', '').replace('`', '').replace('*', '')
+        lines.append(line)
+    return '\n'.join(lines).strip()
 
 def _p(value: str, style):
     return Paragraph(escape(_plain(value)).replace('\\n','<br/>') or '—', style)
