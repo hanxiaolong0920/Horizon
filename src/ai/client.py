@@ -709,11 +709,15 @@ class ChainedAIClient(AIClient):
                     raise
                 last_error = exc
                 status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
-                if status in {401, 403}:
+                if status in {401, 403, 429}:
                     self._disabled_provider_indices.add(i)
-                    logger.error(
-                        "Disabling provider %s for the rest of this run after HTTP %s authentication/authorization failure.",
-                        self.configs[i].provider.value, status,
+                    reason = (
+                        "rate limit/quota exhaustion" if status == 429
+                        else "authentication/authorization failure"
+                    )
+                    logger.warning(
+                        "Disabling provider %s for the rest of this run after HTTP %s (%s).",
+                        self.configs[i].provider.value, status, reason,
                     )
                 if i < len(self.configs) - 1:
                     logger.warning(
