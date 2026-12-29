@@ -114,7 +114,7 @@ class DigestSelector:
             settings = self.config.processing.profile_settings.get(profile)
             threshold = settings.threshold if settings else None
         score = item.processing.analysis.score
-        return threshold is None or (score is not None and score >= threshold)
+        return score is not None and (threshold is None or score >= threshold)
 
     def _eligible_items(self, items: list[ContentItem], threshold: float | None) -> list[ContentItem]:
         return sorted(
