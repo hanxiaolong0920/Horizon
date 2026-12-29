@@ -103,6 +103,7 @@ class HorizonOrchestrator:
                 return
 
             analyzed_items = await self.analyze_items(merged_items)
+            self._print_score_distribution(analyzed_items)
             scored = sum(filtering.score_of(item) >= 0 for item in analyzed_items)
             summary.batch("Analysis", scored, len(merged_items))
 
@@ -129,6 +130,45 @@ class HorizonOrchestrator:
             raise
 
         summary.finish()
+
+    def _print_score_distribution(self, items: List[ContentItem]) -> None:
+        """Show per-profile score bands so recall losses are visible in run logs."""
+        grouped: dict[str, dict[str, float | int]] = {}
+        for item in items:
+            processing = item.processing
+            profile = (
+                processing.classification.profile
+                if processing and processing.classification
+                else "unclassified"
+            )
+            settings = self.config.processing.profile_settings.get(profile)
+            threshold = settings.threshold if settings else 0.0
+            stats = grouped.setdefault(profile, {
+                "threshold": threshold, "total": 0, "eligible": 0,
+                "near": 0, "below": 0, "missing": 0,
+            })
+            stats["total"] += 1
+            score = processing.analysis.score if processing and processing.analysis else None
+            if score is None:
+                stats["missing"] += 1
+            elif score >= threshold:
+                stats["eligible"] += 1
+            elif score >= max(0.0, threshold - 1.0):
+                stats["near"] += 1
+            else:
+                stats["below"] += 1
+
+        for profile, stats in sorted(grouped.items()):
+            self.console.print(
+                f"      {self.icons['detail']} {profile}: "
+                f"{stats['total']} analyzed; "
+                f"{stats['eligible']} eligible (≥{stats['threshold']:g}); "
+                f"{stats['near']} near-miss; {stats['below']} below; "
+                f"{stats['missing']} unscored",
+                markup=False,
+            )
+        if grouped:
+            self.console.print("")
 
     def _print_selection(self, items: List[ContentItem]) -> None:
         counts = Counter(f"{item.source_type.value}/{sub_source_label(item)}" for item in items)
