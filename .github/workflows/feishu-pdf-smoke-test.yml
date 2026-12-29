@@ -28,6 +28,7 @@ jobs:
 
       - name: Send one synthetic PDF to Feishu
         env:
+          FEISHU_PDF_ENABLED: "true"
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_CHAT_ID: ${{ secrets.FEISHU_CHAT_ID }}
