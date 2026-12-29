@@ -36,14 +36,21 @@ def main() -> None:
                 "Authorization": f"Bearer {token_data['tenant_access_token']}",
                 "Content-Type": "application/json; charset=utf-8",
             },
-            json={"name": f"Horizon PDF测试群 {timestamp}"},
+            json={
+                "name": f"Horizon PDF测试群 {timestamp}",
+                "chat_mode": "group",
+                "chat_type": "private",
+            },
         )
-        response.raise_for_status()
-        data = response.json()
-        if data.get("code") != 0 or not data.get("data", {}).get("chat_id"):
+        try:
+            data = response.json()
+        except ValueError:
+            data = {"code": "non_json_response", "msg": response.text[:500]}
+
+        if response.is_error or data.get("code") != 0 or not data.get("data", {}).get("chat_id"):
             raise SystemExit(
-                f"Feishu create-chat failed: code={data.get('code')} "
-                f"msg={data.get('msg')}"
+                f"Feishu create-chat failed: http_status={response.status_code} "
+                f"code={data.get('code')} msg={data.get('msg')}"
             )
 
         print("FEISHU_CHAT_ID=" + data["data"]["chat_id"])
