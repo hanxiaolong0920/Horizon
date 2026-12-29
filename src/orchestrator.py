@@ -223,6 +223,8 @@ class HorizonOrchestrator:
         ]
 
         success_rate = analyzed / len(analyzed_items) * 100 if analyzed_items else 0.0
+        threshold_pass_rate = threshold_count / analyzed * 100 if analyzed else 0.0
+        final_yield_rate = selected_count / merged * 100 if merged else 0.0
         near_total = sum(int(v["near"]) for v in profiles.values())
         scored_total = analyzed
         near_rate = near_total / scored_total * 100 if scored_total else 0.0
@@ -256,7 +258,7 @@ class HorizonOrchestrator:
 
         zh = [
             "## 本次运行数据与 AI 策略评估",
-            f"- 数据流：采集 {total} 条 → 跨源去重 {cross_duplicates} 条 → 剩余 {merged} 条 → AI 分析成功 {analyzed} / 失败 {failed} → 达到评分门槛 {threshold_count} 条 → 主题去重后 {topic_count} 条 → 最终入选 {selected_count} 条。",
+            f"- 数据流：采集 {total} 条 → 跨源去重 {cross_duplicates} 条 → 剩余 {merged} 条 → AI 分析成功 {analyzed} / 失败 {failed} → 达到评分门槛 {threshold_count} 条（成功分析中通过率 {threshold_pass_rate:.1f}%）→ 主题去重后 {topic_count} 条 → 最终入选 {selected_count} 条（占去重后总量 {final_yield_rate:.1f}%）。",
             f"- 筛选损耗：评分门槛未通过 {threshold_removed} 条；主题重复合并 {topic_removed} 条；补充上下文复分析后不再达标 {reanalysis_removed} 条；配额/数量上限筛除 {quota_removed} 条。",
             "- 来源采集量：",
             *source_lines,
@@ -268,7 +270,7 @@ class HorizonOrchestrator:
         ]
         en = [
             "## Run Metrics & AI Selection Strategy Audit",
-            f"- Funnel: {total} collected → {cross_duplicates} cross-source duplicates merged → {merged} unique → {analyzed} AI analyses succeeded / {failed} failed → {threshold_count} passed score thresholds → {topic_count} after topic deduplication → {selected_count} finally selected.",
+            f"- Funnel: {total} collected → {cross_duplicates} cross-source duplicates merged → {merged} unique → {analyzed} AI analyses succeeded / {failed} failed → {threshold_count} passed score thresholds ({threshold_pass_rate:.1f}% of successful analyses) → {topic_count} after topic deduplication → {selected_count} finally selected ({final_yield_rate:.1f}% of unique items).",
             f"- Selection losses: {threshold_removed} below score thresholds; {topic_removed} topic duplicates merged; {reanalysis_removed} no longer eligible after context re-analysis; {quota_removed} removed by quotas/caps.",
             "- Collection by source:",
             *source_lines,
