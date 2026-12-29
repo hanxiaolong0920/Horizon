@@ -9,6 +9,7 @@ import httpx
 
 API = "https://open.feishu.cn/open-apis"
 TOKEN_URL = "https://accounts.feishu.cn/oauth/v3/token"
+REQUESTED_SCOPE = "im:chat"
 
 
 def main() -> None:
@@ -24,19 +25,36 @@ def main() -> None:
                 "grant_type": "client_credentials",
                 "client_id": app_id,
                 "client_secret": app_secret,
+                "scope": REQUESTED_SCOPE,
             },
         )
-        token_data = token_response.json()
+        try:
+            token_data = token_response.json()
+        except ValueError:
+            raise SystemExit(
+                f"Feishu token request returned non-JSON response: "
+                f"http_status={token_response.status_code} body={token_response.text[:300]}"
+            )
+
         if token_response.is_error or token_data.get("code", 0) != 0 or not token_data.get("access_token"):
             raise SystemExit(
                 f"Feishu token request failed: http_status={token_response.status_code} "
                 f"code={token_data.get('code', token_data.get('error'))} "
-                f"msg={token_data.get('msg', token_data.get('error_description'))}"
+                f"msg={token_data.get('msg', token_data.get('error_description'))}. "
+                "If code=20068, Feishu does not recognize im:chat as an activated "
+                "application-identity scope for this app/tenant."
             )
 
         effective_scope = str(token_data.get("scope", ""))
         print(f"Feishu credential App ID suffix: ...{app_id[-6:]}")
+        print(f"Requested application scope: {REQUESTED_SCOPE}")
         print(f"Effective tenant_access_token scopes: {effective_scope or '(scope field absent)'}")
+        if REQUESTED_SCOPE not in effective_scope.split():
+            raise SystemExit(
+                "Token was issued but the requested im:chat scope is absent. "
+                "The Feishu permission configuration is not reflected in this token."
+            )
+
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         response = client.post(
             f"{API}/im/v1/chats",
