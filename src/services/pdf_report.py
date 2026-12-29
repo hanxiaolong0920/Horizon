@@ -57,5 +57,5 @@ def render_item_pdf(item: ContentItem, language: str='zh') -> bytes:
     return output.getvalue()
 
 def safe_pdf_filename(item: ContentItem,index: int)->str:
-    title=re.sub(r'[^\\w\\-]+','_',item.title,flags=re.UNICODE).strip('_')
+    title=re.sub(r'[^\w-]+','_',item.title,flags=re.UNICODE).strip('_')
     return f'Horizon_{index:02d}_{(title or "brief")[:48]}.pdf'
