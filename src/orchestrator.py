@@ -108,6 +108,9 @@ class HorizonOrchestrator:
             summary.batch("Analysis", scored, len(merged_items))
 
             selected = await self.select_digest_items(analyzed_items)
+            run_diagnostics = self._build_run_diagnostics(
+                report, merged_items, analyzed_items, selected
+            )
             summary.add("Selection", f"{len(selected.items):,} selected")
             self._print_selection(selected.items)
             enrichment = await self.enrich_items(selected.items)
@@ -122,6 +125,7 @@ class HorizonOrchestrator:
                 selected.items,
                 total_fetched=report.total_fetched,
                 date=datetime.now(timezone.utc).date().isoformat(),
+                run_diagnostics=run_diagnostics,
             )
             summary.publication(published)
         except Exception as exc:
@@ -130,6 +134,120 @@ class HorizonOrchestrator:
             raise
 
         summary.finish()
+
+
+    def _build_run_diagnostics(
+        self,
+        report: FetchReport,
+        merged_items: List[ContentItem],
+        analyzed_items: List[ContentItem],
+        selection: FilteringPipelineResult,
+    ) -> dict[str, str]:
+        """Build a transparent, deterministic audit of collection and selection."""
+        total = report.total_fetched
+        merged = len(merged_items)
+        analyzed = sum(
+            1 for item in analyzed_items
+            if item.processing and item.processing.analysis
+            and item.processing.analysis.score is not None
+        )
+        failed = max(0, len(analyzed_items) - analyzed)
+        threshold_count = selection.threshold_count
+        topic_count = selection.topic_dedup_count
+        after_reanalysis = (
+            selection.eligible_count
+            if selection.eligible_count is not None else topic_count
+        )
+        selected_count = len(selection.items)
+        cross_duplicates = max(0, total - merged)
+        threshold_removed = max(0, analyzed - threshold_count)
+        topic_removed = max(0, threshold_count - topic_count)
+        reanalysis_removed = max(0, topic_count - after_reanalysis)
+        quota_removed = max(0, after_reanalysis - selected_count)
+
+        source_lines = [
+            f"- {outcome.source_name}: {len(outcome.items)}"
+            + (f"（异常：{outcome.status}）" if outcome.status in {"failure", "partial_failure"} else "")
+            for outcome in report.outcomes
+        ]
+        profiles: dict[str, dict[str, float | int]] = {}
+        for item in analyzed_items:
+            processing = item.processing
+            profile = (
+                processing.classification.profile
+                if processing and processing.classification else "unclassified"
+            )
+            settings = self.config.processing.profile_settings.get(profile)
+            threshold = settings.threshold if settings else 0.0
+            stats = profiles.setdefault(profile, {
+                "threshold": threshold, "eligible": 0, "near": 0,
+                "below": 0, "unscored": 0,
+            })
+            score = processing.analysis.score if processing and processing.analysis else None
+            if score is None:
+                stats["unscored"] += 1
+            elif score >= threshold:
+                stats["eligible"] += 1
+            elif score >= max(0.0, threshold - 1.0):
+                stats["near"] += 1
+            else:
+                stats["below"] += 1
+
+        zh_profiles = [
+            f"- {name}（门槛 {v['threshold']:g} 分）：达标 {v['eligible']}，临界区 {v['near']}，低于门槛超过 1 分 {v['below']}，未评分 {v['unscored']}"
+            for name, v in sorted(profiles.items())
+        ]
+        en_profiles = [
+            f"- {name} (threshold {v['threshold']:g}): passed {v['eligible']}, near-miss {v['near']}, below by more than 1 point {v['below']}, unscored {v['unscored']}"
+            for name, v in sorted(profiles.items())
+        ]
+
+        success_rate = analyzed / len(analyzed_items) * 100 if analyzed_items else 0.0
+        near_total = sum(int(v["near"]) for v in profiles.values())
+        scored_total = analyzed
+        near_rate = near_total / scored_total * 100 if scored_total else 0.0
+        if failed:
+            zh_assessment = (
+                f"AI 分析成功率 {success_rate:.1f}%。存在 {failed} 条未完成分析；"
+                "这些内容不能视为低分淘汰，当前筛选结果存在分析覆盖偏差。应优先修复模型限流/回退，再评价阈值。"
+            )
+            en_assessment = (
+                f"AI analysis success rate: {success_rate:.1f}%. {failed} items were not analyzed; "
+                "they must not be treated as low-score rejections. Repair provider throttling/fallback before judging thresholds."
+            )
+        else:
+            zh_assessment = f"AI 分析成功率 {success_rate:.1f}%，本轮分析覆盖完整。"
+            en_assessment = f"AI analysis success rate: {success_rate:.1f}%; analysis coverage is complete."
+        if near_rate >= 20:
+            zh_assessment += f" 临界区内容占已评分内容 {near_rate:.1f}%，建议抽查这些条目的 AI 评分依据，确认门槛是否过严；本系统不会据此自动降低门槛。"
+            en_assessment += f" Near-miss items account for {near_rate:.1f}% of scored items; spot-check their rationales before changing thresholds. No automatic threshold reduction is applied."
+        else:
+            zh_assessment += " 临界区比例未显示明显的门槛过严信号；仍建议定期抽样复核 AI 评分理由。"
+            en_assessment += " The near-miss share does not indicate an obvious overly strict threshold; periodic rationale spot-checks are still recommended."
+
+        zh = [
+            "## 本次运行数据与 AI 策略评估",
+            f"- 数据流：采集 {total} 条 → 跨源去重 {cross_duplicates} 条 → 剩余 {merged} 条 → AI 分析成功 {analyzed} / 失败 {failed} → 达到评分门槛 {threshold_count} 条 → 主题去重后 {topic_count} 条 → 最终入选 {selected_count} 条。",
+            f"- 筛选损耗：评分门槛未通过 {threshold_removed} 条；主题重复合并 {topic_removed} 条；补充上下文复分析后不再达标 {reanalysis_removed} 条；配额/数量上限筛除 {quota_removed} 条。",
+            "- 来源采集量：",
+            *source_lines,
+            "- 各主题评分分布：",
+            *(zh_profiles or ["- 无可用评分数据"]),
+            f"- 策略合理性检查：{zh_assessment}",
+            "- 评估边界：以上为流程统计和规则诊断，不等同于 AI 评分准确率；需结合入选样本、临界样本和低分样本人工抽检。",
+        ]
+        en = [
+            "## Run Metrics & AI Selection Strategy Audit",
+            f"- Funnel: {total} collected → {cross_duplicates} cross-source duplicates merged → {merged} unique → {analyzed} AI analyses succeeded / {failed} failed → {threshold_count} passed score thresholds → {topic_count} after topic deduplication → {selected_count} finally selected.",
+            f"- Selection losses: {threshold_removed} below score thresholds; {topic_removed} topic duplicates merged; {reanalysis_removed} no longer eligible after context re-analysis; {quota_removed} removed by quotas/caps.",
+            "- Collection by source:",
+            *source_lines,
+            "- Score distribution by profile:",
+            *(en_profiles or ["- No score data available"]),
+            f"- Strategy check: {en_assessment}",
+            "- Scope: these are pipeline metrics and deterministic diagnostics, not a measurement of AI scoring accuracy. Human spot-checks should include selected, near-miss, and low-score items.",
+        ]
+        return {"zh": "\n".join(zh), "en": "\n".join(en)}
 
     def _print_score_distribution(self, items: List[ContentItem]) -> None:
         """Show per-profile score bands so recall losses are visible in run logs."""
