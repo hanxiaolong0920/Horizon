@@ -1,0 +1,112 @@
+name: AI 401 Fallback Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auth-fallback-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Simulate Gemini 401 and verify live backup plus provider circuit breaker
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          uv run python - <<'PY'
+          import asyncio
+          import json
+          import logging
+
+          from src.ai.client import AIClient, ChainedAIClient, _create_single_client
+          from src.storage.manager import StorageManager
+
+          logging.basicConfig(level=logging.INFO)
+          config = StorageManager(data_dir="data").load_config()
+          model_configs = config.ai.client_configs()
+
+          if len(model_configs) < 2:
+              raise SystemExit("401 fallback test requires at least two configured models.")
+
+          primary_config, backup_config = model_configs[0], model_configs[1]
+          if primary_config.provider.value != "gemini":
+              raise SystemExit(
+                  f"Expected Gemini as primary provider, got {primary_config.provider.value!r}."
+              )
+          if backup_config.provider.value != "openai":
+              raise SystemExit(
+                  f"Expected the OpenAI-compatible Zhipu client as backup, got {backup_config.provider.value!r}."
+              )
+
+          class SimulatedAuthenticationFailure(Exception):
+              status_code = 401
+
+              def __init__(self):
+                  super().__init__("Intentional test-only simulated Gemini HTTP 401")
+
+          class SimulatedGemini401(AIClient):
+              def __init__(self):
+                  self.calls = 0
+
+              async def complete(self, system, user, temperature=None, max_tokens=None):
+                  self.calls += 1
+                  print("Gemini authentication failure simulated (HTTP 401).")
+                  raise SimulatedAuthenticationFailure()
+
+          simulated_primary = SimulatedGemini401()
+          live_backup = _create_single_client(backup_config)
+          client = ChainedAIClient(
+              model_configs,
+              clients=[simulated_primary, live_backup],
+          )
+
+          async def run_test():
+              for request_number in (1, 2):
+                  response = await client.complete(
+                      system="Return only a JSON object with one key named status.",
+                      user='Return exactly {"status":"backup_ok"}.',
+                      temperature=0,
+                      max_tokens=128,
+                  )
+                  result = json.loads(response)
+                  if result.get("status") != "backup_ok":
+                      raise SystemExit(
+                          f"Request {request_number}: unexpected backup response: {result!r}"
+                      )
+                  print(f"Live backup provider succeeded for request {request_number}.")
+
+          asyncio.run(run_test())
+
+          if simulated_primary.calls != 1:
+              raise SystemExit(
+                  "401 circuit breaker failed: Gemini should be attempted exactly once, "
+                  f"but was attempted {simulated_primary.calls} times."
+              )
+
+          print("Verified: Gemini was skipped after its first HTTP 401.")
+          print(
+              f"Live backup provider: {backup_config.provider.value} / {backup_config.model}"
+          )
+          print("AI 401 fallback integration test passed.")
+          PY
