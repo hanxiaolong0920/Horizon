@@ -113,6 +113,18 @@ h1, h2, h3, h4, h5, h6 {
   padding-inline-start: 0.6em;
 }
 
+/* --- Academic evidence metadata --- */
+.academic-meta {
+  display: inline-block;
+  margin: 0.35em 0 0.1em;
+  padding: 0.25em 0.55em;
+  border: 1px solid var(--hz-border);
+  border-radius: 4px;
+  background: var(--hz-surface);
+  color: var(--hz-text-muted);
+  font-size: 0.84em;
+}
+
 /* --- Collapsible References --- */
 .main-content details {
   border: 1px solid var(--hz-border);
