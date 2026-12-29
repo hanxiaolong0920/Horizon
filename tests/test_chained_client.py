@@ -263,6 +263,22 @@ def test_rate_limited_provider_is_disabled_for_remaining_requests():
     assert len(backup.calls) == 2
 
 
+def test_transient_429_provider_is_disabled_only_after_repeated_failures():
+    """A transient overload gets another chance, then opens a circuit after three 429s."""
+    primary = _DummyClient(exc=_status_error(OpenAIStatusError, 429, "temporary overload"))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.GEMINI), _make_config(AIProvider.OPENAI)],
+        clients=[primary, backup],
+    )
+
+    for _ in range(4):
+        assert asyncio.run(chained.complete("sys", "item")) == "fallback ok"
+
+    assert len(primary.calls) == 3
+    assert len(backup.calls) == 4
+
+
 def test_all_providers_fail():
     """When all providers fail, raise RuntimeError."""
     cfg1 = _make_config(AIProvider.OPENAI)
