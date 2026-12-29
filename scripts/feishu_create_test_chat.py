@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 import httpx
 
 API = "https://open.feishu.cn/open-apis"
+TOKEN_URL = "https://accounts.feishu.cn/oauth/v3/token"
+REQUIRED_SCOPE = "im:chat"
 
 
 def main() -> None:
@@ -18,30 +20,36 @@ def main() -> None:
 
     with httpx.Client(timeout=30.0) as client:
         token_response = client.post(
-            f"{API}/auth/v3/tenant_access_token/internal",
-            json={"app_id": app_id, "app_secret": app_secret},
+            TOKEN_URL,
+            json={
+                "grant_type": "client_credentials",
+                "client_id": app_id,
+                "client_secret": app_secret,
+                "scope": REQUIRED_SCOPE,
+            },
         )
-        token_response.raise_for_status()
         token_data = token_response.json()
-        if token_data.get("code") != 0 or not token_data.get("tenant_access_token"):
+        if token_response.is_error or token_data.get("code", 0) != 0 or not token_data.get("access_token"):
             raise SystemExit(
-                f"Feishu token request failed: code={token_data.get('code')} "
-                f"msg={token_data.get('msg')}"
+                f"Feishu token request failed: http_status={token_response.status_code} "
+                f"code={token_data.get('code', token_data.get('error'))} "
+                f"msg={token_data.get('msg', token_data.get('error_description'))}"
             )
 
-        effective_scope = token_data.get("scope", "")
-        if isinstance(effective_scope, list):
-            scope_text = " ".join(str(x) for x in effective_scope)
-        else:
-            scope_text = str(effective_scope)
+        effective_scope = str(token_data.get("scope", ""))
         print(f"Feishu credential App ID suffix: ...{app_id[-6:]}")
-        print(f"Effective tenant_access_token scopes: {scope_text or '(scope field absent)'}")
+        print(f"Effective tenant_access_token scopes: {effective_scope or '(scope field absent)'}")
+        if REQUIRED_SCOPE not in effective_scope.split():
+            raise SystemExit(
+                f"Token was issued without required scope {REQUIRED_SCOPE}; "
+                "check app identity permission activation and test-tenant installation."
+            )
 
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         response = client.post(
             f"{API}/im/v1/chats",
             headers={
-                "Authorization": f"Bearer {token_data['tenant_access_token']}",
+                "Authorization": f"Bearer {token_data['access_token']}",
                 "Content-Type": "application/json; charset=utf-8",
             },
             json={
@@ -56,9 +64,10 @@ def main() -> None:
             data = {"code": "non_json_response", "msg": response.text[:500]}
 
         if response.is_error or data.get("code") != 0 or not data.get("data", {}).get("chat_id"):
+            request_id = response.headers.get("X-Request-Id", "unavailable")
             raise SystemExit(
                 f"Feishu create-chat failed: http_status={response.status_code} "
-                f"code={data.get('code')} msg={data.get('msg')}"
+                f"code={data.get('code')} msg={data.get('msg')} request_id={request_id}"
             )
 
         print("FEISHU_CHAT_ID=" + data["data"]["chat_id"])
