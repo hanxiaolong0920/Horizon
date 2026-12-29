@@ -887,3 +887,20 @@ def test_scholarly_digest_defaults_unknown_evidence_to_unverified_and_not_disclo
 
     assert "Publication status unverified" in result
     assert "Validation stage not disclosed" in result
+
+
+
+def test_generate_summary_includes_run_diagnostics():
+    item = _make_item(1)
+    diagnostics = "## Run Metrics & AI Selection Strategy Audit\n- 12 collected → 9 unique."
+    result = _run_async(
+        DailySummarizer().generate_summary(
+            [item],
+            date="2026-04-25",
+            total_fetched=12,
+            language="en",
+            run_diagnostics=diagnostics,
+        )
+    )
+    assert diagnostics in result
+    assert result.index(diagnostics) < result.index("## Tech News")
