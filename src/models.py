@@ -80,6 +80,28 @@ class ContentAnalysis(BaseModel):
     tags: List[str] = Field(default_factory=list)
     validation_stage: Optional[Literal["theory", "offline_data", "simulation", "sil", "hil", "bench", "prototype_vehicle", "production_vehicle", "not_disclosed"]] = None
 
+    @field_validator("validation_stage", mode="before")
+    @classmethod
+    def normalize_validation_stage(cls, value: Any) -> Any:
+        """Keep optional validation metadata from invalidating an otherwise useful analysis."""
+        if value is None:
+            return None
+        normalized = str(value).strip().lower().replace("-", "_").replace(" ", "_")
+        if normalized in {"", "null", "none", "unknown", "n_a", "na", "not_applicable"}:
+            return None
+        aliases = {
+            "not_disclosed": "not_disclosed",
+            "not_disclose": "not_disclosed",
+            "not_reported": "not_disclosed",
+            "undisclosed": "not_disclosed",
+        }
+        normalized = aliases.get(normalized, normalized)
+        allowed = {
+            "theory", "offline_data", "simulation", "sil", "hil", "bench",
+            "prototype_vehicle", "production_vehicle", "not_disclosed",
+        }
+        return normalized if normalized in allowed else None
+
 
 class ArtifactSource(BaseModel):
     """External source used while producing an artifact."""
