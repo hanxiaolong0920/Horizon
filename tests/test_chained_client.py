@@ -231,6 +231,23 @@ def test_no_fallback_on_request_errors(status, message):
     assert backup.calls == []
 
 
+def test_authentication_failure_disables_provider_for_remaining_requests():
+    """A provider with invalid credentials is skipped for the rest of the run."""
+    primary = _DummyClient(exc=_status_error(OpenAIStatusError, 401, "invalid API key"))
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.GEMINI), _make_config(AIProvider.OPENAI)],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second")) == "fallback ok"
+
+    # The failed primary is attempted once, not once per content item.
+    assert len(primary.calls) == 1
+    assert len(backup.calls) == 2
+
+
 def test_all_providers_fail():
     """When all providers fail, raise RuntimeError."""
     cfg1 = _make_config(AIProvider.OPENAI)
