@@ -10,6 +10,7 @@ from typing import Any
 
 import httpx
 
+from ..common.retry import retry_delay_within_budget
 from .base import BaseScraper, FetchResult
 from ..models import ContentItem, SourceType, ScholarlyConfig, ScholarlyQueryConfig
 
@@ -74,7 +75,7 @@ class ScholarlyScraper(BaseScraper):
                 self._fetch_query(query, since),
             )
             # Keep requests gentle, especially for public endpoints.
-            await asyncio.sleep(1.05 if query.provider == "semantic_scholar" else 0.2)
+            await asyncio.sleep(3.0 if query.provider == "semantic_scholar" else 0.2)
         return result
 
     async def _fetch_query(self, query: ScholarlyQueryConfig, since: datetime) -> list[ContentItem]:
@@ -130,18 +131,37 @@ class ScholarlyScraper(BaseScraper):
         api_key = os.environ.get(self.config.semantic_scholar_api_key_env, "").strip()
         if api_key:
             headers["x-api-key"] = api_key
-        response = await self.client.get(
-            "https://api.semanticscholar.org/graph/v1/paper/search",
-            params={
-                "query": query.query,
-                "limit": query.max_results,
-                "fields": "title,abstract,year,publicationDate,authors,venue,url,externalIds,publicationTypes,openAccessPdf",
-                "publicationDateOrYear": f"{since.date().isoformat()}:",
-            },
-            headers=headers,
-        )
-        response.raise_for_status()
-        return response.json().get("data", [])
+        url = "https://api.semanticscholar.org/graph/v1/paper/search"
+        params = {
+            "query": query.query,
+            "limit": query.max_results,
+            "fields": "title,abstract,year,publicationDate,authors,venue,url,externalIds,publicationTypes,openAccessPdf",
+            "publicationDateOrYear": f"{since.date().isoformat()}:",
+        }
+        # Semantic Scholar applies strict limits to its public API. Respect
+        # Retry-After and use a small bounded retry budget rather than
+        # immediately repeating requests and amplifying HTTP 429 responses.
+        for attempt in range(3):
+            response = await self.client.get(url, params=params, headers=headers)
+            if response.status_code != 429 or attempt == 2:
+                response.raise_for_status()
+                return response.json().get("data", [])
+            delay = retry_delay_within_budget(
+                response.headers.get("Retry-After"), budget=30
+            )
+            if delay is None:
+                logger.warning(
+                    "Semantic Scholar rate limited query; Retry-After exceeds "
+                    "30-second budget, skipping retry"
+                )
+                response.raise_for_status()
+            logger.warning(
+                "Semantic Scholar HTTP 429; retrying in %.1f seconds "
+                "(attempt %d/3)",
+                delay, attempt + 1,
+            )
+            await asyncio.sleep(delay)
+        return []
 
     def _normalize(
         self, query: ScholarlyQueryConfig, record: dict, since: datetime
