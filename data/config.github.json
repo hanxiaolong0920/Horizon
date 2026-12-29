@@ -445,6 +445,70 @@
           "max_results": 20,
           "category": "reinforcement learning vehicle dynamics",
           "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "active suspension vehicle body attitude control reinforcement learning data driven",
+          "enabled": true,
+          "max_results": 15,
+          "category": "active suspension and vehicle posture control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "hybrid engine start stop restart NVH vibration torque coordination motor generator control",
+          "enabled": true,
+          "max_results": 15,
+          "category": "hybrid restart quality and NVH",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "vehicle state estimation tire forces road friction wheel load learning based control",
+          "enabled": true,
+          "max_results": 15,
+          "category": "vehicle dynamics state and tire force estimation",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "openalex",
+          "query": "safe reinforcement learning sim to real vehicle dynamics chassis control hardware in loop",
+          "enabled": true,
+          "max_results": 15,
+          "category": "safe RL and sim-to-real vehicle control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "active suspension vehicle body attitude control reinforcement learning data driven",
+          "enabled": true,
+          "max_results": 15,
+          "category": "active suspension and vehicle posture control",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "hybrid engine start stop restart NVH vibration torque coordination motor generator control",
+          "enabled": true,
+          "max_results": 15,
+          "category": "hybrid restart quality and NVH",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "vehicle state estimation tire forces road friction wheel load learning based control",
+          "enabled": true,
+          "max_results": 15,
+          "category": "vehicle dynamics state and tire force estimation",
+          "profile": "automotive-research"
+        },
+        {
+          "provider": "crossref",
+          "query": "safe reinforcement learning sim to real vehicle dynamics chassis control hardware in loop",
+          "enabled": true,
+          "max_results": 15,
+          "category": "safe RL and sim-to-real vehicle control",
+          "profile": "automotive-research"
         }
       ],
       "semantic_scholar_api_key_env": "SEMANTIC_SCHOLAR_API_KEY",
