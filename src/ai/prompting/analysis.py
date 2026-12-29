@@ -26,7 +26,8 @@ Return valid JSON only:
   "score": <number from 0 to 10>,
   "reason": "<concise explanation>",
   "summary": "<one-sentence summary>",
-  "tags": ["<tag>", "..."]
+  "tags": ["<tag>", "..."],
+  "validation_stage": "theory | offline_data | simulation | sil | hil | bench | prototype_vehicle | production_vehicle | not_disclosed | null"
 }}"""
 
 
