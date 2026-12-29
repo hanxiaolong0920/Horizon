@@ -78,6 +78,7 @@ class ContentAnalysis(BaseModel):
     reason: str
     summary: str
     tags: List[str] = Field(default_factory=list)
+    validation_stage: Optional[Literal["theory", "offline_data", "simulation", "sil", "hil", "bench", "prototype_vehicle", "production_vehicle", "not_disclosed"]] = None
 
 
 class ArtifactSource(BaseModel):
