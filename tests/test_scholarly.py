@@ -42,3 +42,81 @@ def test_reconstruct_openalex_abstract():
         "vehicle": [0],
         "torque": [1],
     }) == "vehicle torque control"
+
+
+
+def test_semantic_scholar_retries_429_after_retry_after(monkeypatch):
+    import asyncio
+    import httpx
+    from unittest.mock import AsyncMock
+
+    from src.scrapers.scholarly import ScholarlyScraper
+
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        if len(requests) == 1:
+            return httpx.Response(429, headers={"Retry-After": "7"})
+        return httpx.Response(200, json={"data": [{"paperId": "p1"}]})
+
+    sleep = AsyncMock()
+    monkeypatch.setattr("src.scrapers.scholarly.asyncio.sleep", sleep)
+    config = ScholarlyConfig.model_validate({
+        "enabled": True,
+        "queries": [{
+            "provider": "semantic_scholar",
+            "query": "vehicle dynamics reinforcement learning",
+            "max_results": 5,
+        }],
+    })
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            scraper = ScholarlyScraper(config, client)
+            return await scraper._semantic_scholar(
+                config.queries[0], datetime(2026, 12, 1, tzinfo=timezone.utc)
+            )
+
+    records = asyncio.run(run())
+    assert len(records) == 1
+    assert len(requests) == 2
+    sleep.assert_awaited_once_with(7.0)
+
+
+def test_semantic_scholar_skips_retry_when_retry_after_exceeds_budget(monkeypatch):
+    import asyncio
+    import httpx
+    import pytest
+    from unittest.mock import AsyncMock
+
+    from src.scrapers.scholarly import ScholarlyScraper
+
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(429, headers={"Retry-After": "120"})
+
+    sleep = AsyncMock()
+    monkeypatch.setattr("src.scrapers.scholarly.asyncio.sleep", sleep)
+    config = ScholarlyConfig.model_validate({
+        "enabled": True,
+        "queries": [{
+            "provider": "semantic_scholar",
+            "query": "vehicle dynamics reinforcement learning",
+            "max_results": 5,
+        }],
+    })
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            scraper = ScholarlyScraper(config, client)
+            return await scraper._semantic_scholar(
+                config.queries[0], datetime(2026, 12, 1, tzinfo=timezone.utc)
+            )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        asyncio.run(run())
+    assert len(requests) == 1
+    sleep.assert_not_awaited()
