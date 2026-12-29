@@ -1,6 +1,6 @@
 """Feishu application-bot file delivery using tenant access tokens."""
 from __future__ import annotations
-import logging, os
+import json, logging, os
 from dataclasses import dataclass
 import httpx
 from ..models import ContentItem
@@ -37,8 +37,13 @@ class FeishuAppBotNotifier:
             upload=await client.post(f'{API}/im/v1/files',headers=headers,data={'file_type':'pdf','file_name':filename},files={'file':(filename,pdf,'application/pdf')})
             upload.raise_for_status(); uploaded=upload.json()
             if uploaded.get('code')!=0 or not uploaded.get('data',{}).get('file_key'): raise RuntimeError(f"Feishu upload failed: code={uploaded.get('code')} msg={uploaded.get('msg')}")
-            sent=await client.post(f'{API}/im/v1/messages',params={'receive_id_type':'chat_id'},headers={**headers,'Content-Type':'application/json; charset=utf-8'},json={'receive_id':self.chat_id,'msg_type':'file','content':{'file_key':uploaded['data']['file_key']}})
-            sent.raise_for_status(); result=sent.json()
+            sent=await client.post(f'{API}/im/v1/messages',params={'receive_id_type':'chat_id'},headers={**headers,'Content-Type':'application/json; charset=utf-8'},json={'receive_id':self.chat_id,'msg_type':'file','content':json.dumps({'file_key':uploaded['data']['file_key']},ensure_ascii=False)})
+            try:
+                result=sent.json()
+            except ValueError:
+                result={'msg':sent.text[:1000]}
+            if sent.is_error:
+                raise RuntimeError(f"Feishu send HTTP {sent.status_code}: code={result.get('code')} msg={result.get('msg', result.get('error'))}")
             if result.get('code')!=0: raise RuntimeError(f"Feishu send failed: code={result.get('code')} msg={result.get('msg')}")
     async def send_daily_pdfs(self,items:list[ContentItem],*,language:str)->FeishuFileDelivery:
         sent=failed=0
