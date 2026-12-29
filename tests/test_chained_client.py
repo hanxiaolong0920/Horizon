@@ -86,6 +86,41 @@ def test_explicit_models_preserve_order_and_isolate_settings(monkeypatch):
     assert attempts[1].base_url is None and attempts[1].extra_body is None
 
 
+def test_disabled_models_are_retained_in_config_but_excluded_from_runtime():
+    config = Config.model_validate({
+        "ai": {
+            "models": [
+                {"provider": "gemini", "model": "gemini-flash", "api_key_env": "GEMINI_KEY"},
+                {"provider": "openai", "model": "glm-flash", "api_key_env": "ZHIPU_KEY"},
+                {
+                    "provider": "deepseek", "model": "deepseek-chat",
+                    "api_key_env": "DEEPSEEK_KEY", "enabled": False,
+                },
+            ]
+        },
+        "sources": {},
+    })
+
+    assert len(config.ai.models) == 3
+    assert config.ai.models[2].enabled is False
+    assert [entry.provider for entry in config.ai.client_configs()] == [
+        AIProvider.GEMINI, AIProvider.OPENAI,
+    ]
+
+
+def test_model_list_rejects_all_models_disabled():
+    with pytest.raises(ValueError, match="At least one AI model must be enabled"):
+        Config.model_validate({
+            "ai": {
+                "models": [{
+                    "provider": "deepseek", "model": "deepseek-chat",
+                    "api_key_env": "DEEPSEEK_KEY", "enabled": False,
+                }]
+            },
+            "sources": {},
+        })
+
+
 def test_explicit_models_reject_empty_and_ambiguous_configs():
     entry = dict(provider="openai", model="custom", api_key_env="KEY")
     for ai in (
