@@ -16,6 +16,12 @@
             "type": "disabled"
           }
         }
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "base_url": "https://api.deepseek.com",
+        "api_key_env": "DEEPSEEK_API_KEY"
       }
     ],
     "temperature": 0.3,
@@ -525,7 +531,7 @@
   },
   "collection": {
     "time_window_hours": 24,
-    "academic_time_window_hours": 24,
+    "academic_time_window_hours": 4320,
     "academic_profiles": [
       "automotive-research"
     ]
