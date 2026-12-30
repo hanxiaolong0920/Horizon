@@ -678,6 +678,10 @@ class ChainedAIClient(AIClient):
         # requests instead of paying the SDK/network retry cost for every item.
         self._disabled_provider_indices: set[int] = set()
         self._rate_limit_failures: Dict[int, int] = {}
+        # Preserve the most recent provider error across calls. Once every
+        # provider is disabled, later calls must still report why the chain
+        # became unavailable instead of ending with "Last error: None".
+        self._last_provider_error: Optional[Exception] = None
         # Allow tests to inject pre-built clients directly
         if clients is not None:
             for idx, client in enumerate(clients):
@@ -695,7 +699,7 @@ class ChainedAIClient(AIClient):
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
     ) -> str:
-        last_error: Optional[Exception] = None
+        last_error: Optional[Exception] = self._last_provider_error
         for i in range(len(self.configs)):
             if i in self._disabled_provider_indices:
                 continue
@@ -709,6 +713,7 @@ class ChainedAIClient(AIClient):
                 if not self._should_fallback(exc):
                     raise
                 last_error = exc
+                self._last_provider_error = exc
                 status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
                 if status in {401, 403}:
                     self._disabled_provider_indices.add(i)
