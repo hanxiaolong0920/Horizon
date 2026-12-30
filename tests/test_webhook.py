@@ -37,6 +37,7 @@ from src.services.webhook import (
     redact_url,
 )
 from src.ai.summarizer import DailySummarizer
+from src.services.feishu import MAX_FEISHU_CARD_BYTES, _fit_card_to_size
 
 _TEST_URL_ENV = "TEST_WEBHOOK_URL"
 _TEST_URL = "https://example.com/webhook"
@@ -1858,3 +1859,45 @@ def test_feishu_collapsible_overview_includes_run_diagnostics(monkeypatch):
     overview = messages[0]["_request_body_override"]["card"]["body"]["elements"][0]["content"]
     assert diagnostics in overview
     monkeypatch.delenv(_TEST_URL_ENV, raising=False)
+
+
+
+class TestFeishuCardPayloadSize:
+    def test_large_card_is_trimmed_below_platform_limit(self):
+        card = {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True},
+            "header": {"title": {"tag": "plain_text", "content": "Daily"}},
+            "body": {"elements": [
+                {"tag": "markdown", "content": "# Daily overview"},
+                {"tag": "markdown", "content": "## Group A"},
+                *[
+                    {
+                        "tag": "collapsible_panel",
+                        "header": {"title": {"tag": "plain_text", "content": f"{i}. Item"}},
+                        "elements": [{"tag": "markdown", "content": "内容" * 500}],
+                    }
+                    for i in range(100)
+                ],
+            ]},
+        }
+
+        fitted = _fit_card_to_size(card)
+        payload = json.dumps(
+            {"msg_type": "interactive", "card": fitted}, ensure_ascii=False
+        ).encode("utf-8")
+
+        assert len(payload) <= MAX_FEISHU_CARD_BYTES
+        assert fitted["body"]["elements"][0]["content"].startswith("# Daily overview")
+        assert "lower-priority items were omitted" in fitted["body"]["elements"][0]["content"]
+        assert len(fitted["body"]["elements"]) < 102
+
+    def test_small_card_is_not_modified(self):
+        card = {
+            "body": {"elements": [{"tag": "markdown", "content": "short"}]},
+        }
+
+        fitted = _fit_card_to_size(card)
+
+        assert fitted is card
+        assert fitted["body"]["elements"] == [{"tag": "markdown", "content": "short"}]
