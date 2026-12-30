@@ -1,15 +1,8 @@
 name: Daily Horizon Summary
 
 on:
-  # Validate code changes by running the full pipeline after source updates.
-  push:
-    branches:
-      - main
-    paths:
-      - 'src/**'
-      - 'pyproject.toml'
-      - 'uv.lock'
-      - '.github/workflows/daily-summary.yml'
+  # Keep model-consuming daily runs on the schedule or explicit manual dispatch.
+  # Code changes are validated by the lightweight CI workflow instead.
   schedule:
 # GitHub scheduled workflows use UTC. 00:40 UTC is 08:40 Asia/Shanghai.
 # This workflow runs daily at 08:40 Beijing time.
