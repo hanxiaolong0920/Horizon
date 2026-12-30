@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - 'src/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - '.github/workflows/daily-summary.yml'
   schedule:
 # GitHub scheduled workflows use UTC. 00:40 UTC is 08:40 Asia/Shanghai.
