@@ -14,7 +14,7 @@ from google.genai.errors import ServerError as GeminiServerError
 from openai import APIConnectionError as OpenAIConnectionError
 from openai import APIStatusError as OpenAIStatusError
 
-from src.ai.client import ChainedAIClient, GeminiClient, _create_chained_client, _OpenAIChatClient, create_ai_client
+from src.ai.client import ChainedAIClient, GeminiClient, OpenAIClient, _create_chained_client, _OpenAIChatClient, create_ai_client
 from src.models import AIConfig, AIProvider, AI_PROVIDER_DEFAULTS, Config
 
 
@@ -316,6 +316,60 @@ def test_zhipu_1302_rate_limit_disables_provider_for_remaining_run():
     assert asyncio.run(chained.complete("sys", "second")) == "fallback ok"
     assert len(primary.calls) == 1
     assert len(backup.calls) == 2
+
+
+def test_zhipu_1305_overload_disables_provider_immediately():
+    """Zhipu 1305 is a provider overload; do not retry it on later batch items."""
+    error = _status_error(
+        OpenAIStatusError,
+        429,
+        "Error code: 429 - {'error': {'code': '1305', 'message': 'model overloaded'}}",
+    )
+    primary = _DummyClient(exc=error)
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.OPENAI), _make_config(AIProvider.GEMINI)],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second")) == "fallback ok"
+    assert len(primary.calls) == 1
+    assert len(backup.calls) == 2
+
+
+def test_all_providers_disabled_is_exposed_to_batch_processors():
+    primary = _DummyClient(exc=_status_error(
+        OpenAIStatusError, 429,
+        "Error code: 429 - {'error': {'code': '1305', 'message': 'overloaded'}}",
+    ))
+    backup = _DummyClient(exc=_status_error(
+        OpenAIStatusError, 503, "service unavailable",
+    ))
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.OPENAI), _make_config(AIProvider.GEMINI)],
+        clients=[primary, backup],
+    )
+
+    with pytest.raises(RuntimeError, match="All providers failed"):
+        asyncio.run(chained.complete("sys", "first"))
+    assert chained.all_providers_disabled is True
+
+    with pytest.raises(RuntimeError, match="All providers failed"):
+        asyncio.run(chained.complete("sys", "second"))
+    assert len(primary.calls) == len(backup.calls) == 1
+
+
+def test_zhipu_openai_compatible_endpoint_disables_sdk_retries(monkeypatch):
+    monkeypatch.setenv("ZHIPU_KEY", "test-key")
+    with patch("src.ai.client.AsyncOpenAI") as sdk:
+        OpenAIClient(AIConfig(
+            provider=AIProvider.OPENAI,
+            model="glm-4.7-flash",
+            api_key_env="ZHIPU_KEY",
+            base_url="https://open.bigmodel.cn/api/paas/v4",
+        ))
+    assert sdk.call_args.kwargs["max_retries"] == 0
 
 
 def test_transient_429_provider_is_disabled_only_after_repeated_failures():
