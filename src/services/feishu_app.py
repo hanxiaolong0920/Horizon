@@ -7,7 +7,8 @@ from ..models import ContentItem
 from .pdf_report import render_item_pdf, safe_pdf_filename
 logger=logging.getLogger(__name__)
 API='https://open.feishu.cn/open-apis'
-TOKEN_URL=f'{API}/auth/v3/tenant_access_token/internal'
+TOKEN_URL='https://accounts.feishu.cn/oauth/v3/token'
+REQUIRED_SCOPES='im:resource im:message:send_as_bot'
 @dataclass(frozen=True)
 class FeishuFileDelivery:
     sent:int
@@ -24,27 +25,13 @@ class FeishuAppBotNotifier:
         values=[os.getenv(k,'').strip() for k in ('FEISHU_APP_ID','FEISHU_APP_SECRET','FEISHU_CHAT_ID')]
         return cls(*values) if all(values) else None
     async def _token(self,client):
-        # Custom Feishu apps use tenant_access_token/internal with app_id/app_secret.
-        # The OAuth v3 endpoint expects a different grant flow and rejects these credentials.
-        response=await client.post(
-            TOKEN_URL,
-            headers={'Content-Type':'application/json; charset=utf-8'},
-            json={'app_id':self.app_id,'app_secret':self.app_secret},
-        )
-        try:
-            data=response.json()
-        except ValueError:
-            data={}
-        if response.is_error:
-            raise RuntimeError(
-                f"Feishu token HTTP {response.status_code}: "
-                f"code={data.get('code')} msg={data.get('msg', response.text[:500])}"
-            )
-        if data.get('code')!=0 or not data.get('tenant_access_token'):
-            raise RuntimeError(
-                f"Feishu token error: code={data.get('code')} msg={data.get('msg')}"
-            )
-        return data['tenant_access_token']
+        response=await client.post(TOKEN_URL,json={'grant_type':'client_credentials','client_id':self.app_id,'client_secret':self.app_secret,'scope':REQUIRED_SCOPES})
+        response.raise_for_status(); data=response.json()
+        if data.get('code',0)!=0 or not data.get('access_token'): raise RuntimeError(f"Feishu token error: code={data.get('code',data.get('error'))} msg={data.get('msg',data.get('error_description'))}")
+        effective=set(str(data.get('scope','')).split())
+        missing=set(REQUIRED_SCOPES.split())-effective
+        if missing: raise RuntimeError(f"Feishu token missing required application scopes: {', '.join(sorted(missing))}")
+        return data['access_token']
     async def send_item_pdf(self,item:ContentItem,*,language:str,index:int):
         pdf=render_item_pdf(item,language); filename=safe_pdf_filename(item,index)
         if len(pdf)>30*1024*1024: raise ValueError(f'PDF exceeds Feishu 30 MB limit: {filename}')
