@@ -298,6 +298,26 @@ def test_rate_limited_provider_is_disabled_for_remaining_requests():
     assert len(backup.calls) == 2
 
 
+def test_zhipu_1302_rate_limit_disables_provider_for_remaining_run():
+    """Zhipu 1302 is an account rate-limit response; do not retry it per item."""
+    error = _status_error(
+        OpenAIStatusError,
+        429,
+        "Error code: 429 - {'error': {'code': '1302', 'message': 'account rate limit'}}",
+    )
+    primary = _DummyClient(exc=error)
+    backup = _DummyClient(result="fallback ok")
+    chained = ChainedAIClient(
+        [_make_config(AIProvider.OPENAI), _make_config(AIProvider.GEMINI)],
+        clients=[primary, backup],
+    )
+
+    assert asyncio.run(chained.complete("sys", "first")) == "fallback ok"
+    assert asyncio.run(chained.complete("sys", "second")) == "fallback ok"
+    assert len(primary.calls) == 1
+    assert len(backup.calls) == 2
+
+
 def test_transient_429_provider_is_disabled_only_after_repeated_failures():
     """A transient overload gets another chance, then opens a circuit after three 429s."""
     primary = _DummyClient(exc=_status_error(OpenAIStatusError, 429, "temporary overload"))
