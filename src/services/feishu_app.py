@@ -26,7 +26,17 @@ class FeishuAppBotNotifier:
         return cls(*values) if all(values) else None
     async def _token(self,client):
         response=await client.post(TOKEN_URL,json={'grant_type':'client_credentials','client_id':self.app_id,'client_secret':self.app_secret,'scope':REQUIRED_SCOPES})
-        response.raise_for_status(); data=response.json()
+        try:
+            data=response.json()
+        except ValueError:
+            data={}
+        if not isinstance(data,dict):
+            data={}
+        # Log only the provider's error code/message; never log credentials or tokens.
+        if response.is_error:
+            code=data.get('code',data.get('error'))
+            message=data.get('msg',data.get('error_description'))
+            raise RuntimeError(f"Feishu token HTTP {response.status_code}: code={code} msg={message}")
         if data.get('code',0)!=0 or not data.get('access_token'): raise RuntimeError(f"Feishu token error: code={data.get('code',data.get('error'))} msg={data.get('msg',data.get('error_description'))}")
         effective=set(str(data.get('scope','')).split())
         missing=set(REQUIRED_SCOPES.split())-effective
