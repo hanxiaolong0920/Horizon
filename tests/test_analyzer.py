@@ -52,6 +52,16 @@ def _capture_analysis_prompt(item: ContentItem) -> str:
     return requests[0]["user"]
 
 
+def test_rate_limit_wrapped_by_provider_chain_is_not_retried():
+    from src.ai.analyzer import _is_rate_limit_error
+
+    wrapped = RuntimeError(
+        "All providers failed. Last error: Error code: 429 - "
+        "{'error': {'code': '1302', 'message': 'rate limit'}}"
+    )
+    assert _is_rate_limit_error(wrapped)
+
+
 def test_analyze_batch_does_not_sleep_by_default(monkeypatch):
     analyzer = ContentAnalyzer(SimpleNamespace(), PROFILES)
     items = [_make_item("rss:test:1"), _make_item("rss:test:2")]
