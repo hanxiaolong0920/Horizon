@@ -23,6 +23,23 @@ jobs:
       - name: Install project dependencies
         run: uv sync
 
+      - name: Diagnose runner network egress
+        shell: bash
+        run: |
+          set -u
+          echo "Runner OS: ${ImageOS:-unknown}"
+          echo "Runner image version: ${ImageVersion:-unknown}"
+          echo "Runner architecture: ${RUNNER_ARCH:-unknown}"
+          if EGRESS_IP="$(curl -fsS --max-time 10 https://api.ipify.org)"; then
+            echo "Runner public egress IP: ${EGRESS_IP}"
+            if ! curl -fsS --max-time 10 "https://ipapi.co/${EGRESS_IP}/json/" |
+              python -c 'import json,sys; d=json.load(sys.stdin); print("Egress geolocation: country=%s region=%s city=%s org=%s timezone=%s" % tuple(d.get(k, "unknown") for k in ("country_name","region","city","org","timezone")))' ; then
+              echo "Egress geolocation lookup unavailable; public IP was recorded."
+            fi
+          else
+            echo "Could not determine runner public egress IP."
+          fi
+
       - name: Install PDF renderer
         run: uv pip install "reportlab>=4.2.0"
 
