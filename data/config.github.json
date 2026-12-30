@@ -27,7 +27,7 @@
     ],
     "temperature": 0.3,
     "max_tokens": 12288,
-    "throttle_sec": 1,
+    "throttle_sec": 3,
     "languages": [
       "zh",
       "en"
