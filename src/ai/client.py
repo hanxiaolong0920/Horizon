@@ -389,9 +389,12 @@ class OpenAIClient(_OpenAIChatClient):
         base_url = self._resolve_base_url(config)
         if base_url:
             kwargs["base_url"] = base_url
-        # Batch runs should tolerate temporary provider-side 429/5xx responses.
-        # The SDK honors Retry-After and applies bounded exponential backoff.
-        kwargs["max_retries"] = 2
+        # Zhipu's OpenAI-compatible endpoint uses 1305 for temporary overload.
+        # Retrying that response inside the SDK delays the batch circuit breaker
+        # and consumes scarce free-tier requests without improving availability.
+        # Let ChainedAIClient handle it once and disable the provider for this run.
+        is_zhipu = bool(base_url and "open.bigmodel.cn" in base_url.lower())
+        kwargs["max_retries"] = 0 if is_zhipu else 2
         super().__init__(config, AsyncOpenAI(**kwargs))
 
     @classmethod
@@ -682,10 +685,17 @@ class ChainedAIClient(AIClient):
         # provider is disabled, later calls must still report why the chain
         # became unavailable instead of ending with "Last error: None".
         self._last_provider_error: Optional[Exception] = None
+        # Allow batch processors to stop scheduling work once every configured
+        # provider has opened its circuit breaker.
         # Allow tests to inject pre-built clients directly
         if clients is not None:
             for idx, client in enumerate(clients):
                 self._client_cache[idx] = client
+
+    @property
+    def all_providers_disabled(self) -> bool:
+        """Whether every configured provider has been disabled for this run."""
+        return bool(self.configs) and len(self._disabled_provider_indices) >= len(self.configs)
 
     def _get_client(self, index: int) -> AIClient:
         if index not in self._client_cache:
@@ -725,12 +735,17 @@ class ChainedAIClient(AIClient):
                     failures = self._rate_limit_failures.get(i, 0) + 1
                     self._rate_limit_failures[i] = failures
                     quota_exhausted = self._is_quota_exhausted(exc)
-                    if quota_exhausted or failures >= 3:
+                    zhipu_overloaded = self._is_zhipu_overloaded(exc)
+                    if quota_exhausted or zhipu_overloaded or failures >= 3:
                         self._disabled_provider_indices.add(i)
+                        reason = (
+                            "quota exhausted" if quota_exhausted
+                            else "Zhipu 1305 overload" if zhipu_overloaded
+                            else "3 rate-limit failures"
+                        )
                         logger.warning(
                             "Disabling provider %s for the rest of this run after HTTP 429 (%s).",
-                            self.configs[i].provider.value,
-                            "quota exhausted" if quota_exhausted else "3 rate-limit failures",
+                            self.configs[i].provider.value, reason,
                         )
                     else:
                         logger.warning(
@@ -743,6 +758,16 @@ class ChainedAIClient(AIClient):
                         self.configs[i].provider.value, exc, self.configs[i + 1].provider.value,
                     )
         raise RuntimeError(f"All providers failed. Last error: {last_error}")
+
+    @staticmethod
+    def _is_zhipu_overloaded(exc: Exception) -> bool:
+        """Identify Zhipu 1305, a provider-overload response, for fast circuit breaking."""
+        message = str(exc).lower()
+        return (
+            "code': '1305'" in message
+            or 'code": "1305"' in message
+            or "error code: 1305" in message
+        )
 
     @staticmethod
     def _is_quota_exhausted(exc: Exception) -> bool:
