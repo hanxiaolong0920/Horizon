@@ -121,6 +121,26 @@ def test_analyze_batch_sleeps_between_items_when_throttle_configured(monkeypatch
     assert sleep_calls == [1.5, 1.5]
 
 
+def test_analyze_batch_skips_remaining_items_without_throttle_after_provider_exhaustion(monkeypatch):
+    client = SimpleNamespace(all_providers_disabled=True)
+    analyzer = ContentAnalyzer(client, PROFILES, throttle_sec=3)
+    items = [_make_item(f"rss:test:exhausted:{i}") for i in range(4)]
+    sleep_calls = []
+    analyze_item = AsyncMock()
+
+    async def fake_sleep(seconds):
+        sleep_calls.append(seconds)
+
+    monkeypatch.setattr(analyzer, "_analyze_item", analyze_item)
+    monkeypatch.setattr(analyzer_module.asyncio, "sleep", fake_sleep)
+
+    result = asyncio.run(analyzer.analyze_batch(items))
+
+    assert [item.id for item in result] == [item.id for item in items]
+    analyze_item.assert_not_awaited()
+    assert sleep_calls == []
+
+
 def test_analyze_batch_concurrent_processing(monkeypatch):
     """Verify that higher concurrency allows overlapping item processing."""
     analyzer = ContentAnalyzer(SimpleNamespace(), PROFILES, concurrency=3)
