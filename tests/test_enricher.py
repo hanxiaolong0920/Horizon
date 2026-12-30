@@ -553,3 +553,17 @@ def test_history_search_reuses_one_call_for_both_languages(tmp_path, monkeypatch
         assert artifact.sources[0].url == "https://example.com/preview"
         assert artifact.sources[0].title.startswith("2026-04-01")
         assert artifact.blocks[-1].source_refs == ["tool-1-1"]
+
+
+def test_enrichment_skips_batch_when_all_ai_providers_are_disabled():
+    client = SimpleNamespace(all_providers_disabled=True, complete=AsyncMock())
+    items = [make_item(), make_item()]
+    items[1].id = "rss:test:item-2"
+    enricher = ContentEnricher(client, PROFILES, ["en"], tools=FakeTools())
+
+    result = asyncio.run(enricher.enrich_batch(items))
+
+    assert result.succeeded_count == 0
+    assert result.failed_count == 2
+    assert all("provider chain exhausted" in reason for reason in result.failures.values())
+    client.complete.assert_not_awaited()
