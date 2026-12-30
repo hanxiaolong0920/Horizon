@@ -1,6 +1,10 @@
 """Feishu/Lark collapsible daily summary cards."""
 
+import json
+import logging
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from ..ai.localization import get_labels
 from ..ai.markdown_utils import clean_app_summary_markdown
@@ -75,7 +79,7 @@ def _fit_card_to_size(card: dict[str, Any], max_bytes: int = MAX_FEISHU_CARD_BYT
 
     def payload_size() -> int:
         request = {"msg_type": "interactive", "card": card}
-        return len(__import__("json").dumps(request, ensure_ascii=False).encode("utf-8"))
+        return len(json.dumps(request, ensure_ascii=False).encode("utf-8"))
 
     while payload_size() > max_bytes:
         panel_index = next(
@@ -104,7 +108,7 @@ def _fit_card_to_size(card: dict[str, Any], max_bytes: int = MAX_FEISHU_CARD_BYT
             f"> Note: {removed} lower-priority items were omitted from this Feishu message "
             "to fit the platform size limit. The full report remains available on the website/PDF."
         )
-        elements[0]["content"] += "\\n\\n" + note["content"]
+        elements[0]["content"] += "\n\n" + note["content"]
         # Recheck after adding the notice; remove more panels if necessary.
         while payload_size() > max_bytes:
             panel_index = next(
@@ -114,7 +118,7 @@ def _fit_card_to_size(card: dict[str, Any], max_bytes: int = MAX_FEISHU_CARD_BYT
             )
             if panel_index is None:
                 elements[0]["content"] = elements[0]["content"].replace(
-                    "\\n\\n" + note["content"], ""
+                    "\n\n" + note["content"], ""
                 )
                 break
             elements.pop(panel_index)
@@ -123,8 +127,7 @@ def _fit_card_to_size(card: dict[str, Any], max_bytes: int = MAX_FEISHU_CARD_BYT
             f"Feishu card trimmed by {removed} items to {payload_size()} bytes "
             f"(limit {max_bytes})."
         )
-        import logging
-        logging.getLogger(__name__).warning(logger_message)
+        logger.warning(logger_message)
 
     return card
 
