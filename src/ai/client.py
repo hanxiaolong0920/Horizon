@@ -755,6 +755,10 @@ class ChainedAIClient(AIClient):
             "quota exceeded",
             "exceeded your current quota",
             "quotaid",
+            # Zhipu error 1302 explicitly means the account request-rate limit
+            # was reached. Repeated calls during the same batch will not help.
+            "code': '1302'",
+            'code": "1302"',
         )
         return any(marker in message for marker in markers)
 
