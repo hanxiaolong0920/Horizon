@@ -344,7 +344,7 @@ def test_all_providers_disabled_is_exposed_to_batch_processors():
         "Error code: 429 - {'error': {'code': '1305', 'message': 'overloaded'}}",
     ))
     backup = _DummyClient(exc=_status_error(
-        OpenAIStatusError, 503, "service unavailable",
+        OpenAIStatusError, 429, "daily quota exceeded",
     ))
     chained = ChainedAIClient(
         [_make_config(AIProvider.OPENAI), _make_config(AIProvider.GEMINI)],
