@@ -123,7 +123,10 @@ class ContentEnricher:
         retry=(
             retry_if_exception_type(Exception)
             & retry_if_not_exception_type(AIProviderUnavailableError)
-            & retry_if_exception(lambda exc: getattr(exc, "status_code", None) != 429)
+            & retry_if_exception(
+                lambda exc: getattr(exc, "status_code", None) != 429
+                and "429" not in str(exc).lower()
+            )
         ),
         stop=stop_after_attempt(3), wait=wait_exponential(min=2, max=10), reraise=True,
     )
