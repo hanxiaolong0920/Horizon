@@ -80,6 +80,20 @@ class DigestPublisher:
         published = []
         for lang in self.languages:
             localized = localized_items(items, lang)
+            # If enrichment is unavailable, retain the selected items' first-pass
+            # analysis in the primary language instead of publishing an empty digest.
+            # The PDF renderer can also produce a useful analysis-only brief.
+            if not localized and self.languages and lang == self.languages[0]:
+                localized = [
+                    item for item in items
+                    if item.processing and item.processing.analysis
+                ]
+                if localized:
+                    self.console.print(
+                        f"   Using first-pass AI analysis for {len(localized)} "
+                        f"{lang.upper()} items because localized enrichment is unavailable.",
+                        style="yellow", markup=False,
+                    )
             summary = await self.summarizer.generate_summary(localized, date, total_fetched, language=lang, run_diagnostics=(run_diagnostics or {}).get(lang))
             path = self.storage.save_daily_summary(date, summary, language=lang)
             self.console.print(f"{self.icons['save']} Saved {lang.upper()} summary to: {path}\n", markup=False)
@@ -111,6 +125,12 @@ class DigestPublisher:
                 except Exception as exc:
                     logger.exception("Feishu PDF delivery batch failed for %s: %s", lang, exc)
                     digest.deliveries["Feishu PDF"] = DeliveryCount(0, len(localized))
+            else:
+                logger.info(
+                    "Feishu PDF delivery skipped for %s: app-bot credentials or "
+                    "FEISHU_PDF_ENABLED are not configured.",
+                    lang.upper(),
+                )
             if self.wechat:
                 result = await self.wechat.send_daily_summary(summary, lang)
                 digest.deliveries["WeChat"] = DeliveryCount(int(result.sent), 0 if result.language_filtered else 1)
