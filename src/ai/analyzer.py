@@ -72,9 +72,21 @@ class ContentAnalyzer:
 
     async def analyze_batch(self, items: List[ContentItem]) -> List[ContentItem]:
         semaphore = asyncio.Semaphore(self.concurrency)
+        exhaustion_logged = False
 
         async def _process(item: ContentItem, index: int, progress_task) -> ContentItem:
+            nonlocal exhaustion_logged
             async with semaphore:
+                if getattr(self.client, "all_providers_disabled", False):
+                    if not exhaustion_logged:
+                        logger.warning(
+                            "Skipping remaining AI analysis because all configured providers "
+                            "are unavailable for this run."
+                        )
+                        exhaustion_logged = True
+                    progress.advance(progress_task)
+                    return item
+
                 try:
                     await self._analyze_item(item)
                 except AIProviderUnavailableError:
@@ -87,7 +99,13 @@ class ContentAnalyzer:
                             reason="Analysis failed",
                             summary=item.title,
                         )
-                if self.throttle_sec > 0 and index < len(items) - 1:
+                # Do not spend the normal inter-item throttle delay after the
+                # provider chain has opened every circuit breaker.
+                if (
+                    self.throttle_sec > 0
+                    and index < len(items) - 1
+                    and not getattr(self.client, "all_providers_disabled", False)
+                ):
                     await asyncio.sleep(self.throttle_sec)
             progress.advance(progress_task)
             return item
