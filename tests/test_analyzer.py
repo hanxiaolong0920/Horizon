@@ -52,7 +52,7 @@ def _capture_analysis_prompt(item: ContentItem) -> str:
     return requests[0]["user"]
 
 
-def test_analyzer_does_not_retry_provider_chain_rate_limit(monkeypatch):
+def test_analyzer_does_not_retry_provider_chain_rate_limit():
     calls = 0
 
     async def complete(**kwargs):
@@ -71,6 +71,9 @@ def test_analyzer_does_not_retry_provider_chain_rate_limit(monkeypatch):
 
     assert calls == 1
 
+
+def test_rate_limit_wrapped_by_provider_chain_is_detected():
+    from src.ai.analyzer import _is_rate_limit_error
 
     wrapped = RuntimeError(
         "All providers failed. Last error: Error code: 429 - "
