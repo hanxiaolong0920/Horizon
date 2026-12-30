@@ -10,6 +10,29 @@ from tenacity import retry, retry_if_exception, retry_if_exception_type, retry_i
 
 logger = logging.getLogger(__name__)
 
+
+def _is_rate_limit_error(exc: BaseException) -> bool:
+    """Detect rate limits even when a provider-chain RuntimeError wraps the cause."""
+    pending = [exc]
+    seen = set()
+    while pending:
+        current = pending.pop()
+        if id(current) in seen:
+            continue
+        seen.add(id(current))
+        status = getattr(current, "status_code", None) or getattr(current, "code", None)
+        message = str(current).lower()
+        if status == 429 or any(marker in message for marker in (
+            "http 429", "error code: 429", "rate limit", "rate-limit",
+            "too many requests", "code': '1302'", 'code": "1302"',
+        )):
+            return True
+        if current.__cause__ is not None:
+            pending.append(current.__cause__)
+        if current.__context__ is not None:
+            pending.append(current.__context__)
+    return False
+
 from .client import AIClient
 from .classifier import ContentClassifier
 from .prompting.analysis import analysis_system_prompt, analysis_user_prompt
@@ -89,7 +112,7 @@ class ContentAnalyzer:
         retry=(
             retry_if_exception_type(Exception)
             & retry_if_not_exception_type(AIProviderUnavailableError)
-            & retry_if_exception(lambda exc: getattr(exc, "status_code", None) != 429)
+            & retry_if_exception(lambda exc: not _is_rate_limit_error(exc))
         ),
         stop=stop_after_attempt(3),
         wait=wait_exponential(min=2, max=10),
