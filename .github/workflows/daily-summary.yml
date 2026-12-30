@@ -1,6 +1,13 @@
 name: Daily Horizon Summary
 
 on:
+  # Validate code changes by running the full pipeline after source updates.
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - '.github/workflows/daily-summary.yml'
   schedule:
 # GitHub scheduled workflows use UTC. 00:40 UTC is 08:40 Asia/Shanghai.
 # This workflow runs daily at 08:40 Beijing time.
