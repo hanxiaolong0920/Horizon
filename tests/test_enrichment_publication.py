@@ -205,26 +205,22 @@ def test_brackets_in_failed_enrichment_ids_are_printed_as_text(pipeline, monkeyp
     assert failed_id in "".join(orchestrator.console.file.getvalue().split())
 
 
-def test_all_enrichment_failures_abort_publication(pipeline, tmp_path, monkeypatch):
+def test_all_enrichment_failures_still_publish_digest_without_context(pipeline, monkeypatch):
     orchestrator, items = pipeline
     monkeypatch.setattr(orchestrator, "enrich_items", AsyncMock(return_value=EnrichmentBatchResult(
         failures={item.id: "Invalid enrichment tool plan" for item in items},
     )))
 
-    with pytest.raises(RuntimeError, match="Enrichment failed for all 2 selected items"):
-        asyncio.run(orchestrator.run())
+    asyncio.run(orchestrator.run())
 
     output = " ".join(orchestrator.console.file.getvalue().split())
-    assert "Horizon failed" in output
+    assert "Background enrichment unavailable" in output
     assert "Enrichment 0 succeeded, 2 failed" in output
-    assert "Publication" not in output
-    assert not list(orchestrator.storage.summaries_dir.glob("*.md"))
-    assert not (tmp_path / "docs" / "_posts").exists()
+    assert "Publication" in output
+    assert len(list(orchestrator.storage.summaries_dir.glob("*.md"))) == 1
     for notifier in (orchestrator.publisher.webhook, orchestrator.publisher.wechat):
-        notifier.send_daily_summary.assert_not_awaited()
-        notifier.send_failure.assert_awaited_once()
-
-
+        notifier.send_daily_summary.assert_awaited_once()
+        notifier.send_failure.assert_not_awaited()
 def test_empty_selection_still_publishes_empty_digest(pipeline, monkeypatch):
     orchestrator, items = pipeline
     items[0].processing.analysis.score = 0
