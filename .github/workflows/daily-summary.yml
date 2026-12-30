@@ -49,6 +49,9 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Install PDF rendering dependency
+        run: uv pip install --python .venv/bin/python "reportlab>=4.2.0"
+
       - name: Prepare GitHub Actions config
         run: cp data/config.github.json data/config.json
 
