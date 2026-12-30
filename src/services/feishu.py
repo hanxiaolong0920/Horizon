@@ -64,6 +64,71 @@ def _overview(
     return overview + ("\n\n" + run_diagnostics if run_diagnostics else "")
 
 
+# Keep a safety margin below Feishu's 30 KB card payload limit.
+MAX_FEISHU_CARD_BYTES = 27 * 1024
+
+
+def _fit_card_to_size(card: dict[str, Any], max_bytes: int = MAX_FEISHU_CARD_BYTES) -> dict[str, Any]:
+    """Drop lowest-priority trailing panels until the serialized request fits."""
+    elements = card["body"]["elements"]
+    removed = 0
+
+    def payload_size() -> int:
+        request = {"msg_type": "interactive", "card": card}
+        return len(__import__("json").dumps(request, ensure_ascii=False).encode("utf-8"))
+
+    while payload_size() > max_bytes:
+        panel_index = next(
+            (i for i in range(len(elements) - 1, 0, -1)
+             if elements[i].get("tag") == "collapsible_panel"),
+            None,
+        )
+        if panel_index is None:
+            raise ValueError(
+                f"Feishu card overview alone exceeds the {max_bytes}-byte safety limit"
+            )
+        elements.pop(panel_index)
+        removed += 1
+
+        # Remove a group heading if its last panel was just removed.
+        if panel_index > 0 and elements[panel_index - 1].get("tag") == "markdown":
+            heading = elements[panel_index - 1].get("content", "")
+            if heading.startswith("## ") and not any(
+                element.get("tag") == "collapsible_panel"
+                for element in elements[panel_index:]
+            ):
+                elements.pop(panel_index - 1)
+
+    if removed:
+        note = _markdown(
+            f"> Note: {removed} lower-priority items were omitted from this Feishu message "
+            "to fit the platform size limit. The full report remains available on the website/PDF."
+        )
+        elements[0]["content"] += "\\n\\n" + note["content"]
+        # Recheck after adding the notice; remove more panels if necessary.
+        while payload_size() > max_bytes:
+            panel_index = next(
+                (i for i in range(len(elements) - 1, 0, -1)
+                 if elements[i].get("tag") == "collapsible_panel"),
+                None,
+            )
+            if panel_index is None:
+                elements[0]["content"] = elements[0]["content"].replace(
+                    "\\n\\n" + note["content"], ""
+                )
+                break
+            elements.pop(panel_index)
+            removed += 1
+        logger_message = (
+            f"Feishu card trimmed by {removed} items to {payload_size()} bytes "
+            f"(limit {max_bytes})."
+        )
+        import logging
+        logging.getLogger(__name__).warning(logger_message)
+
+    return card
+
+
 def build_collapsible_message(
     important_items: list[ContentItem],
     all_items_count: int,
@@ -101,6 +166,7 @@ def build_collapsible_message(
         "header": {"title": _text(title), "template": "blue"},
         "body": {"elements": elements},
     }
+    card = _fit_card_to_size(card)
     return {
         "message_title": title,
         "message_kind": "collapsible",
