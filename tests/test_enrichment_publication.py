@@ -250,6 +250,25 @@ def test_pages_write_failure_does_not_block_local_archive_or_delivery(pipeline, 
     publisher.wechat.send_daily_summary.assert_awaited_once_with(summary, "zh")
 
 
+def test_analysis_only_fallback_is_published_and_sent_as_pdf(pipeline):
+    orchestrator, items = pipeline
+    pdf_notifier = AsyncMock()
+    pdf_notifier.send_daily_pdfs.return_value = SimpleNamespace(sent=len(items), failed=0)
+    orchestrator.publisher.feishu_app = pdf_notifier
+
+    asyncio.run(orchestrator.publisher.publish(
+        items, total_fetched=10, date="2026-04-02"
+    ))
+
+    pdf_notifier.send_daily_pdfs.assert_awaited_once_with(items, language="zh")
+    webhook_args = orchestrator.publisher.webhook.send_daily_summary.await_args.kwargs
+    assert webhook_args["important_items"] == items
+    summary_path, = orchestrator.storage.summaries_dir.glob("*.md")
+    summary = summary_path.read_text(encoding="utf-8")
+    assert "English analysis fallback" in summary
+    assert "Using first-pass AI analysis" in orchestrator.console.file.getvalue()
+
+
 def test_publisher_delivers_only_the_artifacts_for_each_language(pipeline):
     orchestrator, items = pipeline
     publisher = orchestrator.publisher
