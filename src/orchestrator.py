@@ -116,9 +116,14 @@ class HorizonOrchestrator:
             enrichment = await self.enrich_items(selected.items)
             summary.batch("Enrichment", enrichment.succeeded_count, len(selected.items))
             if enrichment.status == "failure":
-                raise RuntimeError(
-                    f"Enrichment failed for all {len(selected.items)} selected items: "
-                    + ", ".join(enrichment.failed_ids)
+                # Background enrichment is an optional second AI pass. Keep the
+                # already selected and analyzed items publishable when the free
+                # model quota is exhausted; missing enrichment is preferable to
+                # losing the entire digest.
+                self.console.print(
+                    "   Background enrichment unavailable; publishing the "
+                    "selected items without added context.",
+                    style="yellow", markup=False,
                 )
 
             published = await self.publisher.publish(
