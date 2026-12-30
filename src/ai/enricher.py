@@ -165,7 +165,7 @@ class ContentEnricher:
         raise ValueError(error_message) from validation_error
 
     async def enrich_batch(self, items: list[ContentItem]) -> EnrichmentBatchResult:
-        if getattr(self.client, "all_providers_disabled", False):
+        if getattr(self.client, "all_providers_disabled", False) is True:
             reason = "AI provider chain exhausted; enrichment skipped without further requests"
             logger.warning(reason)
             return EnrichmentBatchResult(
@@ -179,7 +179,7 @@ class ContentEnricher:
         ) -> tuple[str, Optional[Exception]]:
             async with semaphore:
                 try:
-                    if getattr(self.client, "all_providers_disabled", False):
+                    if getattr(self.client, "all_providers_disabled", False) is True:
                         return item.id, RuntimeError(
                             "AI provider chain exhausted; enrichment skipped"
                         )
@@ -187,7 +187,7 @@ class ContentEnricher:
                 except AIProviderUnavailableError:
                     raise
                 except Exception as exc:
-                    if not getattr(self.client, "all_providers_disabled", False):
+                    if getattr(self.client, "all_providers_disabled", False) is not True:
                         logger.error("Error enriching item %s: %s", item.id, exc)
                     return item.id, exc
                 finally:
