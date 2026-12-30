@@ -77,7 +77,7 @@ class ContentAnalyzer:
         async def _process(item: ContentItem, index: int, progress_task) -> ContentItem:
             nonlocal exhaustion_logged
             async with semaphore:
-                if getattr(self.client, "all_providers_disabled", False):
+                if getattr(self.client, "all_providers_disabled", False) is True:
                     if not exhaustion_logged:
                         logger.warning(
                             "Skipping remaining AI analysis because all configured providers "
@@ -104,7 +104,7 @@ class ContentAnalyzer:
                 if (
                     self.throttle_sec > 0
                     and index < len(items) - 1
-                    and not getattr(self.client, "all_providers_disabled", False)
+                    and getattr(self.client, "all_providers_disabled", False) is not True
                 ):
                     await asyncio.sleep(self.throttle_sec)
             progress.advance(progress_task)
