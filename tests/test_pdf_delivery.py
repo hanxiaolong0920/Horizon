@@ -28,3 +28,13 @@ def test_feishu_notifier_requires_chat_id_when_enabled(monkeypatch):
     monkeypatch.setenv('FEISHU_APP_SECRET','secret')
     monkeypatch.delenv('FEISHU_CHAT_ID',raising=False)
     assert FeishuAppBotNotifier.from_env() is None
+
+
+def test_pdf_can_render_first_pass_analysis_without_enrichment():
+    candidate = item()
+    candidate.processing.artifacts.clear()
+
+    result = render_item_pdf(candidate, "zh")
+
+    assert result.startswith(b"%PDF-")
+    assert len(result) > 1000
